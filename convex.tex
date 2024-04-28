@@ -1,0 +1,423 @@
+\documentclass[graybox]{svmult}
+
+\usepackage{type1cm}       
+\usepackage{makeidx}     
+\usepackage{graphicx}      
+\usepackage{multicol}     
+\usepackage[bottom]{footmisc}
+\usepackage{newtxtext}       % 
+\usepackage[varvw]{newtxmath} 
+
+\overfullrule=1mm
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\GL}{\mathbf{GL}}
+\newcommand{\vol}{\operatorname{vol}}
+
+\begin{document}
+
+\title*{Convex sets and sums of squares}
+\author{Leandro Vendramin}
+
+\institute{Leandro Vendramin \at Vrije Universiteit Brussel, \email{Leandro.Vendramin@vub.be}}
+
+\maketitle
+
+\abstract{
+    We present a proof 
+    of Lagrange's four squares theorem 
+    using ideas from convex geometry. 
+}
+
+
+% \section{Introduction}
+
+% \cite{MR1500976}
+
+\section{Blichfeldt's theorem}
+
+Let $n\geq2$. We restrict our attention 
+to subsets $S$ of $\R^n$ for which the
+volume $\vol(S)$ is defined by multiple 
+Riemann integrals. 
+
+For a vector 
+$x=(x_1,\dots,x_n)\in\R^n$, 
+let $\|x\|=\sqrt{x_1^2+\cdots+x_n^2}$. 
+For $r>0$, let $B(0,r)=\{x\in\R^n:\|x\|\leq r\}$. Then
+\[
+\vol(B(0,r))=\begin{cases}
+    \pi r^2 & \text{if $n=2$},\\
+%    \frac43r^3\pi & \text{if $n=3$},\\
+    \frac12r^4\pi^2 & \text{if $n=4$.}
+\end{cases}
+\]
+
+\begin{theorem}[Blichfeldt]
+\label{thm:Blichfeldt}
+Let $S\subseteq\R^n$ be a bounded subset 
+such that $\vol(S)>1$. 
+Then there exists $v,w\in S$ 
+such that $0\ne v-w\in\Z^n$. 
+\end{theorem}
+
+\begin{proof}
+    We will prove the case $n=2$. 
+    The general case is completely analogous. 
+    For $P=(a,b)\in\Z^2$, 
+    let 
+    \begin{align*}
+        C_{P}&=\{(x,y)\in\R^2:a\leq x<a+1\text{ and }b\leq y<b+1\},\\
+        S_{P}&=S\cap C_{P}.
+    \end{align*}
+    Then $\{C_P:P\in\Z^2\}$ is a partition of $\R^2$. Moreover, 
+    $\{S_P:P\in\Z^2\}$ is a partition of $S$ with  
+    only finitely many 
+    of the $S_P$ being non-empty (because $S$ is bounded). In particular, 
+    \[
+    \sum_{P\in\Z^2}\vol(S_{P})=\vol(S)>1.
+    \]
+    For $P\in\Z^2$, let 
+    \[ 
+    T_{P}=-P+S_{P}=\{-P+v:v\in S_{P}\}.
+    \]
+    Note that each $T_P$ is contained in the unit square $C_{(0,0)}$ 
+    with lower left vertex $(0,0)$. Thus   
+    \[
+    T=\bigcup_{P\in\Z^2}T_P\subseteq C_{(0,0)}
+    \]
+    and therefore $\vol(T)\leq 1$. 
+    Since translations do not change volumes, 
+    \[ 
+    \vol(S_P)=\vol(T_P)
+    \]
+    for all $P\in\Z^2$.  
+    This implies that the sets $T_P$ cannot be disjoint (otherwise, 
+    \[
+    \vol(T)=\sum_{P\in\Z^2}\vol(T_P)=\sum_{P\in\Z^2}\vol(S_P)=\vol(S)>1,
+    \]
+    a contradiction). Therefore there exist $P,Q\in\Z^2$ such that $P\ne Q$ and 
+    $T_P\cap T_Q\ne\emptyset$. Let $u\in T_P\cap T_Q$. Write 
+    $u=-P+v=-Q+w$ for some $v\in S_P$ and $w\in S_Q$. Then 
+    \[
+    v-w=(P+u)-(Q+u)=P-Q\ne 0.
+    \]
+    Moreover, $v-w\in\Z^2$. 
+\end{proof}
+
+\section{Minkowski's theorem}
+
+In this section, we derive Minkowski's theorem from Theorem~\ref{thm:Blichfeldt}. Minkowski proved his theorem in 1889, long before Blichfeldt found \cite{MR1500976} the alternative proof we present here. 
+
+\begin{definition}
+A subset $X\subseteq\R^n$ is said to be \textbf{convex} 
+if for every $v,w\in X$, 
+the line segment 
+$\{tv+(1-t)w:0\leq t\leq 1\}$ 
+joining $v$ and $w$ is contained in $X$.     
+\end{definition}
+
+\begin{definition}
+    A subset $X\subseteq\R^n$ is said to be \textbf{symmetric} 
+    if $v\in X\Longleftrightarrow -v\in X$.
+\end{definition}
+
+We now prove a particular case of Minkowski's theorem. 
+
+\begin{theorem}[Minkowski]
+\label{thm:Minkowski}
+    Let $X\subseteq\R^n$ be a bounded, convex, symmetric 
+    subset such that $\vol(X)>2^n$. Then there exists $u\in X$ such that 
+    $0\ne u\in\Z^n$. 
+\end{theorem}
+
+\begin{proof}
+    Let $S=\frac12X$. Then $\vol(S)=(1/2)^n\vol(X)>1$. By Blichfeldt's theorem, 
+    there exist $v,w\in S$ such that $0\ne v-w\in\Z^n$. By the definition of $S$, 
+    $2v\in X$ and $2w\in X$. Since $X$ is symmetric, 
+    $-2w\in X$. The convexity of $X$ implies that the line segment
+    joining $2v$ and $-2w$ is contained in $X$. In particular, 
+    \[
+    v-w\in \{t(2v)+(1-t)(-2w):0\leq t\leq 1\}\subseteq X.
+    \]
+    Thus $u=v-w\in X\cap\Z^n$ and $u\ne 0$. 
+\end{proof}
+
+Let $A\in\GL_n(\R)$ with columns $a_1,\dots,a_n$ and 
+$\Lambda=A\Z^n$. Then 
+every $v\in A\Z^n$ is
+of the form 
+\[
+v=\sum_{j=1}^nm_ja_j
+\]
+for $m_1,\dots,m_n\in\Z$. For each $S\subseteq\R^n$, 
+let 
+\[
+AS=\{Av:v\in S\}.
+\]
+
+\begin{exercise}
+    Let $A\in\GL_n(\R)$ and  
+    $S\subseteq\R^n$ be a subset.  
+    Prove the following statements: 
+    \begin{enumerate}
+        \item If $S$ is convex, then $AS$ is convex. 
+        \item If $S$ is symmetric, then $AS$ is symmetric. 
+        \item $\vol(AS)=|\det(A)|\vol(S)$. 
+    \end{enumerate}
+\end{exercise}
+
+The following exercise gives an extension of Minkowski's theorem (Theorem~\ref{thm:Minkowski}) 
+to sets of the form $A\Z^n$ for $A\in\GL_n(\R)$. Such sets are called \textbf{lattices}. 
+
+\begin{exercise}
+\label{xca:Minkownski}
+    Let $A\in\GL_n(\R)$ and $\Lambda=A\Z^n$. Let $X\subseteq\R^n$ be a convex, bounded, 
+    symmetric subset such that $\vol(X)>2^n\det A$. Prove that  
+    there exist $v\in\Lambda$ such that $0\ne v\in X$.     
+\end{exercise}
+
+Hint: To solve Exercise~\ref{xca:Minkownski}, apply Minkowski's theorem to the set $A^{-1}X$. 
+
+Exercise~\ref{xca:Minkownski} provides   
+the version of Minkowski's theorem we will need for the number-theoretic applications. 
+
+\section{Sum of two squares}
+
+In this section, we will prove the following result:
+
+\begin{theorem}
+\label{thm:2squares}
+An integer greater than one can be written as a sum of two squares if and only if its prime decomposition contains no factor $p^k$, where $p\equiv3\bmod 4$ and 
+$k$ is odd. 
+\end{theorem}
+
+Theorem~\ref{thm:2squares} states that an integer $n$ 
+with a factorization into distinct primes 
+of the form
+\[
+n=2^{\alpha}p_1^{\beta_1}\cdots p_k^{\beta_k}q_1^{\gamma_1}\cdots q_l^{\gamma_l},
+\]
+where $p_i\equiv 1\bmod 4$ for all $i\in\{1,\dots,k\}$ and 
+$q_j\equiv 3\bmod 4$ for all $j\in\{1,\dots,l\}$, 
+can be written as a sum of two squares if and only if the integers 
+$\gamma_1,\dots,\gamma_l$ are all even. 
+%all the exponents $\gamma$ are even. 
+
+The theorem will follow from Fermat's theorem, which characterizes
+which prime numbers that can be written as a sum of two squares. To prove Fermat's theorem, we shall need some lemmas. 
+ 
+\begin{lemma}[Wilson]
+\label{lem:Wilson}
+    Let $p$ be a prime number. Prove that $(p-1)!\equiv -1\bmod p$.
+\end{lemma}
+
+\begin{proof}
+    The theorem trivially holds if $p=2$. Let us then assume that 
+    $p>2$. 
+    By Fermat's little theorem, every non-zero 
+    element of the field 
+    $\Z/p$ is a root of the polynomial 
+    $X^{p-1}-1\in(\Z/p)[X]$.
+    Then 
+    \[
+    X^{p-1}-1=\prod_{j=1}^{p-1}(X-j)=(-1)^{p-1}\prod_{j=1}^{p-1}(-X+j)=\prod_{j=1}^{p-1}(-X+j),
+    \]
+    since $p-1$ is even. 
+    Now take $X=0$ to obtain $-1\equiv (p-1)!\bmod p$. 
+\end{proof}
+
+\begin{lemma}
+\label{lem:2squares}
+    Let $p$ be a prime number such that $p\equiv 1\bmod 4$. Then 
+    $a^2+1\equiv0\bmod p$ has a solution. 
+\end{lemma}
+
+\begin{proof}
+    Since $p=4k+1$ is prime, Lemma~\ref{lem:Wilson} implies that 
+    \begin{align*}
+        -1\equiv (p-1)!&\equiv (4k)!\equiv 
+        (2k)!(2k+1)\cdots(4k)\bmod p.
+    \end{align*}
+    Since $2k+j\equiv -2k+(j-1)$ for all $j$ and 
+    \begin{align*}
+       (2k+1)\cdots(4k)&=\prod_{j=1}^{2k}(2k+j)
+       \equiv\prod_{j=1}^{2k}(-2k+(j-1)) \bmod p\\
+       &\equiv (-2k)(-2k+1)\cdots (-2)(-1)\bmod p\\
+       &\equiv (-1)^{2k}(2k)!\bmod p.
+    \end{align*}
+    Take $a=(2k)!$ and therefore $a^2=(2k)!(2k)!\equiv -1\bmod p$. 
+\end{proof}
+
+\begin{theorem}[Fermat]
+    Let $p$ be a positive prime number such that $p\equiv 1\bmod 4$. 
+    Then there exist $a,b\in\Z$ such that $p=a^2+b^2$. 
+\end{theorem}
+
+\begin{proof}
+    Let $\Lambda$ the lattice generated by $a_1=(p,0)$ and $a_2=(a,1)$, where
+    $a\in\Z$ is such that $a^2\equiv-1\bmod p$ (see Lemma~\ref{lem:2squares}). Then 
+    $\Lambda\subseteq\Z^2$ and $\det\Lambda=p$. Let $\alpha=(\alpha_1,\alpha_2)\in\Lambda$. 
+    Then
+    \[
+    \alpha=(m_1p+m_2a,m_2)
+    \]
+    for some $m_1,m_2\in\Z$ and hence $\|\alpha\|^2=\alpha_1^2+\alpha_2^2\equiv 0\bmod p$. 
+    Let $K=B(0,\sqrt{2p})$. Then $K$ is bounded, convex and symmetric, and 
+    $\vol(K)=2\pi p>4\det\Lambda$. By Minkowski's theorem (Exercise~\ref{xca:Minkownski}),
+    there exists $0\ne \alpha\in\alpha=(\alpha_1,\alpha_2)\in K\cap\Lambda$. Since 
+    $0<\|\alpha\|^2=\alpha_1^2+\alpha_2^2<2p$ and $\alpha_1^2+\alpha_2^2\equiv 0\bmod p$, 
+    \[
+    p=\alpha_1^2+\alpha_2^2.\qedhere 
+    \]
+\end{proof}
+
+With Fermat's theorem and 
+the formula 
+\[
+(a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ac+bd)^2
+\]
+we are now ready to prove Theorem~\ref{thm:2squares}. 
+
+\begin{exercise}
+    Prove Theorem~\ref{thm:2squares}. 
+\end{exercise}
+
+
+\section{Sum of four squares}
+
+In this section, we follows the presentation of \cite{MR22864}. 
+We shall need a lemma.
+
+\begin{lemma}
+\label{lem:4Lagrange}
+    Let $p>2$ be a prime number. The equation
+    $a^2+b^2+1\equiv0\bmod p$ admits a solution. 
+\end{lemma}
+
+\begin{proof}
+    Let $A=\{a^2:0\leq a\leq (p-1)/2\}$ and 
+    $B=\{-b^2-1:0\leq b\leq (p-1)/2\}$. Note that 
+    $|A|=|B|=(p+1)/2$. (For example, 
+    if $a,a_1\in A$ and $a^2\equiv a_1^2\bmod p$, then 
+    \[
+    p\mid (a^2-a_1^2)=(a-a_1)(a+a_1).
+    \]
+    Since $p$ is prime, $p$ divides $a-a_1$ or $p$ divides $a+a_1$. If $p$ divides $a+a_1$, 
+    then $p\leq a+a_1\leq (p-1)/2+(p-1)/2=p-1$, a contradiction. Thus $a\equiv a_1\bmod p$.) 
+    Since $|A\cup B|\leq p$, $A\cap B\ne\emptyset$. Hence there exists 
+    $a^2=-b^2-1\in A\cap B$ with $0\leq a,b\leq (p-1)/2$. 
+\end{proof}
+
+The following result was proved by Lagrange in 1770. It was 
+conjectured by Bachet, who translated in 1621 into Latin the book \emph{Arithmetica} by Diophantus. Probably, Diophantus was aware of the theorem.
+
+\begin{theorem}[Lagrange]
+    Every positive integer can be written as a sum of four squares. 
+\end{theorem}
+
+\begin{proof}
+    By the formula 
+    \begin{multline}
+    \label{eq:Euler}
+        (a^2 + b^2 + c^2 + d^2)(w^2 + x^2 + y^2 + z^2) \\
+        = (aw + bx + cy + dz)^2 + (az - by + cx - dw)^2\\ 
+        + (ay + bz - cx - dw)^2 + (az + bx - cy - dw)^2,
+    \end{multline}
+    it is enough 
+    to prove the theorem for a prime number $p$. 
+    
+    If $p=2$, the claim is true, 
+    as $2=1^2+1^2+0^2+0^2$. 
+    
+    Suppose then that $p>2$. Let $\Lambda$ 
+    be the lattice generated by 
+    \[
+    a_1=(p,0,0,0),\quad 
+    a_2=(0,p,0,0),\quad 
+    a_3=(a,b,1,0),\quad 
+    a_4=(b,-a,0,1),
+    \]
+    where $a$ and $b$ are chosen so that $a^2+b^2+1\equiv 0\bmod p$ 
+    (see Lemma~\ref{lem:4Lagrange}). Note that
+    $\Lambda\subseteq\Z^4$ and $\det\Lambda=p$. Let $\alpha=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\in\Lambda$.
+    Then 
+    \[
+    \alpha=(m_1p+m_3a+m_4b,m_2p+m_3b-m_4a,m_3,m_4)
+    \]
+    for some $m_1,m_2,m_3,m_4\in\Z$. 
+    and hence $\|\alpha\|^2=\alpha_1^2+\alpha_2^2+\alpha_3^2+\alpha_4^2\equiv 0\bmod p$. Let 
+    $K=B(0,\sqrt{2p})$. Then 
+    \[
+    \vol(K)=2\pi^2p^2>4\det\Lambda.
+    \]
+    
+    By Minkowski's theorem (that of Exercise~\ref{xca:Minkownski}), there exists $0\ne\alpha\in K\cap\Lambda$. Since 
+    $0<\|\alpha\|^2<2p$ and $\alpha_1^2+\alpha_2^2+\alpha_3^2+\alpha_4^2\equiv 0\bmod p$, 
+    \[ 
+    \alpha_1^2+\alpha_2^2+\alpha_3^2+\alpha_4^2=p.\qedhere 
+    \]
+\end{proof}
+
+The formula \eqref{eq:Euler} used in the proof of Lagrange's theorem 
+was discovered by Euler; it appears in a letter to Goldbach from 1748. 
+The formula can be easily verified by a direct calculation. 
+Alternatively, it can be proved using quaternions.
+
+\begin{exercise}
+    Prove Euler's formula \eqref{eq:Euler}. 
+\end{exercise}
+
+An alternative proof of Euler's formula can be obtained 
+using that
+\[
+(a^2+b^2+c^2+d^2)^2=\det\begin{pmatrix}
+    a & b & c & d\\
+    -b & a & -d & c\\
+    -c & d & a & -b\\
+    -d & -c & b & a
+\end{pmatrix}.
+\]
+
+The next three exercises were borrowed from \cite{MR1083765}.
+
+\begin{exercise}
+    Let $n$ be a positive integer. 
+    Prove that there is a bijective correspondence 
+    between the representations of $2n$ and $8n$ as a sum of four squares.
+\end{exercise}
+
+\begin{exercise}    
+    Prove that there are infinitely many positive integers 
+    that cannot be written by exactly four positive squares. 
+\end{exercise}
+
+%\begin{proof}
+    % We first note that the representations of $2n$ and $8n$ as a sum of four squares 
+    % are in bijective 
+    % correspondence: Let $n=x_1^2+x_2^2+x_3^2+x_4^2$ with $x_1\geq x_2\geq x_3\geq x_4\geq 0$. If 
+    % $n\equiv0\bmod 8$, then $x_j\equiv0\bmod 2$ for all $j\in\{1,2,3,4\}$. Thus 
+    % \[
+    % 8n=(x_1/2)^2+(x_2/2)^2+(x_3/2)^2+(x_4/2)^2.
+    % \]
+    % Conversely, if $2n=x_1^2+x_2^2+x_3^2+x_4^2$, then 
+    % \[
+    % 8n=(2x_1)^2+(2x_2)^2+(2x_3)^2+(2x_4)^2.
+    % \]
+    
+    % This proves that numbers of the form $2^{2m+1}=(2^m)^2)+(2^m)^2+0^0+0^2$ 
+    % cannot be written as a sum of four positive squares, because
+    % $2=1^2+1^2+0^2+0^2$ is the only such representation for 2.
+%\end{proof}
+
+\begin{exercise}
+    Prove that every integer $n>169$ is the sum of five positive squares. 
+\end{exercise}
+
+%\section{Sum of three squares}
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}
