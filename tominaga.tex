@@ -1,0 +1,105 @@
+\documentclass[graybox]{svmult}
+
+\input{mystuff}
+
+\begin{document}
+
+\title*{Tominaga's theorem}
+\author{Leandro Vendramin}
+
+\institute{Leandro Vendramin \at Vrije Universiteit Brussel, \email{Leandro.Vendramin@vub.be}}
+
+\maketitle
+
+\abstract{...}
+
+We now prove a beautiful theorem of Tominaga's that
+generalizes a result proved by {K}ert\'{e}sz, 
+see \cite{MR542481}. 
+
+\begin{theorem}[Tominaga]
+\label{thm:Tominaga}
+Let $R$ be a ring (possibly without identity) and $A$ be a subring of $R$. 
+Let $B$ be an additive subgroup of $R$. Assume that 
+$R=A+B$ as abelian groups and that $AB=BA=\{0\}$. If for each $x\in R$ there exists $e\in R$ such that
+$x-ex\in A$, then $R=A\oplus B^2 $ as rings. 
+\end{theorem}
+
+We shall need a lemma.
+
+\begin{lemma}
+    Under the assumptions of Theorem \ref{thm:Tominaga}, if $x_1,\dots,x_n\in R$, then
+    there exists $e\in R$ such that
+    $x_i-ex_i\in A$ for all $i\in\{1,\dots,n\}$. In particular, 
+    if $x_1,\dots,x_n\in B$, then we may assume that $e\in B$. 
+\end{lemma}
+
+\begin{proof}
+    We first note that $A$ is an ideal of $A$. 
+    If $a\in a$ and $r\in R$, write $r=a_1+b$ for $a_1\in A$ and $b\in B$. Then
+    \[
+    ra=(a_1+b)a=a_1a+ba=a_1a\in A,
+    \]
+    as $ba\in BA=\{0\}$. Similarly one proves that $ar\in A$ and hence $A$ 
+    is an ideal of $R$. 
+    
+    We proceed by induction on $n$. The case $n=1$ is trivial by assumption. So suppose the
+    result holds for $n-1$. 
+    Let $e_n\in R$ be such that $x_n-e_nx_n\in A$. The inductive hypothesis
+    implies there exists $e'\in R$ such that $y_i=x_i-e'x_i\in A$
+    for all 
+    $i\in\{1,\dots,n-1\}$. Let $e=e'+e_n-e'e_n$. Then
+    \[
+    x_i-ex_i=y_i-e'y_i\in A
+    \]
+    for all $i\in\{1,\dots,n-1\}$. 
+    Since $A$ is an ideal of $R$, if follows that 
+    \[
+    x_n-ex_n=x_n-(e'-e_n-e'e_n)x_n=(x_n-e'x_n)-e'(x_n-e_nx_n)\in A.
+    \]
+    Since $B$ is also an ideal of $R$, the second claim also follows. 
+\end{proof}
+
+We now prove Tominaga's theorem.
+
+\begin{proof}[Proof of Theorem \ref{thm:Tominaga}]
+    We note that $B^2$ is a subring of $R$, as
+    \[
+    B^2B^2=B(BB^2)\subseteq B(A+B)=BA+B^2=B^2.
+    \]
+    Clearly $AB^2=B^2A=\{0\}$, as $AB=BA=\{0\}$. We now prove that 
+    $R=A+B^2$. Let $r\in R$. Since $R=A+B$, write 
+    $r=a+b$ for $a\in A$ and $b\in B$. The assumptions imply 
+    that there
+    exists 
+    $e\in B$ such that $b-eb=a_1\in A$.  Then
+    \[
+    r=a+b=(a+a_1)+eb\in A+B^2.
+    \]
+    We now prove that $A\cap B^2=\{0\}$. Let $a\in A\cap B^2$. Write 
+    $a=\sum_{i=1}^nx_iy_i\in$
+    for some $x_1,\dots,x_n\in B$ and $y_1,\dots,y_n\in B$. 
+    By the previous lemma, there exists $e'\in B$ such that
+    $x_i-e'x_i\in A$ for all $i\in\{1,\dots,n\}$. Then
+    \[
+    a=(x_1-e'x_1)y_1+\cdots+(x_n-e'x_n)y_n+e'a\in AB+\cdots+AB+BA=\{0\}.\qedhere 
+    \]
+\end{proof}
+
+We now state some corollaries.
+
+\begin{corollary}
+Let $R$ be a ring such that 
+the descending condition holds for left principal ideals of $R$.
+Then 
+the torsion subgroup $T(R)$ of the additive group of $R$ 
+is an ideal of $R$ and 
+there exists a unique ideal $I$ of $R$ such that
+$R=T(R)\times I$. 
+\end{corollary}
+
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}
