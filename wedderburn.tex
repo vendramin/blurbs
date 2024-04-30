@@ -265,12 +265,39 @@ if the only ideals $K$ such that $M\subseteq K\subseteq A$ are $K=M$ and $K=A$. 
 finite-dimensional algebra has maximal ideals. 
 
 \begin{exercise}
+\label{xca:maximal}
     Let $M$ be a maximal ideal of an algebra $A$. Prove
     that $A/M$ is a simple algebra. 
 \end{exercise}
 
 We now present Nicholson's proof of the  
-Artin--Wedderburn theorem of~\cite{MR1244013}. 
+Artin--Wedderburn theorem of~\cite{MR1244013}. We shall need a lemma.
+
+\begin{lemma}
+    \label{lem:ArtinWedderburn}
+    Let $A$ be an algebra, $M$ be a maximal ideal of $A$ and $K$ be a non-zero ideal of $A$ 
+    such that $K\cap M=\{0\}$. Then $K$ and $M$ are unitary algebras, $K$ 
+    is simple and $A\simeq K\times M$. 
+\end{lemma}
+
+\begin{proof}
+    Since $K+M=\{k+m:k\in K,\,m\in M\}$ is an ideal of $A$ containing $M$ and   
+    $M$ is maximal, either $K+M=M$ or $K+M=A$. If $K+M=M$, then $K\subseteq K+M$ and
+    hence $K=K\cap M=\{0\}$, a contradiction. Thus $K+M=A$. Let $e\in K$ and $f\in M$ be such 
+    that $1=e+f$. If $k\in K$, then 
+    $kf=fk=0$, as $K$ is an ideal and $K\cap M=\{0\}$. In particular, 
+    \[
+    k=k1=ke+kf=ke,\quad 
+    k=1k=ek+fk=ek.
+    \]
+    for all $k\in K$. Thus $e$ is the unit of $K$. Similarly, $f$ is the unit of $M$. 
+
+    Let $\varphi\colon K\times M\to A$, $(k,m)\mapsto k+m$. A direct calculation shows that
+    $\varphi$ is an algebra isomorphism. Moreover, 
+    the map $A\to K$, $k+m\mapsto k$, is a surjective algebra homomorphism 
+    with kernel $M$. By the first isomorphism theorem, $A/M\simeq K$. Since $M$ is maximal, 
+    $K$ is then simple. 
+\end{proof}
 
 \begin{theorem}[Artin--Wedderburn]
     Let $A$ be a semiprime finite-dimensional algebra. Then 
@@ -282,73 +309,62 @@ Artin--Wedderburn theorem of~\cite{MR1244013}.
 \end{theorem}
 
 \begin{proof}
-    Let $K$ be a minimal left ideal of $A$ (see Exercise~\ref{xca:minimal}). 
-    We claim that the right ideal $S=KA$ is a minimal ideal of $A$. Since $S$ is a left ideal of $A$, 
+    We proceed by induction on $\dim A$. If $\dim A=1$, the result trivially holds, as 
+    $A\simeq F$. Assume
+    then that $\dim A>1$ and that the result holds for algebras
+    of dimension $<\dim A$. Let $M$ be a maximal ideal of $A$ and 
+    $K=\{a\in A:Ma=0\}$. Then $K$ is an ideal of $A$. 
+    Moreover, $K\cap M$ is an ideal of $A$
+    such that 
     \[
-    aS=a(KA)\subseteq KA=S
+    (K\cap M)^2\subseteq MK=\{0\}.
     \]
-    for all $a\in S$. Let us prove that $S$ is minimal. If $I$ is a non-zero ideal 
-    of $A$ such that $I\subseteq S$, then $I\cap K\ne\{0\}$. Otherwise, 
-    if $I\cap K=\{0\}$, then 
-    \[
-	I^2\subseteq I(KA)=(IK)A\subseteq (I\cap K)A=\{0\},
-	\]
-    a contradiction since $A$ is semiprime.
-    Since $I\cap K$ is a non-zero ideal of $A$ such that $I\cap K\subseteq K$, 
-    we conclude that $K=I\cap K\subseteq I$. Hence $S=KA\subseteq IA=I$.
-    
-    By Lemma~\ref{lem:idempotents}, there exists a non-zero idempotent 
-    $e\in S$ such that $S=Ae$. 
-    
- %    es un ideal de $A$ minimal. Es claro que $S$ es ideal a izquierda de $A$. Por otro lado, 
-	% si $a\in S$, entonces $aS=a(KA)\subseteq KA=S$ pues $K$ es ideal a izquierda de $A$.  
-	% Si $I$ es un ideal no nulo de $A$ tal que 
-	% $I\subseteq S$. entonces $I\cap K\ne\{0\}$, pues si $I\cap K=\{0\}$,  
-	% \[
-	% I^2\subseteq I(KA)\subseteq (I\cap K)A=\{0\},
-	% \]
-	% una contradicción a la semiprimalidad de $A$. Como entonces $I\cap K\subseteq K$, la minimalidad de $K$ implica que
-	% $I\cap K=K\subseteq I$. Luego
-	% $S=KA\subseteq IA\subseteq I$.     	
-	
-	Por el lema~\ref{lem:Brauer2}, existe un idempotente no nulo $e\in S$ tal que $S=Ae$. 
-	Como $A$ es de dimensión finita, podemos elegir 
-	$e\in S$ de forma tal que la dimensión de $eAe$ sea lo más grande posible. 
-
-	Afirmamos que $M=\{a\in A:Sa=\{0\}\}$ es un ideal de $A$. Es claro que es un ideal a izquierda de $A$. Si $a\in A$, 
-	y $m\in M$, entonces $S(ma)=(Sm)=a\{0\}$. 
-	
-	Veamos que $A=S+M$. Sabemos que existe un idempotente $e\in K$ tal que $K=Ae$. Veamos que $1-e\in M$. Si $1-e\not\in M$, entonces
-	$S(1-e)\ne 0$. Como $S(1-e)$ es ideal a izquierda y $A$ es un álgebra semiprima, 
-	existe $f\in S(1-e)$ idempotente no nulo, digamos $f=s(1-e)$ para algún $s\in S$. Luego 
-	\[
-	fe=s(1-e)e=s(e^2-e)=0.
-	\]
-	y entonces $g=e+f-ef\in S$ es un idempotente de $S$. Como
+    Since $A$ is semiprime, $K\cap M=\{0\}$. 
+ 
+    Assume first that $M=\{0\}$. Then $A\simeq A/M$ is a simple 
+    algebra (Exercise~\ref{xca:maximal}). By Wedderburn's theorem, 
+    and $A\simeq M_n(D)$ for some division algebra $D$. 
+  
+    Assume now that $M\ne\{0\}$. By Lemma~\ref{lem:idempotents}, 
+    $M$ contains non-zero idempotents. 
+    Let $e\in M$ be a non-zero idempotent
+    such that $Ae$ has maximal dimension. Since $M$ is maximal, $e\ne 1$. We claim that 
+    $e-1\in K$, that is $M(1-e)=\{0\}$. If not, 
+    since $M(1-e)$ is a left ideal of $A$,  
+    there exists a non-zero idempotent $f\in M(1-e)$  
+    by Lemma~\ref{lem:idempotents}. 
+    In particular, 
+    $f=m(1-e)$ for some $m\in M$ and hence 
+    $fe=m(1-e)e=0$. Let $g=e+f-ef\in M$. Then
+    $g$ is an idempotent:
+    \begin{align*}
+    g^2 & =(e+f-ef)(e+f-ef)\\
+    &=e^2+ef-e^2f+fe+f^2-fef-efe-ef^2+efef\\
+    &=e+f-ef\\
+    &=g.
+    \end{align*}
+    Moreover, 
 	\begin{align*}
 	&eg=e(e+f-ef)=e^2+ef-e^2f=e+ef-ef=e,\\
 	&ge=(e+f-ef)e=e^2+fe-efe=e,
 	\end{align*}
-	se tiene que $eAe\subseteq gAg$. La maximalidad de la dimensión de $eAe$ implica entonces
-	que $eAe=gAg$, es decir $e=g$. Esto implica que $f=ef$ y luego  
-	\[
-	f=f^2=(ef)^2=e(fe)f=0,
-	\]
-	una contradicción. 
-	Luego $1-e\in M$ y entonces $A=S+M$. 
-	
-	Para ver que $A=S\oplus M$ falta ver que $S\cap M=\{0\}$. Como 
-	\[
-	(S\cap M)^2=(S\cap M)(S\cap M)\subseteq SM=\{0\},
-	\]
-	la semiprimalidad
-	de $A$ implica que $S\cap M=\{0\}$.
-	
-	Ahora procedemos por inducción en la dimensión de $A$. 
-	Si $M=\{0\}$, el resultado se obtiene del teorema de Wedderburn. Si $M\ne\{0\}$, entonces
-	$S$ y $M$ son álgebras. Como $S$ es simple, el teorema de Wedderburn implica que $S$ es isomorfa a un álgebra
-	de matrices sobre un álgebra de división. Como además $\dim M<\dim A$, la hipótesis inductiva
-	implica que $M$ es isomorfa a una suma directa de álgebras de matrices sobre álgebras de división.  
+    Thus $e=eg\in Rg$ and therefore $Re\subseteq Ag$. The maximality of  
+    $\dim Ae$ implies that $Ae=Ag$. Let $a\in A$ be such that $g=ae$. 
+    Then
+    \[
+    e=ge=(ae)e=g
+    \]
+    and thus $f=ef$. This implies that
+    \[
+    f=f^2=e(fe)f=0,
+    \]
+    a contradiction. Therefore $0\ne e-1\in K$ and $K$ is non-zero. 
+    By Lemma~\ref{lem:ArtinWedderburn}, $K$ and $M$ are unitary 
+    algebras, $K$ is simple and $A\simeq K\times M$. By Wedderburn's theorem,
+    $A\simeq M_{n}(D)$ for some division algebra $D$. Since 
+    $\dim M<\dim A$, the inductive hypothesis implies that 
+    $M\simeq M_{n_1}(D_1)\times M_{n_k}(D_k)$ for
+    division algebras $D_1,\dots,D_k$. 
 \end{proof}
 
 \bibliographystyle{abbrv}
