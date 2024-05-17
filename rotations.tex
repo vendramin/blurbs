@@ -1,0 +1,116 @@
+\documentclass[graybox]{svmult}
+
+\input{mystuff}
+
+\begin{document}
+
+\title*{Finite groups of rotations in $\R^3$}
+\author{Leandro Vendramin}
+
+\institute{Leandro Vendramin \at Vrije Universiteit Brussel, \email{Leandro.Vendramin@vub.be}}
+
+\maketitle
+
+\abstract{}
+
+\section{Orthogonal transformations}
+
+Let $V$ be a real vector space and $V\times V\to R$, $(v,w)\mapsto\langle v,w\rangle$, an 
+inner product. For a subspace $S$ of $V$, 
+recall that 
+\[
+S^\perp=\{v\in V:\langle v,s\rangle=0\text{ for all $s\in S$}\}
+\]
+is a subspace of $V$. 
+
+\begin{definition}
+    Let $V$ be a real vector space and $V\times V\to R$, $(v,w)\mapsto\langle v,w\rangle$, an 
+    inner product. A linear transformation $T\colon V\to V$ is said 
+    to be an \textbf{orthogonal transformation} if $\|Tv\|=\|v\|$ for all 
+    $v\in V$. 
+\end{definition}
+
+\begin{definition}
+    Let $T\colon V\to V$ be an orthogonal transformation. We say that $T$ 
+    is a \textbf{reflection} if there exists $0\ne v\in V$ such that 
+    $Tv=-v$ and $Tw=w$ for all $w\in \langle v\rangle^{\perp}$. 
+\end{definition}
+
+\begin{example}
+    
+\end{example}
+
+\begin{exercise}
+    Let $V$ be a finite-dimensional real vector space.
+    Prove the following statements:
+    \begin{enumerate}
+        \item $T$ is orthogonal.
+        \item $\langle Tv,Tw\rangle=\langle v,w\rangle$ for all $v,w\in V$.
+        \item If $\{v_1,\dots,v_n\}$ is an orthonormal basis of $V$, then 
+            $\{Tv_1,\dots,Tv_n\}$ is an orthonormal set of $V$. 
+        \item The matrix of $T$ with respect to an orthonormal basis 
+            is an orthogonal matrix (that is a matrix $A$ such that 
+            $A^TA=I$. 
+    \end{enumerate}
+\end{exercise}
+
+\section{The Cartan--Dieudonné theorem}
+
+\begin{theorem}[Cartan--Dieudonné]
+    Let $V$ be a finite-dimensional real vector space and $n=\dim V$. Every
+    orthogonal transformation on $V$ is a product of at most $n$ reflections. 
+\end{theorem}
+
+\begin{proof}
+    We proceed by induction on $n$. If $n=1$, the result is clear, so assume that
+    $n>1$ and that the result holds for orthogonal transformations on $(n-1)$-dimensional vector spaces. Let $T\colon V\to V$ be an orthogonal transformation. Let 
+    $0\ne v\in V$ and $H=\langle v\rangle^{\perp}$. 
+    There are two cases to consider.
+
+    Assume first that $Tv=v$. If $u\in H$, then 
+    \[
+    \langle Tu,v\rangle=\langle Tu,Tv\rangle=\langle u,v\rangle=0.
+    \]
+    Thus $Tu\in H$ and the restriction $T|_H\colon H\to H$ is an orthogonal transformation. By the inductive hypothesis, there are at most $n-1$ reflections $T_1,\dots,T_s$ 
+    such that 
+    \[
+    T=T_1\cdots T_s.
+    \]
+    We now extend each $T_i$ to $V$ as follows:
+    \[
+    \widetilde{T}_i\colon V\to V,\quad \widetilde{T}_i(x)=\begin{cases}
+        v & \text{if $x=v$},\\
+        T_i(u) & \text{if $x=v$.}
+    \end{cases}
+    \]
+    We claim that each $\widetilde{T}_i$ is a reflection...
+    
+    Moreover, 
+    \[
+    T=\widetilde{T}_1\cdots\widetilde{T}_s.
+    \]
+
+    We now assume that $Tv\ne v$. Let $u=Tv-v\ne 0$ and $H=\langle u\rangle^{\perp}$. 
+    Let $U$ be a reflection with respect to $H$. Then
+    \[
+    \langle Tv+v,Tv-v\rangle=\langle Tv,Tv\rangle+\langle Tv,-v\rangle+\langle v,Tv\rangle-\langle v,v\rangle=0,
+    \]
+    since $T$ is an orthogonal transformation. Thus $Tv+v\in H$. Moreover, 
+    $U(Tv+v)=Tv+v$ and $U(Tv-v)=-(Tv-v)$. Thus 
+    $2UT(v)=2v$ and hence 
+    \[
+    UT(v)=v.
+    \]
+    By applying what we prove in the previous case, there are $s\leq n-1$ reflections 
+    $T_1,\dots,T_s$ such that 
+    $UT=T_1\cdots T_s$. Since $U^2=I$, 
+    \[
+    T=U(UT)=UT_1\cdots T_s
+    \]
+    is a product of at most $n$ reflections. 
+\end{proof}
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}
