@@ -14,8 +14,13 @@
 \abstract{We present a proof of Isaacs of a beautiful result
 originally proved by Deaconescu and Walls.}
 
+\section{The Deaconescu--Walls theorem}
+
 Let $A$ be a group acting on automorphisms on a finite group $G$. Then 
-$C_{G}(A)=\{g\in G:a\cdot g=g\,\,\forall a\in A\}$ acts by left multiplication 
+\[
+C_{G}(A)=\{g\in G:a\cdot g=g\,\,\forall a\in A\}
+\]
+acts by left multiplication 
 on the set of 
 $A$-orbits by 
 \[
@@ -66,12 +71,16 @@ The proof presented here goes back to Isaacs, see~\cite{MR2922681}.
 \begin{proof}
 	The group $A=G$ acts on $G$ by conjugation. Since $C_G(A)=Z(G)$ and 
 	$[A,G]=[G,G]$, Theorem~\ref{thm:DeaconescuWalls} implies that the index 
-	$(Z(G):Z(G)\cap [G,G])$ divides $k(G)$. Since $k(G)$ and $|Z(G)|$ are coprime, we conclude that $Z(G)=Z(G)\cap [G,G]\subseteq [G,G]$. 
+	$(Z(G):Z(G)\cap [G,G])$ divides $k(G)$. Since $k(G)$ and $|Z(G)|$ are coprime, we conclude that 
+ \[
+ Z(G)=Z(G)\cap [G,G]\subseteq [G,G].\qedhere 
+ \]
 \end{proof}
 
 \begin{definition}
 	\index{Central automorphism}
- 	Let $G$ be a group and $f\in\Aut(G)$. We say that $f$ is \textbf{central} if 
+ 	Let $G$ be a group and $f\in\Aut(G)$. We say that the automorphism 
+  $f$ is \textbf{central} if 
 	$f(x)x^{-1}\in Z(G)$ for all $x\in G$.
 \end{definition}
 
