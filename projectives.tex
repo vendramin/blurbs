@@ -34,88 +34,84 @@ of $R$-module and $R$-module homomorphisms
 is \textbf{exact} if $\ker f_n=f_{n+1}(M_{n+1})$ for all $n\geq1$. 
 \end{definition}
 
-\index{Sucesión exacta corta}
-En general nos encontraremos con \textbf{sucesiones exactas cortas}, es decir 
-decir, sucesiones de la forma
-	\begin{equation}
-	\label{eq:exacta1}	
-		\xymatrix{
-        0\ar[r]
-        & M
-        \ar[r]^f
-        & N
-        \ar[r]^g
-        & T\ar[r]
-        & 0,
-        }
-  	\end{equation}
-donde la exactitud significa que $f$ es monomorfismo, $g$ es epimorfismo y que $f(M)=\ker g$. 
+Typically we will meet \textbf{short exact sequences}, that is sequences 
+of the form 
+\begin{equation}
+    \label{eq:exacta1}	
+    \begin{tikzcd}
+        0 & M & N & T & 0
+        \arrow[from=1-1, to=1-2]
+        \arrow["f", from=1-2, to=1-3]
+        \arrow["g", from=1-3, to=1-4]
+        \arrow[from=1-4, to=1-5]
+    \end{tikzcd}
+\end{equation}
+where the exactness means that $f$ is injective, $g$ is surjective 
+and $f(M)=\ker g$. 
 
 %\begin{exercise}
 %Demuestre que si la sucesión~\eqref{eq:exacta1} es exacta, entonces $M\simeq\ker f$ y $T\simeq M/\ker f$.
 %\end{exercise}
 
-\begin{examples}
-La sucesión 
+\begin{example}
+    If the sequence 
 \[
-		\xymatrix{
-        0\ar[r]
-        & M
-        \ar[r]^f
-        & N
-        }
+    \begin{tikzcd}
+        0 & M & N  
+        \arrow[from=1-1, to=1-2]
+        \arrow["f", from=1-2, to=1-3]
+    \end{tikzcd}
 \]
-es exacta si y sólo si $f$ es un monomorfismo. Similarmente, la sucesión
+is exact if and only if $f$ is injective. Similarly,
+the sequence 
 \[
-		\xymatrix{
-        M
-        \ar[r]^g
-        & N
-        \ar[r]
-        & 0
-        }
+    \begin{tikzcd}
+        M & N & 0  
+        \arrow["g", from=1-1, to=1-2] 
+        \arrow[from=1-2, to=1-3]
+    \end{tikzcd}
 \]
-es exacta si y sólo si $g$ es un epimorfismo.
+is exact if and only if $g$ is surjective.
 \end{examples}
 
 \begin{example}
-La sucesión
+The sequence 
 \begin{equation}
 \label{eq:split}
-			\xymatrix{
-        0\ar[r]
-        & M
-        \ar[r]^f
-        & M\oplus N
-        \ar[r]^g
-        & N\ar[r]
-        & 0,
-        }
+    \begin{tikzcd}
+        0 & M & M\oplus N & N & 0
+        \arrow[from=1-1, to=1-2]
+        \arrow["f", from=1-2, to=1-3]
+        \arrow["g", from=1-3, to=1-4]
+        \arrow[from=1-4, to=1-5]
+    \end{tikzcd}
 \end{equation}
-donde $f(m)=(m,0)$ y $g(m,n)=n$, es exacta.
+where $f(m)=(m,0)$ and $g(m,n)=n$, is exact. 
 \end{example}
 
-Nos interesa saber cuándo una sucesión exacta~\ref{eq:exacta1} es de la forma~\eqref{eq:split}. Para eso
-necesitamos algunas definiciones.
+We want to know when an exact sequence~\eqref{eq:exacta1} is somewhat similar 
+to an exact sequence of the form~\eqref{eq:split}. For that purpose, 
+we need some definitions. 
 
 \begin{definition}
-\index{Sección}	
-Sea $f\in\Hom_R(M,N)$. Diremos que el morfismo $f$ es una \textbf{sección} si existe $g\in\Hom_R(N,M)$ tal que $g\circ f=\id_M$.  
+Let $f\in\Hom_R(M,N)$. We say that $f$ is a \textbf{section} if there exists $g\in\Hom_R(N,M)$ such that
+$g\circ f=\id_M$.  
 \end{definition}
 
 \begin{definition}
-\index{Retracción}	
-Sea $f\in\Hom_R(M,N)$. Diremos que el morfismo $f$ es una \textbf{retracción} si existe $g\in\Hom_R(N,M)$ tal que $f\circ g=\id_N$. 
+Let $f\in\Hom_R(M,N)$. We say that $f$ is a \textbf{retraction} if there exists $g\in\Hom_R(N,M)$ 
+such that $f\circ g=\id_N$. 
 \end{definition}
 
-Dejamos como ejercicio demostrar que una sección es siempre inyectiva. La afirmación recíproca no es cierta, ya que 
-la inclusión $2\Z\hookrightarrow\Z$ de $Z$-modules es un monomorfismo que no es una sección.  
-Similarmente, una retracción es siempre sobreyectiva y la recíproca no es cierta 
-ya que por ejemplo $\Z\to\Z/2$ es un epimorfismo de $\Z$-modules que no es una retracción. 
+A section is always injective. The converse statement is not true. For example, 
+the inclusion $2\Z\hookrightarrow\Z$ of $Z$-modules is an injective homomorphism 
+that is not a section. Similarly, a retraction is always surjective and
+the converse statement is not true. For example, 
+the canonical map $\Z\to\Z/2$ is a surjective homomorphism of $\Z$-modules
+that is not a retraction. 
  
 \begin{definition}
-	\index{Sucesiones exactas!euivalentes}
-	La sucesión exacta 
+	The exact sequences 
 	\[  
 		\xymatrix{
         0\ar[r]
@@ -127,7 +123,7 @@ ya que por ejemplo $\Z\to\Z/2$ es un epimorfismo de $\Z$-modules que no es una r
         & 0,
         }
       \]
-      y la sucesión exacta 
+      and 
       \[
         \xymatrix{
         0\ar[r]
