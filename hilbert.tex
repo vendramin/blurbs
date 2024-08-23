@@ -1,0 +1,338 @@
+\documentclass[graybox]{svmult}
+
+\input{mystuff}
+
+\begin{document}
+
+\title*{Hilbert's nullstellensatz theorem}
+\author{Leandro Vendramin}
+
+\institute{Leandro Vendramin \at Vrije Universiteit Brussel, \email{Leandro.Vendramin@vub.be}}
+
+\maketitle
+
+\section{Introduction}
+
+\section{Fields of quotients}
+
+% lecture 21
+Let $A$ be a non-empty set. A non-empty subset $R$ of $A\times A$ is called a \textbf{relation} on $A$. 
+We say that a relation $R$ on $A$ is an \textbf{equivalence relation} if 
+the following properties hold:
+\begin{enumerate}
+    \item $(a,a)\in R$ for all $a\in A$.
+    \item $(a,b)\in R$ implies $(b,a)\in R$.
+    \item $(a,b)\in R$ and $(b,c)\in R$ imply $(a,c)\in R$.
+\end{enumerate}
+
+Let $R$ be an equivalence relation on $A$. 
+We say that $a$ and $b$ are \textbf{equivalent} if $(a,b)\in R$. When $a$ and $b$ are equivalent, we often
+use the following notation: $a\backsim_B b$, or simply $a\backsim b$ when there is no risk of confusion. 
+The \textbf{equivalence class} 
+of an element $a\in A$ is the set
+\[
+[a]=\{b\in A:b\backsim a\}.
+\]
+We write $A/{\backsim}$ to denote the set of all equivalence classes in $A$. 
+
+\begin{example}
+    Let $A=\R^2$. For $p,q\in A$, $p\backsim q$ if and only if 
+    $\|p\|=\|q\|$, where $\|(x,y)\|=\sqrt{x^2+y^2}$. 
+    Then $\backsim$ is an equivalence relation on $A$. The equivalence classes
+    are the circles centered at $(0,0)$. 
+\end{example}
+
+\begin{example}
+    Let $A=\Z$. For $a,b\in A$, $a\backsim b$ if and only if $3$ divides $a-b$. 
+    Then $\backsim$ is an equivalence relation on $A$. There are three equivalence
+    classes:
+    \begin{align*}
+        [0] &=\{\dots,-6,-3,0,3,6,\dots\},\\
+        [1] &=\{\dots,-5,-2,1,4,7,\dots\},\\
+        [2] &=\{\dots,-4,-1,2,5,8,\dots\}.
+    \end{align*}
+\end{example}
+
+\begin{exercise}
+    Let $\backsim$ be an equivalence relation on a set $A$. Prove that  
+    $A/{\backsim}$ is a partition on $A$; that is, 
+    the following properties hold: 
+    \begin{enumerate}
+        \item Each $[a]$ is non-empty. 
+        \item If $[a]\cap [b]\ne\emptyset$, then $[a]=[b]$.
+        \item $A=\cup_{a\in A}[a]$. 
+    \end{enumerate}
+\end{exercise}
+
+In the previous exercise, the second property seems harder than the others. 
+Let us sketch the proof. If $c\in [a]\cap [b]$, then 
+$c\backsim a$ and $c\backsim b$. As $\backsim$ is an equivalence relation, 
+one obtains $a\backsim a$ and $c\backsim b$. Hence $a\backsim b$, because
+$\backsim$ is an equivalence relation. This means that $[a]=[b]$. 
+
+\begin{definition}
+    A non-zero commutative ring $R$ is an integral domain if $ab=0$ implies $a=0$ or $b=0$. 
+\end{definition}
+
+The ring $\Z$ of integers  is an integral domain. 
+The ring $\Z/6$ of integers modulo six is not. 
+
+\begin{exercise}
+    Prove that an integral domain satisfies the \textbf{cancellation law}:
+    \[
+    ab=ac\text{ and }a\ne 0\implies b=c.
+    \]
+\end{exercise}
+
+\begin{exercise}
+    Let $R$ be an integral domain and $S=R\setminus\{0\}$. 
+    On $R\times S$ define 
+    \[
+    (r,s)\backsim (r',s')\Longleftrightarrow rs'-r's=0.
+    \]
+    Prove that $\backsim$ is an equivalence relation. Notation: we write $r/s$ or $\frac{r}{s}$ 
+to denote the equivalence class of $(r,s)$.  
+\end{exercise}
+
+\begin{exercise}
+\label{xca:field_of_fractions}
+    Let $R$ be an integral domain and $S=R\setminus\{0\}$. Then 
+    $(R\times S)/{\backsim}$ is a field with
+    the operations
+    \[
+    \frac{r}{s}+\frac{r'}{s'}=\frac{rs'+r's}{ss'},
+    \quad 
+    \frac{r}{s}\frac{r'}{s'}=\frac{rr'}{ss'}.
+    \]
+\end{exercise}
+
+The previous exercise is easy but tedious. One needs to prove, for example, 
+that these operations are well-defined. In the case of the addition, 
+this means the following: 
+\[
+\frac{r}{s}\backsim\frac{r_1}{s_1}\text{ and } 
+\frac{r'}{s'}\backsim\frac{r'_1}{s'_1}\implies 
+\frac{r}{s}+\frac{r'}{s'}\backsim\frac{r_1}{s_1}+\frac{r'_1}{s'_1}.
+\]
+
+\begin{definition}
+    Let $R$ be an integral domain and $S=R\setminus\{0\}$. 
+    The field $(R\times S)/{\backsim}$ of Exercise \ref{xca:field_of_fractions} 
+    is called the \textbf{field of fractions of $R$}. 
+    Notation: $F(R)=(R\times S)/{\backsim}$. 
+\end{definition}
+
+Recall that for a ring $R$, 
+$\mathcal{U}(R)$ is the group of invertible elements of $R$. 
+
+\begin{exercise}
+\label{xca:inclusion}
+    Let $R$ be an integral domain. Prove that 
+    the map $\varphi\colon R\to F(R)$, $x\mapsto x/1$, is an injective
+    ring homomorphism. 
+\end{exercise}
+
+\begin{exercise}
+\label{xca:exists_f}
+    Let $R$ be an integral domain. 
+    If $f\colon R\to T$ is a ring homomorphism such that 
+    $f(x)\in\mathcal{U}(T)$ for all $x\in R$, then 
+    there exists a unique ring homomorphism 
+    $\overline{f}\colon F(R)\to T$ such that 
+    $\overline{f}\circ\varphi=f$, where $\varphi$ is the map 
+    of Exercise \ref{xca:inclusion}.
+\end{exercise}
+
+To solve Exercise \ref{xca:exists_f}, the crucial step is 
+to show that the map
+$\overline{f}\colon F(R)\to T$, $r/s\mapsto f(r)f(s)^{-1}$,  
+is a well-defined ring homomorphism. To prove that $\overline{f}$ 
+is unique, 
+let $g\colon F(R)\to T$ be a ring homomorphism 
+such that $g\circ\varphi =f$. Then 
+\[
+g(r/s)=g(\varphi(r)\varphi(s)^{-1})=g(\varphi(r))g(\varphi(s))^{-1}
+=f(r)f(s)^{-1}=\overline{f}(r/s)
+\]
+for all $r\in R$ and $s\in S$. 
+
+\begin{exercise}
+\label{xca:exists_f_fields}
+    Let $R$ be an integral domain, $E$ be a field and 
+    $f\colon R\to E$ be an injective ring
+    homomorphism. Prove that there exists a unique injective
+    ring homomorphism $\overline{f}\colon F(R)\to E$ such that 
+    $\overline{f}|_{R}=f$. 
+\end{exercise}
+
+\section{Hilbert's weak nullstellensatz}
+
+% lecture 22
+
+\begin{theorem}[Hilbert]
+\label{thm:Hilbert_weak}
+    The maximal ideals of $\C[X_1,\dots,X_n]$ are in bijective
+    correspondence with points of $\C^n$. 
+\end{theorem}
+
+We start with an exercise. 
+
+\begin{exercise}
+    Let $\C$ be a subring of a ring $R$. Prove that 
+    $R$ is a complex vector space. 
+\end{exercise}
+
+Let $M$ be a maximal ideal of $\C[X_1,\dots,X_n]$ 
+and $E=\C[X_1,\dots,X_n]/M$. Let 
+$\pi\colon \C[X_1,\dots,X_n]\to E$ be 
+the canonical map. Since the composition 
+\[
+\C\hookrightarrow \C[X_1,\dots,X_n]\xrightarrow{\pi} E
+\]
+is an injective ring homomorphism, 
+the previous exercise 
+implies that 
+$E$ is a complex vector space. 
+
+\begin{lemma}
+    Let $M$ be a maximal ideal of $\C[X_1,\dots,X_n]$. 
+    The complex vector space  
+    $E=\C[X_1,\dots,X_n]/M$ is spanned by 
+    a countable set of elements. 
+\end{lemma}
+
+\begin{proof}
+    Let $\pi\colon \C[X_1,\dots,X_n]\to E$ be the canonical map. 
+    The (countable) set of monomials of the form 
+    \[
+    X_1^{i_1}X_2^{i_2}\cdots X_n^{i_n}
+    \]
+    is a basis of $\C[X_1,\dots,X_n]$. Since $\pi$ is a surjective linear map, 
+    the images 
+    $\pi(X_1^{i_1}X_2^{i_2}\cdots X_n^{i_n})$ span 
+    $E$. 
+\end{proof}
+
+\begin{lemma}
+    Let $V$ be a complex 
+    vector space spanned by a countable set of vectors. Then 
+    every independent subset of $V$ is countable (i.e., 
+    finite or countably infinite). 
+\end{lemma}
+
+\begin{proof}
+    Let $S=\{v_1,v_2,\dots\}$ be an ordered set of generators of $V$. For each $n\geq1$, let 
+    $S_n=\{v_1,\dots,v_n\}$ and 
+    $V_n=\langle S_n\rangle=\langle v_1,\dots,v_n\rangle$ 
+    be the vector space spanned by $v_1,\dots,v_n$. Since every 
+    element of $V$ is a linear combination of elements of $S$, 
+    \[
+    \bigcup_{n\geq1}V_n=V.
+    \]
+    Let $L$ be an independent subset of $V$. Then every 
+    $L_n=L\cap V_n\subseteq V_n$ is linearly independent and
+    therefore $|L_n|\leq n$. Moreover, 
+    $L=\cup_{n\geq 1}L_n$ is countable, because
+    $V=\cup_{n\geq1}V_n$. 
+\end{proof}
+
+Let $\C(X)$ be the field of fractions of $\C[X]$. 
+
+\begin{lemma}
+    $\C(X)$ is a complex vector space 
+    and $\{(X-\alpha)^{-1}:\alpha\in\C\}$ is an independent set. 
+\end{lemma}
+
+\begin{proof}
+    If $\sum_{j=1}^k\lambda_j(X-\alpha_j)^{-1}=0$ with
+    all the elements $\alpha_1,\dots,\alpha_k\in\C$ different 
+    and $\lambda_1,\dots,\lambda_k\ne0$, then 
+    \begin{multline*}
+        0 = \lambda_1(X-\alpha_2)\cdots(X-\alpha_k)
+        +\lambda_2(X-\alpha_1)(X-\alpha_3)\cdots(X-\alpha_k)+\cdots
+        \\\cdots+\lambda_k(X-\alpha_1)\cdots(X-\alpha_{k-1}).
+    \end{multline*}
+    If $X=\alpha_1$, then 
+    $\lambda_1(\alpha_1-\alpha_2)\cdots(\alpha_1-\alpha_k)=0$. Since $\alpha_i\ne\alpha_j$ for all $i\ne j$, 
+    it follows that 
+    $(\alpha_1-\alpha_2)\cdots(\alpha_1-\alpha_k)\ne0$. Thus 
+    $\lambda_1=0$. Similarly, 
+    if $X=\alpha_i$, then $\lambda_i=0$. Hence
+    the set 
+    \[
+    \left\{\frac{1}{X-\alpha}:\alpha\in\C\right\}
+    \]
+    is independent. 
+\end{proof}
+
+\begin{exercise}
+\label{xca:C[X]maximal_ideals}
+    Describe the maximal ideals of $\C[X]$. 
+\end{exercise}
+
+We are ready to prove Hilbert's theorem.
+
+\begin{proof}[Proof of Theorem \ref{thm:Hilbert_weak}]
+    Let $M$ be a maximal ideal of $\C[X_1,\dots,X_n]$ and 
+    \[
+    E=\C[X_1,\dots,X_n]/M.
+    \]
+    Then $E$ is a field. 
+    For each $i\in\{1,\dots,n\}$, the restriction 
+    \[
+    f_i = \pi|_{\C[X_i]}\colon \C[X_i]\to E
+    \]
+    is a ring homomorphism. Then either $\ker f_i=\{0\}$ 
+    or $\ker f_i$ is a maximal ideal. By Exercise
+    \ref{xca:C[X]maximal_ideals}, the maximal ideals 
+    of $\C[X_i]$ are of the form $(X_i-a_i)$ for some
+    $a_i\in\C$. 
+
+    \begin{claim}
+        $\ker f_i\ne\{0\}$. 
+    \end{claim}
+
+    If not, $f_i\colon \C[X_i]\to E$ is an injective ring
+    homomorphism. By Exercise \ref{xca:exists_f_fields}, there exists
+    a unique injective ring homomorphism 
+    $\overline{f}_i\colon\C(X_i)\to E$ such that 
+    $\overline{f}_i|_{\C[X_i]}=f_i$. Thus $E$ contains a 
+    field isomorphic to $\C(X_i)$, a contradiction. 
+
+    \bigskip
+    Note that $\C(X_i)$ and $E$ are complex vector spaces. 
+    Since $E$ contains a countable basis, 
+    every independent subset of $E$ is finite or countably infinite. 
+    But $\C(X_i)$ contains a non-countable independent subset:
+    \[
+        \left\{\frac{1}{X-\alpha}:\alpha\in\C\right\}
+    \]
+
+    Conversely, if $a=(a_1,\dots,a_n)\in\C^n$, let $s_a\colon\C[X_1,\dots,X_n]\to\C$ 
+    be the evaluation homomorphism, that is $s_a(X_i)=a_i$ for all $i\in\{1,\dots,n\}$. 
+    Since $s_a$ is surjective, $\C[X_1,\dots,X_n]/\ker s_a\simeq\C$  is a field. Thus $\ker s_a$ 
+    is a maximal ideal of $\C[X_1,\dots,X_n]$. It is an exercise to show that 
+    $\ker s_a=(X_1-a_1,\dots,X_n-a_n)$. From this the claim follows. 
+\end{proof}
+
+% \begin{proof}
+%     The map $\C\times R\to R$, $(\lambda,x)\mapsto \lambda x$, 
+%     satisfies the following properties:
+%     \begin{enumerate}
+%         \item $\lambda(\mu x)=(\lambda\mu)x$ for all 
+%             $\lambda,\mu\in\C$ and $x\in R$. 
+%         \item $1x=x$ for all $x\in R$. 
+%         \item $(\lambda+\mu)x=\lambda x+\mu x$ for all 
+%             $\lambda,\mu\in\C$ and $x\in R$. 
+%         \item $\lambda(x+y)=\lambda x+\lambda y$ for all 
+%             $\lambda\in C$ and $x,y\in R$. 
+%     \end{enumerate}
+%     Thus $R$ is a complex vector space. 
+% \end{proof}
+
+
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}
