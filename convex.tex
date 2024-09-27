@@ -27,6 +27,20 @@
 We present a proof of Fermat's two squares theorem and Lagrange's four squares theorem. In both cases, we use ideas from convex geometry, specifically Minkowski's theorem.
 }
 
+\section{Introduction}
+
+Given a positive integer $n$, it is an 
+interesting question to know whether it is a sum of squares. Around 1640, Fermat 
+found his result on sums of two squares (see Theorems \ref{thm:Fermat} and \ref{thm:2squares}). It was a century later, in 1749, that Euler managed to provide 
+the first published proof of the \emph{Two Squares Theorem} by following Fermat’s ideas.
+Later, in 1797, Legendre published his famous \emph{Three Squares Theorem}, 
+which provides a classification for $m = 3$ (see Theorem \ref{thm:Legendre}).
+It was actually a bit earlier in 1770 that Lagrange proved that every integer 
+can be represented as a sum of four squares (see Theorem \ref{thm:Lagrange}). 
+This completed the picture, as for $m > 4$, 
+one can simply add squares of zeros as necessary to express any integer as a sum of $m$ squares. 
+
+
 \section{Blichfeldt's theorem}
 
 Let $n\geq2$. We restrict our attention 
@@ -143,7 +157,8 @@ of the form
 \[
 v=\sum_{j=1}^nm_ja_j
 \]
-for $m_1,\dots,m_n\in\Z$. For each $S\subseteq\R^n$, 
+for $m_1,\dots,m_n\in\Z$. 
+For each $S\subseteq\R^n$, 
 let 
 \[
 AS=\{Av:v\in S\}.
@@ -161,7 +176,8 @@ AS=\{Av:v\in S\}.
 \end{exercise}
 
 The following exercise gives an extension of Minkowski's theorem (Theorem~\ref{thm:Minkowski}) 
-to sets of the form $A\Z^n$ for $A\in\GL_n(\R)$. Such sets are called \textbf{lattices}. 
+to sets of the form $A\Z^n$ for $A\in\GL_n(\R)$. Such sets are called \textbf{lattices}. The \textbf{determinant} of the lattice 
+$\Lambda$ is defined as the number $\det\Lambda=|\det A|$. 
 
 \begin{exercise}
 \label{xca:Minkownski}
@@ -260,7 +276,7 @@ To prove Fermat's theorem, we shall need some lemmas.
     for some $m_1,m_2\in\Z$ and hence $\|\alpha\|^2=\alpha_1^2+\alpha_2^2\equiv 0\bmod p$. 
     Let $K=B(0,\sqrt{2p})$. Then $K$ is bounded, convex and symmetric, and 
     $\vol(K)=2\pi p>4\det\Lambda$. By Minkowski's theorem (Exercise~\ref{xca:Minkownski}),
-    there exists $0\ne \alpha\in\alpha=(\alpha_1,\alpha_2)\in K\cap\Lambda$. Since 
+    there exists a non-zero $\alpha=(\alpha_1,\alpha_2)\in K\cap\Lambda$. Since 
     $0<\|\alpha\|^2=\alpha_1^2+\alpha_2^2<2p$ and $\alpha_1^2+\alpha_2^2\equiv 0\bmod p$, 
     \[
     p=\alpha_1^2+\alpha_2^2.\qedhere 
@@ -273,7 +289,7 @@ With Fermat's theorem and
 the formula 
 \begin{equation}
 \label{eq:Diophantus}
-(a^2+b^2)(c^2+d^2)=(ac-bd)^2+(ac+bd)^2
+(a^2+b^2)(c^2+d^2)=(ac+bd)^2+(ad-bc)^2
 \end{equation}
 we are now ready to prove Theorem~\ref{thm:2squares}. 
 
@@ -300,8 +316,12 @@ We shall need a lemma.
 \end{lemma}
 
 \begin{proof}
-    Let $A=\{a^2:0\leq a\leq (p-1)/2\}$ and 
-    $B=\{-b^2-1:0\leq b\leq (p-1)/2\}$. Note that 
+    Let 
+    \begin{align*}
+         &A=\{a^2:0\leq a\leq (p-1)/2\}\subseteq\Z/p,\\
+         &B=\{-b^2-1:0\leq b\leq (p-1)/2\}\subseteq\Z/p.
+    \end{align*}   
+    Note that 
     $|A|=|B|=(p+1)/2$. (For example, 
     if $a,a_1\in A$ and $a^2\equiv a_1^2\bmod p$, then 
     \[
@@ -402,7 +422,7 @@ The next three exercises were borrowed from \cite{MR1083765}.
     % are in bijective 
     % correspondence: Let $n=x_1^2+x_2^2+x_3^2+x_4^2$ with $x_1\geq x_2\geq x_3\geq x_4\geq 0$. If 
     % $n\equiv0\bmod 8$, then $x_j\equiv0\bmod 2$ for all $j\in\{1,2,3,4\}$. Thus 
-    % \[
+   % \[
     % 8n=(x_1/2)^2+(x_2/2)^2+(x_3/2)^2+(x_4/2)^2.
     % \]
     % Conversely, if $2n=x_1^2+x_2^2+x_3^2+x_4^2$, then 
@@ -427,11 +447,12 @@ The problem of determining which numbers can be written as a sum of three square
 is harder. For the history related to the problem, we refer to \cite[Chapter VII]{MR245500}.
 
 \begin{theorem}[Legendre]
+\label{thm:Legendre}
     Let $n$ be a positive integer. Then $n$ is a sum of three squares 
     if and only if $n$ is not of the form $4^a(8b+7)$. 
 \end{theorem}
 
-In \cite{MR85275}, Ankeny published a proof beautiful that uses Minkowski's theorem. We will
+In \cite{MR85275}, Ankeny published a beautiful proof that uses Minkowski's theorem. We will
 not discuss Legendre's theorem here. Instead, we
 will discuss some applications.
 
