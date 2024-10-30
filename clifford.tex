@@ -1,0 +1,158 @@
+\documentclass[graybox]{svmult}
+
+\input{mystuff}
+
+\begin{document}
+
+\title*{Clifford algebras}
+\author{Leandro Vendramin}
+
+\institute{Leandro Vendramin \at Vrije Universiteit Brussel, \email{Leandro.Vendramin@vub.be}}
+
+\maketitle
+
+\abstract{}
+
+\section{Clifford algebras}
+
+Let $K$ be a field of characteristic $\ne 2$. 
+
+\begin{definition}
+    \index{Algebra!Clifford}
+    For $a_1,\dots,a_n\in K$, 
+    the \emph{Clifford algebra}
+    $\operatorname{C}_K(a_1,\dots,a_n)$ is defined
+    as the $K$-algebra with generators
+    $x_1,\dots,x_n$ and relations
+    \begin{align*}
+    & x_ix_j=-x_jx_i && 1\leq i<j\leq n,\\
+    & x_i^2=a_i && 1\leq i\leq n.    
+    \end{align*}
+\end{definition}
+
+\begin{example}
+    If $a_1=\cdots=a_n=0$, then 
+    $\operatorname{C}_K(a_1,\dots,a_n)=\Lambda_n(K)$, 
+    the \emph{exterior algebra}.
+\end{example}
+
+\begin{example}
+    For $a,b\in K$, 
+    $\operatorname{C}_K(a,b)=(a,b)_K$, 
+    the \emph{quaternion algebra}. 
+\end{example}
+
+\begin{theorem}
+    Let $a_1,\dots,a_n\in K$ and 
+    $A=\operatorname{C}_K(a_1,\dots,a_n)$. 
+    \begin{enumerate}
+        \item $\dim A=2^n$. 
+        \item $J(A)=\{0\}$ if and only if
+        $a_i\ne 0$ for all $i\in\{1,\dots,n\}$. 
+        \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+   Let us prove (1). Every element $a\in A$ 
+   can be written as a finite sum of the form
+   \[
+   a=\lambda_0+\sum_{i=1}^m\lambda_iz_i,
+   \]
+   for some $\lambda_0,\dots,\lambda_m\in K$ and 
+   some monomial $z_j$ in $x_1,\dots,x_n$. Since 
+   $x_ix_j=-x_jx_i$ whenever $i\ne j$ and 
+   $x_i^2=a_i$ for all $i\in\{1,\dots,n\}$, each 
+   $z_j$ is of the form 
+   \[
+   \lambda x_1^{\alpha_1}\cdots x_n^{\alpha_n}
+   \]
+    for some $\lambda\in K$ and 
+    $\alpha_1,\dots,\alpha_n\in\{0,1\}$. By convention, 
+    $x_1^0\cdots x_n^0=1$. Thus 
+    \begin{equation}
+    \label{eq:basis}
+    \{x_1^{\alpha_1}\cdots x_n^{\alpha_n}:0\leq\alpha_1,\dots,\alpha_n\leq 1\}
+    \end{equation}
+    is a $K$-basis of $A$. 
+    Thus $\dim A=2^n$. 
+
+   Let us prove (2). First assume that $a_i=0$ for some $i\in\{1,\dots,n\}$. Since 
+   $x_i^2=a_i=0$, $(ax_i)^2=0$ for all $a\in A$. Thus 
+   $1-ax_i\in\mathcal{U}(A)$, where
+   \[
+   (1-ax_i)^{-1}=1+ax_i
+   \]
+   Hence $x_i\in J(A)$. In particular, $J(A)\ne\{0\}$. 
+   Conversely, assume that 
+   $a_i\ne0$ for all $i\in\{1,\dots,n\}$. Each element
+   of the basis \eqref{eq:basis} is invertible, 
+   as $x_i^2=a_i\ne 0$ implies that 
+   $x_i^{-1}=a_i^{-1}x_i$. Let 
+   $\rho\colon A\to\End_K(A)$, $a\mapsto\rho_a$, where
+   $\rho_a\colon A\to A$, $z\mapsto az$. Then $\rho$ is a $K$-algebra
+   homomorphism. Let $\alpha\colon A\to K$, $a\mapsto\trace\rho_a$. 
+   Then $\alpha(1)=2^n$ since $\rho_1$ is the identity. Moreover, 
+   $\alpha(x_1)=\trace\rho_{x_1}=0$, since
+   $\rho_{x_1}(z)=x_1z\ne z$ for all basis vector 
+   $z$ different from $x_1$ and therefore the diagonal entries
+   of $\rho_{x_1}$ are zero. Note that
+   if $a\in A$ is nilpotent, that is  
+   $a^m=0$ for some $m$, then $(\rho_a)^m=\rho_{a^m}=\rho_0=0$
+   and hence 
+   $\alpha(a)=\trace\rho_a=0$. 
+   Let now $a\in J(A)$. Since 
+   $J(A)\ne A$, $a\ne 1$. Moreover, since $\dim A<\infty$, $A$ is artinian. Thus $a$ is nilpotent, that is
+   $a^m=0$ for some $m$. Then 
+   $(\rho_a)^m=\rho_{a^m}=\rho_0=0$
+   and hence 
+   $\alpha(a)=\trace\rho_a=0$. Write $a$ in the basis \eqref{eq:basis}, say 
+   $a=\sum_{i=1}^{2^n} \lambda_iz_i$
+   for some $\lambda_1,\dots,\lambda_{2^n}\in K$, where by convention $z_1=1$. Then 
+   \[
+0=\alpha(a)=\sum_{i=1}^{2^n}\lambda_i\alpha(z_i)=\lambda_1\alpha(1)=\lambda_12^n.
+   \]
+   Since the characteristic of $K$ is $\ne2$, 
+   $\lambda_1=0$. Now, since 
+   the coefficient 
+   of $z_1$ in $z_i^{-1}a\in J(A)$ is exactly $\lambda_i$, 
+   it follows that $\lambda_i=0$ for all $i\in\{1,\dots,n\}$. Thus $a=0$. 
+\end{proof}
+
+\begin{exercise}
+\label{xca:Clifford_semisimple}
+    Let $a_1,\dots,a_n\in K$ and 
+    $A=\operatorname{C}_K(a_1,\dots,a_n)$. Prove that
+    $A$ is semisimple if and only if 
+    $a_i\ne 0$ for all $i\in\{1,\dots,n\}$. 
+\end{exercise}
+
+\begin{exercise}
+    Let $a_1,\dots,a_n\in K$. Compute 
+    the center of  
+    $\operatorname{C}_K(a_1,\dots,a_n)$. 
+\end{exercise}
+
+The previous exercise requires 
+to consider two cases, depending on whether 
+$n$ is even or not. For a proof, see
+for example \cite[Chapter 1]{zbMATH01511060}. 
+
+% Let $V$ be a finite-dimensional $K$-vector space
+% and $B\colon V\times V\to K$ a bilinear form. The associated \emph{quadratic form} is $Q\colon V\to K$, 
+% $Q(x)=B(x,x)$. 
+
+% \begin{definition}
+%     A \emph{quadratic vector space} is a pair $(V,Q)$, 
+%     where $V$ is a finite-dimensional $K$-vector space
+%     and $Q\colon V\to K$ is the quadratic 
+%     of a symmetric bilinear form $B$. 
+% \end{definition}
+
+% \begin{exercise}
+% \end{exercise}
+
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}
