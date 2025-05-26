@@ -1,27 +1,24 @@
-\documentclass[graybox]{svmult}
-
+\documentclass[12pt]{amsproc}
+\newcommand{\course}{A short proof of Wedderburn theorem}
 \input{mystuff}
 
 \begin{document}
 
-\title*{A short proof of Wedderburn theorem}
-\author{Leandro Vendramin}
-
-\institute{Leandro Vendramin \at Vrije Universiteit Brussel, \email{Leandro.Vendramin@vub.be}}
+\begin{abstract}
+We present Henderson's proof for Wedderburn's theorem and Nicholson's proof for the Artin–Wedderburn theorem.
+\end{abstract}
 
 \maketitle
-
-\abstract{We present Henderson's proof for Wedderburn's theorem and Nicholson's proof for the Artin–Wedderburn theorem.}
 
 \section{Wedderburn's theorem}
 
 In this note, all algebras are unitary algebras over a fixed field $K$. 
 
-A \textbf{left ideal} (resp. right ideal) 
+A \emph{left ideal} (resp. right ideal) 
 of an algebra
 $A$ is an additive subgroup $I$ of $A$ such that 
 $ax\in I$ (resp $xa\in I$) 
-for all $a\in A$ and $x\in I$. An \textbf{ideal} of $A$ 
+for all $a\in A$ and $x\in I$. An \emph{ideal} of $A$ 
 is a subset that is both a left and a right ideal of $A$. 
 
 \begin{exercise}
@@ -50,11 +47,11 @@ with the usual convention that the empty sum is equal to zero.
 
 \begin{definition}
 An algebra $A$ is said to be 
-\textbf{semiprime} if $I^2\ne\{0\}$ for every non-zero ideal $I$ of~$A$.	
+\emph{semiprime} if $I^2\ne\{0\}$ for every non-zero ideal $I$ of~$A$.	
 \end{definition}
 
 \begin{definition}
-A non-zero left ideal $I$ of $A$ is \textbf{minimal} if 
+A non-zero left ideal $I$ of $A$ is \emph{minimal} if 
 $J\subseteq I$ for some non-zero 
 left ideal $J$ of $A$ implies $J=I$. 
 \end{definition}
@@ -67,7 +64,7 @@ left ideal $J$ of $A$ implies $J=I$.
 
 \begin{definition}
     An element $e$ of an algebra $A$ is said to be 
-    \textbf{idempotent} if $e^2=e$. 
+    \emph{idempotent} if $e^2=e$. 
 \end{definition}
 
 Trivial examples of idempotents of an algebra $A$ 
@@ -105,8 +102,13 @@ if $x\in K$, then
 \[
 (xe-x)u=x(eu)-xu=xu-xu=0.
 \]
+
 Note that $L$ is a left ideal of $A$. Moreover, $L\ne K$ (otherwise, 
-if $L=K$, then $\{0\}\ne Ku=\{0\}$, a contradiction). 
+if $L=K$, then 
+\[
+\{0\}\ne Ku=\{0\},
+\]
+a contradiction). 
 Since $K$ is a minimal left ideal, 
 $L=\{0\}$. Thus $xe=e$ for all $x\in K$. In particular, $e^2=e$. 
 
@@ -260,7 +262,7 @@ $I^2\ne\{0\}$, otherwise, $(IA)^2=\{0\}$. By Brauer's lemma, there exists an ide
 $e\in I$ such that $I=Ae$. 
 \end{proof}
 
-Recall that a proper (left) ideal $M$ of an algebra $A$ is said to be \textbf{maximal} 
+Recall that a proper (left) ideal $M$ of an algebra $A$ is said to be \emph{maximal} 
 if the only ideals $K$ such that $M\subseteq K\subseteq A$ are $K=M$ and $K=A$. Every
 finite-dimensional algebra has maximal ideals. 
 

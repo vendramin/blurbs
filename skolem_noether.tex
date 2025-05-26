@@ -1,17 +1,14 @@
-\documentclass[graybox]{svmult}
-
+\documentclass[12pt]{amsproc}
+\newcommand{\course}{The Skolem--Noether theorem}
 \input{mystuff}
 
 \begin{document}
 
-\title*{The Skolem--Noether theorem}
-\author{Leandro Vendramin}
-
-\institute{Leandro Vendramin \at Vrije Universiteit Brussel, \email{Leandro.Vendramin@vub.be}}
+\begin{abstract}
+We present an elementary version of the celebrated Skolem--Noether theorem.
+\end{abstract}
 
 \maketitle
-
-\abstract{We present an elementary version of the celebrated Skolem--Noether theorem.}
 
 \section{Introduction}
 
@@ -19,7 +16,7 @@
 
 \begin{definition}
     Let $K$ be a field. 
-	An algebra $A$ (over $K$) is \textbf{central} if $Z(A)=K$. 
+	An algebra $A$ (over $K$) is \emph{central} if $Z(A)=K$. 
 \end{definition}
 
 If $K$ is a field, then $M_n(K)$ is a central algebra.
@@ -72,7 +69,7 @@ for all $a,b\in A$.
 
 \begin{definition}
 	\index{Algebra!of multipliers}
-	Let $A$ be an algebra. The \textbf{algebra of multipliers} of $A$ 
+	Let $A$ be an algebra. The \emph{algebra of multipliers} of $A$ 
 	is 
 	\[
 		M(A)=\left\{\sum_{j=1}^n L_{a_i}R_{b_i}:n\in\Z_{\geq0},\,a_1,\dots,a_n,b_1,\dots,b_n\in A\right\}.
@@ -168,7 +165,7 @@ if  $a_1xb_1=0$ for all $x\in A$ and $b_1\ne0$, then
 \begin{definition}
 	\index{Automorfism!inner}
 	Let $R$ be a unitary ring. An automorphism $f\in\Aut(R)$ is 
-	\textbf{inner} is there exists an invertible $r\in R$ such that 
+	\emph{inner} is there exists an invertible $r\in R$ such that 
 	$f(x)=rxr^{-1}$ for all $x\in R$.
 \end{definition}
 

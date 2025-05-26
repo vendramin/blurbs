@@ -1,5 +1,11 @@
-\documentclass[graybox]{svmult}
+%\documentclass[graybox]{svmult}
+%\input{mystuff}
+
+\documentclass[12pt]{amsproc}
+\newcommand{\course}{Convex sets and sums of squares}
 \input{mystuff}
+
+\newcommand{\vol}{\operatorname{vol}}
 
 % To change 
 % 0.3333333333 for triangular numbers
@@ -14,18 +20,15 @@
   }
 }
 
+
 \begin{document}
 
-\title*{Convex sets and sums of squares}
-\author{Leandro Vendramin}
+\begin{abstract}
+We present a proof of Fermat's two squares theorem and Lagrange's four squares theorem. In both cases, we use ideas from convex geometry, specifically Minkowski's theorem.
+\end{abstract}
 
-\institute{Leandro Vendramin \at Vrije Universiteit Brussel, \email{Leandro.Vendramin@vub.be}}
 
 \maketitle
-
-\abstract{
-We present a proof of Fermat's two squares theorem and Lagrange's four squares theorem. In both cases, we use ideas from convex geometry, specifically Minkowski's theorem.
-}
 
 \section{Introduction}
 
@@ -50,7 +53,7 @@ Riemann integrals.
 
 For a vector 
 $x=(x_1,\dots,x_n)\in\R^n$, 
-let $\|x\|=\sqrt{x_1^2+\cdots+x_n^2}$. 
+let $\|x\|=\sqrt{x_1^2+\cdots+x_n^2}$ be its \emph{norm}.  
 For $r>0$, let $B(0,r)=\{x\in\R^n:\|x\|\leq r\}$. Then
 \[
 \vol(B(0,r))=\begin{cases}
@@ -117,7 +120,7 @@ such that $0\ne v-w\in\Z^n$.
 In this section, we derive Minkowski's theorem from Theorem~\ref{thm:Blichfeldt}. Minkowski proved his theorem in 1889, long before Blichfeldt found \cite{MR1500976} the alternative proof we present here. 
 
 \begin{definition}
-A subset $X\subseteq\R^n$ is said to be \textbf{convex} 
+A subset $X\subseteq\R^n$ is said to be \emph{convex} 
 if for every $v,w\in X$, 
 the line segment 
 $\{tv+(1-t)w:0\leq t\leq 1\}$ 
@@ -125,7 +128,7 @@ joining $v$ and $w$ is contained in $X$.
 \end{definition}
 
 \begin{definition}
-    A subset $X\subseteq\R^n$ is said to be \textbf{symmetric} 
+    A subset $X\subseteq\R^n$ is said to be \emph{symmetric} 
     if $v\in X\Longleftrightarrow -v\in X$.
 \end{definition}
 
@@ -176,7 +179,7 @@ AS=\{Av:v\in S\}.
 \end{exercise}
 
 The following exercise gives an extension of Minkowski's theorem (Theorem~\ref{thm:Minkowski}) 
-to sets of the form $A\Z^n$ for $A\in\GL_n(\R)$. Such sets are called \textbf{lattices}. The \textbf{determinant} of the lattice 
+to sets of the form $A\Z^n$ for $A\in\GL_n(\R)$. Such sets are called \emph{lattices}. The \emph{determinant} of the lattice 
 $\Lambda$ is defined as the number $\det\Lambda=|\det A|$. 
 
 \begin{exercise}
@@ -328,7 +331,11 @@ We shall need a lemma.
     p\mid (a^2-a_1^2)=(a-a_1)(a+a_1).
     \]
     Since $p$ is prime, $p$ divides $a-a_1$ or $p$ divides $a+a_1$. If $p$ divides $a+a_1$, 
-    then $p\leq a+a_1\leq (p-1)/2+(p-1)/2=p-1$, a contradiction. Thus $a\equiv a_1\bmod p$.) 
+    then 
+    \[
+    p\leq a+a_1\leq (p-1)/2+(p-1)/2=p-1,
+    \]
+    a contradiction. Thus $a\equiv a_1\bmod p$.) 
     Since $|A\cup B|\leq p$, $A\cap B\ne\emptyset$. Hence there exists 
     $a^2=-b^2-1\in A\cap B$ with $0\leq a,b\leq (p-1)/2$. 
 \end{proof}

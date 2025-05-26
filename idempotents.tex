@@ -1,0 +1,277 @@
+\documentclass[12pt]{amsproc}
+\newcommand{\course}{Idempotents}
+\input{mystuff}
+
+\begin{document}
+
+\begin{abstract}
+\end{abstract}
+
+\maketitle 
+
+\section{Introduction}
+
+Let $R$ be a unitary ring, not necessarily commutative. Following
+classical algebra books (e.g. \cite{zbMATH00107550}) we will 
+review some aspects of the theory of idempotents elements. 
+
+\begin{definition}
+    Let $R$ be a ring. An element $e\in R$ is said to be
+    \emph{idempotent} if $e^2=e$. 
+\end{definition}
+
+A non-zero ring always has two idempotents, namely 0 and 1. If $e$ is an idempotent, then 
+so is $1-e$, as 
+\[
+(1-e)^2=1-2e+e^2=1-e.
+\]
+
+\begin{example}
+    Let $G$ be a finite group. Then 
+    $e=\frac{1}{|G|}\sum_{g\in G}g$ is a central 
+    idempotent of $\C[G]$. 
+\end{example}
+
+\begin{example}
+    $\begin{pmatrix}
+        a & b\\
+        c & d
+    \end{pmatrix}$
+    is idempotent if and only if
+    $d = 1 - a$ and $bc = a - a^2$. For example...
+\end{example}
+
+\begin{exercise}
+    Let $R$ be a ring and $e\in R$ be such that 
+    $e^2\ne 0$. Prove that 
+    the element 
+    $e+R$ is an idempotent of $R/(e^2-e)$. 
+\end{exercise}
+
+% https://www.maths.usyd.edu.au/u/bobh/UoS/replec18.pdf
+% https://math.stackexchange.com/questions/2372039/matrix-units-for-mathbbcs-3
+% https://people.brandeis.edu/~igusa/Math131b/Char1.pdf
+
+\begin{example}
+    There are 8? idempotents
+    in the group algebra $\C[C_3]$. 
+    % https://math.stackexchange.com/questions/451280/find-all-idempotent-elements-in-the-group-algebra-mathbb-cc-3
+\end{example}
+
+\begin{exercise}
+\label{xca:eRe}
+    Let $R$ be a ring and $e\in R$ be an idempotent. 
+    Prove that $eRe$ is a unitary ring.
+\end{exercise}
+
+If $e\ne 1$ in Exercise~\ref{xca:eRe}, 
+$eRe$ is not a subring of $R$. Moreover, if $e$ is not
+central, then $eRe\not\simeq R$. 
+
+\begin{example}
+    ...
+\end{example}
+
+In this notes, \emph{central} idempotents, that idempotent 
+that belong to the center of the ring, will play 
+an important role. Note that if $e$ is a central 
+idempotent, then so is $1-e$. 
+
+\begin{exercise}
+\label{xca:surjective_homomorphism}
+Let $R$ be a ring and $e\in R$ be a central idempotent. 
+Prove that $R\to eRe$, $x\mapsto exe$, is a surjective homomorphism. 
+\end{exercise}
+
+\section{Projectors}
+
+\begin{definition}
+Let $M$ be an $R$-module. Assume that $M=K\oplus K_1$ 
+for some $R$-submodules $K$ and $K_1$ of $M$. The \emph{projection} of $M$ on $K$ along $K_1$ is the module homomorphism 
+$p_K\colon M\to K$, $m\mapsto k$ (where $m=k+k_1$ for unique $k\in K$ and $k_1\in K_1$).      
+\end{definition}
+
+\begin{exercise}
+\label{xca:unique}
+    Let $M$ be an $R$-module. Assume that $M=K\oplus K_1$ 
+    for some $R$-submodules $K$ and $K_1$ of $M$. Prove that the projection $p$ of $M$ on $K$ is the unique epimorphism such that 
+    $\ker p=K_1$ and $p|_K=\id_K$. 
+\end{exercise}
+
+\begin{exercise}
+    \label{xca:kernels}
+    Let $M$ be an $R$-module. Assume that $M=K\oplus K_1$ 
+    for some $R$-submodules $K$ and $K_1$ of $M$. Let $p$ be the projection of $M$ on $K$ along $K_1$. 
+    Prove that $\id-p$ is a projector such that 
+    \begin{enumerate}
+        \item $\ker p=\{m\in M:(\id-p)(m)=m\}=\im(\id-p)$.
+        \item $\im p=\{m\in M:p(m)=m\}=\ker(\id-p)$.
+        \item $M=p(M)\oplus (\id-p)(M)$. 
+    \end{enumerate}    
+\end{exercise}
+
+\begin{proposition}
+    Let $M$ be an $R$-module. Assume that $M=K\oplus K_1$ 
+    for some $R$-submodules $K$ and $K_1$ of $M$. 
+    Let $p\colon M\to K$ be the projection of $M$ on $K$ and 
+    $L$ be an $R$-submodule of $M$. Then 
+    $M=L\oplus K_1$ if and only if $p|_L$ is an isomorphism. 
+\end{proposition}
+
+\begin{proof}
+    Note that $\ker(p|_L)=L\cap K_1$. Thus $p|_L$ is injective
+    if and only if $L\cap K_1=\{0\}$... 
+\end{proof}
+
+Recall that if $M$ is an $R$-module, then 
+$\End_R(M)$ is a ring with the operations
+\[
+(f+g)(m)=f(m)+g(m),\quad 
+(fg)(m)=f(g(m)),
+\]
+for all $f,g\in\End_R(M)$ and $m\in M$. The zero of this 
+ring is the zero map $0\colon M\to M$, $m\mapsto 0$, and the 
+identity element of $\End_R(M)$ is the identity map 
+$\id\colon M\to M$, $m\mapsto m$. 
+
+\section{Indecomposable modules}
+
+\begin{definition}
+    A non-zero $R$-module $M$ is said to be \emph{indecomposable}
+    if $\{0\}$ and $M$ are the only direct summands of $M$. 
+\end{definition}
+
+\begin{definition}
+    Let $e,f\in R$ be idempotents. We say that $e$ and $f$ are
+    \emph{orthogonal} if $ef=fe=0$. 
+\end{definition}
+
+For example, if $e$ is an idempotent, then 
+$e$ and $1-e$ are orthogonal idempotents. 
+
+\begin{definition}
+    An idempotent $e\in R$ is said to be \emph{primitive} if 
+    $e\ne 0$ and $e=e_1+e_2$ for some orthogonal idempotents $e_1,e_2\in R$ implies that $e_1=0$ or $e_2=0$. 
+\end{definition}
+
+\begin{proposition}
+    Let $e\in R$ be a non-zero idempotent. Then $e$ is primitive
+    if and only if the identity element $e$ of $eRe$ 
+    is a primitive idempotent. 
+\end{proposition}
+
+\begin{proof}
+    If $e=e_1+e_2$ for some orthogonal
+    idempotents $e_1\in R$ and $e_2\in R$, then 
+    \[
+    ee_1e=(e_1+e_2)e_1(e_1+e_2)=e_1(e_1+e_2)=e_1.
+    \]
+    Similarly, $ee_2e=e_2$. 
+\end{proof}
+
+\begin{proposition}
+    Let $M$ be a non-zero $R$-module. Prove that the following statements are equivalent:
+    \begin{enumerate}
+        \item $M$ is indecomposable. 
+        \item $0$ and $\id$ are the only idempotents in $\End_R(M)$.
+        \item $\id$ is a primitive idempotent in $\End_R(M)$.  
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    
+\end{proof}
+
+\begin{exercise}
+    Let $e\in\End_R(M)$ be a non-zero idempotent. Prove that
+    $e(M)$ is an idemcomposable $R$-module if and only if 
+    $e$ is a primitive idempotent in $\End_R(M)$. 
+\end{exercise}
+
+\section{Decompositions}
+
+Let $M=\bigoplus_{\alpha}M_\alpha$. Then 
+$M=M_{\alpha}\oplus \sum_{\beta\ne\alpha}M_\beta$. Thus
+there exists $e_\alpha\in\End_R(M)$ such that 
+$M_\alpha=\im e_\alpha$ and 
+$\sum_{\beta\ne\alpha}M_\beta=\ker e_\alpha$. The elements
+of $\{e_\alpha:\alpha\}$ are the idempotents for the
+decomposition $M=\bigoplus_{\alpha}M_\alpha$. These idempotents 
+are orthogonal, that is
+\[
+e_\alpha e_\beta=\begin{cases}
+    e_\alpha & \text{if $\alpha=\beta$,}\\
+    0 & \text{otherwise.}
+\end{cases}
+\]
+Moreover, if $m\in M$, then 
+$e_\alpha(m)=0$ for all but finitely many $\alpha$ and 
+$m=\sum e_\alpha(m)$.
+
+If $\alpha\ne\beta$, then $M_\beta\subseteq \sum_{\gamma\ne\alpha}M_\gamma=\ker e_\alpha$. Thus 
+\[
+\{0\}=e_\alpha(M_\beta)=e_\alpha e_\beta(M_\beta).
+\]
+
+\begin{proposition}
+    Let $M_1,\dots,M_n$ be submodules of an $R$-module $M$. Then 
+    $M=\oplus M_i$ if and only if 
+    there exists a unique complete set of orthogonal idempotents 
+    in $\End_R(M)$ with $M_i=e_i(M)$ for all 
+    $i\in\{1,\dots,n\}$. 
+\end{proposition}
+
+\begin{proof}
+    ...
+\end{proof}
+
+The following result is known as the \emph{Pierce decomposition}. 
+
+\begin{theorem}
+    
+\end{theorem}
+
+We say that an ideal $I$ of $R$ is a \emph{left summand} of 
+the left regular $R$-module $\prescript{}{R}{R}$ if 
+there exists an idempotent $e\in R$ such that $I=Re$. Moreover, 
+in this case, 
+\[
+\prescript{}{R}{R}=Re\oplus R(1-e).
+\]
+
+\framebox{Matrices}
+\begin{exercise}
+    $e_1,\dots,e_n$ complete set of 
+    orthogonal idempotents... $R\simeq e_iRe_j$. 
+\end{exercise}
+
+
+\begin{proposition}
+If $I_1,\dots,I_n$ are ideals of $R$, then the following statements 
+are equivalent:
+\begin{enumerate}
+    \item $R=\oplus I_i$.
+    \item Each $r\in R$ can be written uniquely as $r=\sum r_i$ 
+        for $r_i\in I_i$.
+    \item There exist a unique complete set of orthogonal
+        idempotents $e_1,\dots,e_n$ such that $I_i=Re_i$. 
+\end{enumerate}
+\end{proposition} 
+
+\begin{proof}
+    ...
+\end{proof}
+
+Never $R=\oplus_{\alpha}I_{\alpha}$ for infinitely many summands $I_\alpha$. Let $p_{\alpha}\colon R\to I_\alpha$ be the canonical
+projection. Then $p_{\alpha}(1)\ne 0$ for at most finitely
+many $\alpha$ (because $x=\sum j_\gamma p_\gamma$ is a finite sum) Then 
+\[
+I_{\alpha}=Rp_{\alpha}(1)\ne 0
+\]
+for at most finitely many $\alpha$. 
+
+\bibliographystyle{abbrv}
+
+\bibliography{refs}
+
+\end{document}

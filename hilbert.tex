@@ -1,23 +1,21 @@
-\documentclass[graybox]{svmult}
-
+\documentclass[12pt]{amsproc}
+\newcommand{\course}{Hilbert's nullstellensatz theorem}
 \input{mystuff}
 
 \begin{document}
 
-\title*{Hilbert's nullstellensatz theorem}
-\author{Leandro Vendramin}
+\begin{abstract}
+\end{abstract}
 
-\institute{Leandro Vendramin \at Vrije Universiteit Brussel, \email{Leandro.Vendramin@vub.be}}
-
-\maketitle
+\maketitle 
 
 \section{Introduction}
 
 \section{Fields of quotients}
 
 % lecture 21
-Let $A$ be a non-empty set. A non-empty subset $R$ of $A\times A$ is called a \textbf{relation} on $A$. 
-We say that a relation $R$ on $A$ is an \textbf{equivalence relation} if 
+Let $A$ be a non-empty set. A non-empty subset $R$ of $A\times A$ is called a \emph{relation} on $A$. 
+We say that a relation $R$ on $A$ is an \emph{equivalence relation} if 
 the following properties hold:
 \begin{enumerate}
     \item $(a,a)\in R$ for all $a\in A$.
@@ -26,9 +24,9 @@ the following properties hold:
 \end{enumerate}
 
 Let $R$ be an equivalence relation on $A$. 
-We say that $a$ and $b$ are \textbf{equivalent} if $(a,b)\in R$. When $a$ and $b$ are equivalent, we often
+We say that $a$ and $b$ are \emph{equivalent} if $(a,b)\in R$. When $a$ and $b$ are equivalent, we often
 use the following notation: $a\backsim_B b$, or simply $a\backsim b$ when there is no risk of confusion. 
-The \textbf{equivalence class} 
+The \emph{equivalence class} 
 of an element $a\in A$ is the set
 \[
 [a]=\{b\in A:b\backsim a\}.
@@ -78,7 +76,7 @@ The ring $\Z$ of integers  is an integral domain.
 The ring $\Z/6$ of integers modulo six is not. 
 
 \begin{exercise}
-    Prove that an integral domain satisfies the \textbf{cancellation law}:
+    Prove that an integral domain satisfies the \emph{cancellation law}:
     \[
     ab=ac\text{ and }a\ne 0\implies b=c.
     \]
@@ -118,7 +116,7 @@ this means the following:
 \begin{definition}
     Let $R$ be an integral domain and $S=R\setminus\{0\}$. 
     The field $(R\times S)/{\backsim}$ of Exercise \ref{xca:field_of_fractions} 
-    is called the \textbf{field of fractions of $R$}. 
+    is called the \emph{field of fractions of $R$}. 
     Notation: $F(R)=(R\times S)/{\backsim}$. 
 \end{definition}
 

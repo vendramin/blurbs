@@ -1,16 +1,23 @@
-\documentclass[graybox]{svmult}
+\documentclass[12pt]{amsproc}
+\newcommand{\course}{Projective modules}
 \input{mystuff}
+
+
+
 
 \begin{document}
 
-\title*{Projective modules}
-\author{Leandro Vendramin}
+\begin{abstract}
+We review basic concepts on projective modules over rings.
+\end{abstract}
 
-\institute{Leandro Vendramin \at Vrije Universiteit Brussel, \email{Leandro.Vendramin@vub.be}}
+
+%\title*{Projective modules}
+%\author{Leandro Vendramin}
+
+%\institute{Leandro Vendramin \at Vrije Universiteit Brussel, \email{Leandro.Vendramin@vub.be}}
 
 \maketitle
-
-\abstract{We review basic concepts on projective modules over rings.}
 
 \section{Introduction}
 
@@ -30,10 +37,10 @@ We say that the sequence
 \cdots\xrightarrow{f_{n+2}}M_{n+1}\xrightarrow{f_{n+1}}M_n\xrightarrow{f_n}M_{n-1}\xrightarrow{f_{n-1}}\cdots
 \]
 of $R$-module and $R$-module homomorphisms 
-is \textbf{exact} if $\ker f_n=f_{n+1}(M_{n+1})$ for all $n\geq1$. 
+is \emph{exact} if $\ker f_n=f_{n+1}(M_{n+1})$ for all $n\geq1$. 
 \end{definition}
 
-Typically we will meet \textbf{short exact sequences}, that is sequences 
+Typically we will meet \emph{short exact sequences}, that is sequences 
 of the form 
 \begin{equation}
     \label{eq:exacta1}	
@@ -93,12 +100,12 @@ to an exact sequence of the form~\eqref{eq:split}. For that purpose,
 we need some definitions. 
 
 \begin{definition}
-Let $f\in\Hom_R(M,N)$. We say that $f$ is a \textbf{section} if there exists $g\in\Hom_R(N,M)$ such that
+Let $f\in\Hom_R(M,N)$. We say that $f$ is a \emph{section} if there exists $g\in\Hom_R(N,M)$ such that
 $g\circ f=\id_M$.  
 \end{definition}
 
 \begin{definition}
-Let $f\in\Hom_R(M,N)$. We say that $f$ is a \textbf{retraction} if there exists $g\in\Hom_R(N,M)$ 
+Let $f\in\Hom_R(M,N)$. We say that $f$ is a \emph{retraction} if there exists $g\in\Hom_R(N,M)$ 
 such that $f\circ g=\id_N$. 
 \end{definition}
 
@@ -110,7 +117,7 @@ the canonical map $\Z\to\Z/2$ is a surjective homomorphism of $\Z$-modules
 that is not a retraction. 
  
 \begin{definition}
-	The exact sequences 
+The exact sequences 
 \[
   \begin{tikzcd}
 	0 & A & B & C & 0
@@ -130,10 +137,8 @@ and
 	\arrow[from=1-4, to=1-5]
 \end{tikzcd}
 \]
-	se dirán \textbf{equivalentes} (o isomorfas) si 
-	existen isomorfismos $\alpha$, $\beta$ y $\gamma$ tales que
-	el diagrama 
- % https://q.uiver.app/#q=WzAsMTAsWzAsMCwiMCJdLFsxLDAsIkEiXSxbMiwwLCJCIl0sWzMsMCwiQyJdLFsxLDEsIkFfMSJdLFswLDEsIjAiXSxbMiwxLCJCXzEiXSxbMywxLCJDXzEiXSxbNCwwLCIwIl0sWzQsMSwiMCJdLFswLDFdLFsxLDJdLFsyLDNdLFsxLDQsIlxcYWxwaGEiXSxbNSw0XSxbNCw2XSxbNiw3XSxbMiw2LCJcXGJldGEiLDFdLFszLDcsIlxcZ2FtbWEiXSxbMyw4XSxbNyw5XV0=
+are said to be \emph{equivalent} (or \emph{isomorphic}) if there exist
+isomorphisms $\alpha$, $\beta$ and $\gamma$ such that the diagram 
 \[\begin{tikzcd}
 	0 & A & B & C & 0 \\
 	0 & {A_1} & {B_1} & {C_1} & 0
@@ -149,15 +154,15 @@ and
 	\arrow[from=2-3, to=2-4]
 	\arrow[from=2-4, to=2-5]
 \end{tikzcd}\]
-es conmutativo. 
+commutes.
 \end{definition}
 
-El siguiente lema es de gran utilidad, aunque bastante técnico.
+The following lemma, known as the \emph{five lemma}, 
+is very useful but also quite technical.
 
-\begin{lemma}[de los cinco]
-\index{Lema!de los cinco}
-Si el diagrama
-% https://q.uiver.app/#q=WzAsMTAsWzAsMCwiQSJdLFsxLDAsIkIiXSxbMiwwLCJDIl0sWzMsMCwiRCJdLFsxLDEsIkJfMSJdLFswLDEsIkFfMSJdLFsyLDEsIkNfMSJdLFszLDEsIkRfMSJdLFs0LDAsIkUiXSxbNCwxLCJFXzEiXSxbMCwxLCJyIl0sWzEsMiwicyJdLFsyLDMsInQiXSxbMSw0LCJcXGJldGEiXSxbNSw0LCJyXzEiXSxbNCw2LCJzXzEiXSxbNiw3LCJ0XzEiXSxbMiw2LCJcXGdhbW1hIl0sWzMsNywiXFxkZWx0YSJdLFszLDgsInUiXSxbNyw5LCJ1XzEiXSxbMCw1LCJcXGFscGhhIl0sWzgsOSwiXFxlcHNpbG9uIl1d
+\begin{lemma}
+\index{Five lemma}
+If the diagram 
 \[\begin{tikzcd}
 	A & B & C & D & E \\
 	{A_1} & {B_1} & {C_1} & {D_1} & {E_1}
@@ -175,18 +180,18 @@ Si el diagrama
 	\arrow["{t_1}", from=2-3, to=2-4]
 	\arrow["{u_1}", from=2-4, to=2-5]
 \end{tikzcd}\]
-	    es conmutativo y con filas exactas, valen las siguientes afirmaciones:
-       \begin{enumerate}
-       	\item Si $\alpha$ es epimorfismo y $\beta$ y $\delta$ son monomorfismos, entonces $\gamma$ es monomorfismo.
-       	\item Si $\epsilon$ es monomorfismo y $\beta$ y $\delta$ son epimorfismos, entonces $\gamma$ es epimorfismo.
-       	\item Si $\alpha$, $\beta$, $\delta$ y $\epsilon$ son isomorfismos, entonces $\gamma$ es isomorfismo.
+with exact rows commutes, the following statements hold: 
+\begin{enumerate}
+       	\item If $\alpha$ es epimorfismo y $\beta$ y $\delta$ son monomorfismos, entonces $\gamma$ es monomorfismo.
+       	\item If $\epsilon$ es monomorfismo y $\beta$ y $\delta$ son epimorfismos, entonces $\gamma$ es epimorfismo.
+       	\item If $\alpha$, $\beta$, $\delta$ y $\epsilon$ son isomorfismos, entonces $\gamma$ es isomorfismo.
        \end{enumerate}
 \end{lemma}
 
 \begin{proof}
 	Demostremos la primera afirmación. Sea $c\in C$ tal que $\gamma(c)=0$. Queremos ver que $c=0$. Como $\gamma(c)=0$, 
 	entonces $\delta(t(c))=t_1(\gamma(c))=0$. Como $\delta$ es inyectiva, $t(c)=0$, es decir $c\in \ker t=s(B)$. En particular, 
-	$c=s(b)$ para algún $b\in B$. Si $b_1=\beta(b)$, entonces
+	$c=s(b)$ para algún $b\in B$. If $b_1=\beta(b)$, entonces
 	\[
 	s_1(b_1)=s_1(\beta(b))=\gamma(s(b))=\gamma(c)=0
 	\]
@@ -232,13 +237,13 @@ Si el diagrama
 \end{tikzcd}\]
 	y supongamos que tiene filas exactas. Demuestre las siguientes afirmaciones:
 	\begin{enumerate}
-		\item Si $\alpha$, $\gamma$ y $f_1$ son monomorfismos entonces $\beta$ es monomorfismo.
-		\item Si $\alpha$, $\gamma$ y $g$ son epimorfismos entonces $\beta$ es epimorfismo.
-		\item Si $\beta$ es monomorfismo y $\alpha$ y $g$ son epimorfismos entonces $\gamma$ es monomorfismo.
-		\item Si $\beta$ es epimorfismo y $f_1$ y $\gamma$ son monomorfismos entonces $\alpha$ es epimorfismo.
+		\item If $\alpha$, $\gamma$ y $f_1$ son monomorfismos entonces $\beta$ es monomorfismo.
+		\item If $\alpha$, $\gamma$ y $g$ son epimorfismos entonces $\beta$ es epimorfismo.
+		\item If $\beta$ es monomorfismo y $\alpha$ y $g$ son epimorfismos entonces $\gamma$ es monomorfismo.
+		\item If $\beta$ es epimorfismo y $f_1$ y $\gamma$ son monomorfismos entonces $\alpha$ es epimorfismo.
 	\end{enumerate}
 %
-%	Probemos primero (1). Si $b\in B$ entonces $\beta(b)=0$ y
+%	Probemos primero (1). If $b\in B$ entonces $\beta(b)=0$ y
 %	\[
 %		0=g'(\beta(b))=\gamma(g(b)).
 %	\]
@@ -253,7 +258,7 @@ Si el diagrama
 
 \begin{proposition}
 \label{pro:split}
-	Si 
+	If 
       \[\begin{tikzcd}
 	0 & M & N & T & 0
 	\arrow[from=1-1, to=1-2]
@@ -372,7 +377,7 @@ Diremos que la sucesión exacta
 	\arrow["g", from=1-3, to=1-4]
 	\arrow[from=1-4, to=1-5]
 \end{tikzcd}\]
-es \textbf{escindida} (o que se parte) si cumple 
+es \emph{escindida} (o que se parte) si cumple 
 alguna de las condiciones de la proposición anterior.    
 \begin{exercise}
 \label{xca:exactas1}
@@ -402,7 +407,7 @@ alguna de las condiciones de la proposición anterior.
 %			$g(m-f(m_1'))=g(m)=m''$.
 %
 %			Recíprocamente, supongamos que vale (2). Sea $m'\in M'$ tal que existe
-%			$m\in M$ con $f(m')=am$. Si aplicamos $g$ obtenemos $0=gf(m')=ag(m)$. Si
+%			$m\in M$ con $f(m')=am$. If aplicamos $g$ obtenemos $0=gf(m')=ag(m)$. If
 %			usamos (2) con $g(m)\in M''$ entonces existe $m_1\in M$ tal que $am_1=0$
 %			y $g(m)=g(m_1)$. Como $\ker(g)=f(M')$, existe $m_1'\in M'$ tal que
 %			$m-m_1=f(m_1')$. Esto implica que $f(m')=am=am-am_1=af(m_1')=f(am_1')$.
@@ -444,7 +449,7 @@ morfismo $f\in\Hom_R(A,B)$ nos devoverá el morfismo $f_*\colon\Hom_R(M,A)\to\Ho
 $f_*(\alpha)=f\circ \alpha$, de grupos abelianos.
 
 \begin{proposition}
-Si la sucesión
+If la sucesión
     \[\begin{tikzcd}
 	0 & A & B & C & 0
 	\arrow[from=1-1, to=1-2]
@@ -463,26 +468,26 @@ es exacta.
 \end{proposition}
 
 \begin{proof}
-	Primero veamos que $f_*$ es monomorfismo. Si $f\circ\alpha=0$, entonces $\alpha=0$ pues $f$ es monomorfismo. 
+	Primero veamos que $f_*$ es monomorfismo. If $f\circ\alpha=0$, entonces $\alpha=0$ pues $f$ es monomorfismo. 
 	
-	Veamos ahora que $\operatorname{im}(f_*)\subseteq \ker g_*$. Si $\beta=f_*\alpha=f\circ\alpha$, entonces 
+	Veamos ahora que $\operatorname{im}(f_*)\subseteq \ker g_*$. If $\beta=f_*\alpha=f\circ\alpha$, entonces 
 	\[
 	g\circ\beta=(g\circ f)\circ\alpha=0,
 	\]
 	pues
 	$f(A)\subseteq\ker g$, es decir $\beta\ker g_*$. 
 	
-	Veamos que vale también la inclusión $\operatorname{im}(f_*)\supseteq\ker g_*$. Si $g_*\beta=g\circ\beta=0$, entonces
-	$\beta(m)\in\ker g=f(A)$ para todo $m\in M$. Si $m\in M$, existe un único $a\in A$ tal que $\beta(m)=f(a)$. Si
+	Veamos que vale también la inclusión $\operatorname{im}(f_*)\supseteq\ker g_*$. If $g_*\beta=g\circ\beta=0$, entonces
+	$\beta(m)\in\ker g=f(A)$ para todo $m\in M$. If $m\in M$, existe un único $a\in A$ tal que $\beta(m)=f(a)$. If
 	$\alpha\colon M\to A$, $m\mapsto a$, entonces $\alpha\in\Hom_R(M,A)$ es tal que $\beta=f\circ\alpha$. 
 \end{proof}
 
 \begin{example}
-Obervemos que $g_*$ podría no ser un epimorfismo. Si $g\colon\Z\to\Z/n\Z$ es el morfismo canónico de $\Z$-modules, 
+Obervemos que $g_*$ podría no ser un epimorfismo. If $g\colon\Z\to\Z/n\Z$ es el morfismo canónico de $\Z$-modules, 
 entonces $\Hom_{\Z}(\Z/n\Z,\Z)=\{0\}$ aunque $\Hom_{\Z}(\Z/n\Z,\Z/n\Z)\ne\{0\}$. 	
 \end{example}
 
-Diremos que el funtor $\Hom_R(M,-)$ es \textbf{exacto} si para toda sucesión 
+Diremos que el funtor $\Hom_R(M,-)$ es \emph{exacto} si para toda sucesión 
  \[\begin{tikzcd}
 	0 & A & B & C & 0
 	\arrow[from=1-1, to=1-2]
@@ -503,7 +508,7 @@ exacta se tiene que la sucesión
 
 
 \begin{proposition}
-	Si la sucesión exacta
+	If la sucesión exacta
   \[\begin{tikzcd}
 	0 & A & B & C & 0
 	\arrow[from=1-1, to=1-2]
@@ -525,12 +530,12 @@ exacta se tiene que la sucesión
 \begin{proof}
 Debemos demostrar que $g_*$ es sobreyectiva. Por hipótesis sabemos que existe $h\in\Hom_R(C,B)$ tal que
 $g\circ h=\id_C$. 
-Si $f\in\Hom_R(M,C)$, entonces
+If $f\in\Hom_R(M,C)$, entonces
 \[
 (g_*\circ h_*)(f)=g_*(h_*(f))=g_*(h\circ f)=g\circ (h\circ f)=(g\circ h)\circ f=\id_B\circ f=f.
 \]
 Como $g_*\circ h_*=\id$, se concluye que $g_*$ es sobreyectiva y que la sucesión exacta además se parte. 
-% Si $h\in\Hom_R(C,B)$ es tal que $g\circ h=\id_C$, entonces $g_*\circ h_*=\id$ pues
+% If $h\in\Hom_R(C,B)$ es tal que $g\circ h=\id_C$, entonces $g_*\circ h_*=\id$ pues
 % \[
 % (g_*\circ h_*)(\alpha)=g\circ (h\circ\alpha)=(g\circ h)\circ\alpha=\id_C\circ \alpha=\alpha
 % \]
@@ -562,7 +567,7 @@ se parte, entonces
 también se parte. 
 
 \begin{example}
-Si usamos el resultado anterior
+If usamos el resultado anterior
 con la sucesión exacta
 \[\begin{tikzcd}
 	0 & B & A\oplus B & A & 0
@@ -607,7 +612,7 @@ mencionamos que pueden demostrarse las fórmulas
 \section{Projective modules}
 
 \begin{definition}
-An $R$-module $P$ is said to be \textbf{projective} if 
+An $R$-module $P$ is said to be \emph{projective} if 
 for $f\in\Hom_R(P,N)$ and a surjective homomorphism $g\in\Hom_R(M,N)$, 
 there exists 
 $h\in\Hom_R(P,M)$ such that $g\circ h=f$, that is,  
@@ -675,7 +680,7 @@ In particular, $\Z$ is free as a $\Z$-module.
 	$g_*(\alpha)=g\circ \alpha=\beta$. Luego $g_*$ es epimorfismo. Recíprocamente, es
 	claro que si $g_*$ es un epimorfismo entonces $P$ es proyectivo. 
 
-Veamos ahora que $(1)\implies(3)$. Si $0\to N\to M\to P\to 0$ es una sucesión exacta, entonces se parte, pues como
+Veamos ahora que $(1)\implies(3)$. If $0\to N\to M\to P\to 0$ es una sucesión exacta, entonces se parte, pues como
 $P$ es proyectivo 
 existe $h\in\Hom_P(P,N)$ tal que el diagrama
 % https://q.uiver.app/#q=WzAsNCxbMSwwLCJQIl0sWzAsMSwiTSJdLFsxLDEsIk4iXSxbMiwxLCJcXGJ1bGxldCJdLFswLDEsImgiLDIseyJzdHlsZSI6eyJib2R5Ijp7Im5hbWUiOiJkYXNoZWQifX19XSxbMCwyLCJcXGlkIl0sWzEsMiwiZyJdLFsyLDNdXQ==
@@ -705,7 +710,7 @@ es exacta, se parte es decir que existe $h\in\Hom_R(P,R^{(I)})$ tal que
 $\varphi\circ h=\id_P$. Luego $P$ es sumando directo de un libre, pues
 $R^{(I)}\simeq\ker\varphi\oplus P$. 
 
-	Finalmente probemos $(4)\Rightarrow(1)$. Si $f\colon M\to N$ es un epimorfismo y 
+	Finalmente probemos $(4)\Rightarrow(1)$. If $f\colon M\to N$ es un epimorfismo y 
 	$g\colon P\to N$, como $P$ es sumando directo del libre $R^{(I)}$, definimos
 	$\beta\colon P\to M$, $\beta=\alpha\circ i$, donde
 	$i\colon P\to R^{(I)}$ es la inclusión. El diagrama 
@@ -735,7 +740,7 @@ No todo proyectivo es libre.
 
 \begin{example}
 Sea $R=\Z\times\Z$. Como $R$ es libre como $R$-module, 
-$\Z\times\{0\}$ es proyectivo, pues es sumando directo de un module libre. Sin embargo, $\Z\times\{0\}$ no es libre como $R$-module. En efecto,
+$\Z\times\{0\}$ es proyectivo, pues es sumando directo de un module libre. Ifn embargo, $\Z\times\{0\}$ no es libre como $R$-module. En efecto,
 si lo fuera, sea $\{(x_i,0):i\in I\}$ una base de $\Z\times\{0\}$. Entonces
 $(1,1)\cdot (x_1,0)=(x_1,0)=(1,0)\cdot (x_1,0)$, una contradicción. 
 \end{example}
@@ -744,7 +749,7 @@ Cocientes de proyectivos pueden no ser proyectivos.
 
 \begin{example}
 Veamos que el $\Z$-module $\Z/n\Z$ no es proyectivo. 
-Si $\Z/n\Z$ es proyectivo, entonces, gracias al teorema anterior, 
+If $\Z/n\Z$ es proyectivo, entonces, gracias al teorema anterior, 
 la sucesión exacta
 \[\begin{tikzcd}
 	0 & n\Z & \Z & \Z/n\Z & 0
@@ -756,7 +761,7 @@ la sucesión exacta
 donde $i$ es la inclusión y $\pi$ es el epimorfismo canónico, 
 se parte, es decir existe $h\in\Hom(\Z/n,\Z)$ tal que $\pi\circ h=\id_{\Z/n}$, una contradicción
 pues sabemos que $\Hom(\Z/n,\Z)=\{0\}$.
-% Si $f\in \Hom(\Z/n,\Z)$, entonces 
+% If $f\in \Hom(\Z/n,\Z)$, entonces 
 %\[
 %0=f(0)=f(n)=nf(1)\in\Z
 %\]
@@ -767,7 +772,7 @@ Submodules de proyectivos pueden no ser proyectivos.
 
 \begin{example}
 Sea $M=\Z/4$ como $\Z/4$-module. Como $M$ es libre, es proyectivo. 
-Veamos que el submodule $N=\{0,2\}$ no es proyectivo. Si $N$ fuera proyectivo, entonces
+Veamos que el submodule $N=\{0,2\}$ no es proyectivo. If $N$ fuera proyectivo, entonces
 la sucesión exacta
 \[\begin{tikzcd}
 	0 & \Z/2 & \Z/4 & \Z/2 & 0
@@ -794,11 +799,11 @@ $\Z/4\simeq\Z/2\oplus\Z/2$ de grupos abelianos, una contradicción.
 
 \begin{exercise}
 \label{xca:cociente_libre}
-Si $N$ es un submodule de $M$ tal que $M/N$ es libre, entonces $N$ es sumando directo de $M$. 	
+If $N$ es un submodule de $M$ tal que $M/N$ es libre, entonces $N$ es sumando directo de $M$. 	
 \end{exercise}
 
 \index{Idempotente}
-Si $R$ es un anillo, $e\in R$ es \textbf{idempotente} si $e^2=e$. Ejemplos triviales de idempotentes son 0 y 1.
+If $R$ es un anillo, $e\in R$ es \emph{idempotente} si $e^2=e$. Ejemplos triviales de idempotentes son 0 y 1.
 Observemos que si $e$ es un idempotente no trivial, entonces 
 $I_1=Re$ y $I_2=R(1-e)$ son ideales a izquierda tales que $I_1\cap I_2=\{0\}$ y además 
 $R=I_1+I_2$. En efecto, para ver que $R=I_1+I_2$ basta observar que, como 
@@ -813,7 +818,7 @@ R\simeq R/(I_1\cap I_2)\simeq R/I_1\times R/I_2.
 \]
 
 \begin{example}
-Si $e\in \Z/24$ es idempotente, entonces $e\in\{0,1,9,16\}$.  	
+If $e\in \Z/24$ es idempotente, entonces $e\in\{0,1,9,16\}$.  	
 \end{example}
 
 \begin{example}
@@ -836,7 +841,7 @@ nos da otra demostración de que los únicos sumandos directos de $\Z$ son $\{0\
 \end{example}
 
 \begin{example}
-Si $e\in R$ es idempotente, el ideal a izquierda $Re$ es proyectivo como $R$-module. En efecto, la función
+If $e\in R$ es idempotente, el ideal a izquierda $Re$ es proyectivo como $R$-module. En efecto, la función
 $\varphi\colon R\to Re$, $r\mapsto re$, es un epimorfismo de modules. La sucesión
 exacta
 % \[
@@ -899,8 +904,8 @@ $M\simeq p(R^n)$ y $p^2=p$.
 \end{proof}
 
 \begin{example}
-Sea $R=\Z/6=\{0,1,\dots,5\}$ y sea $M=\prescript{}{R}R$. Sabemos que $M$ es libre con base $\{1\}$. Si $I=\{0,2,4\}$ y $J=\{0,3\}$, entonces
-$I$ y $J$ son ideales de $R$, es decir que son submodules de $M$. Si $m\in M$, entonces
+Sea $R=\Z/6=\{0,1,\dots,5\}$ y sea $M=\prescript{}{R}R$. Sabemos que $M$ es libre con base $\{1\}$. If $I=\{0,2,4\}$ y $J=\{0,3\}$, entonces
+$I$ y $J$ son ideales de $R$, es decir que son submodules de $M$. If $m\in M$, entonces
 $m=-2m+3m\in I+J$. Como además $m\in I\cap J=\{0\}$, se concluye que $M\simeq I\oplus J$. En particular, $I$ y $J$ son proyectivos
 como $R$-modules por ser sumandos directos del module libre $M$. Observemos que $I$ está generado por el idempotente
 $e=4$ y que $J$ está generado por el idempotente $1-e=3$.
@@ -935,7 +940,7 @@ Veamos primero que si $S$ y $T$ son proyectivos, entonces $S\oplus T$ es proyect
 son proyectivos, existen $h_1\colon S\to M$ y $h_2\colon T\to M$ tales que
 $g\circ h_1=f\circ i_1$ y $g\circ h_2=f\circ i_2$, donde
 $i_1\colon S\to S\oplus T$, $i_1(s)=(s,0)$, $i_2\colon T\to S\oplus T$, $i_2(t)=(0,t)$.  
-Si definimos el morfismo 
+If definimos el morfismo 
 $h\colon S\oplus T\to M$,
 \[
 h(s,t)=h_1(s)+h_2(t),
@@ -973,15 +978,15 @@ y vemos que
 \[
 g(h_1(s))=g(h(s,0))=f(s).
 \]
-Similarmente se demuestra que $T$ es también proyectivo.
+Ifmilarmente se demuestra que $T$ es también proyectivo.
 \end{proof}
 
 Dejamos como ejercicio demostrar 
-que $\oplus_{i\in I}M_i$ es proyectivo si y sólo si $M_i$ es proyectivo para todo $i\in\I$. 	
+que $\oplus_{i\in I}M_i$ es proyectivo si y sólo si $M_i$ es proyectivo para todo $i\in I$. 	
 
 \begin{example}
 	Sea $R=\Z/6$. 
-	Veamos que todo $R$-module es proyectivo. Si $M$ es un $R$-module, afirmamos que $M=2M\oplus 3M$, donde
+	Veamos que todo $R$-module es proyectivo. If $M$ es un $R$-module, afirmamos que $M=2M\oplus 3M$, donde
 	$2M=\{2m:m\in M\}\subseteq M$ y $3M=\{3m:m\in M\}\subseteq M$, ambos submodules de $M$. En efecto, $M=2M+3M$, pues $m=-2m+3m\in 2M+3M$. Además 
 	$2M\cap 3M=\{0\}$ pues si $m\in 2M\cap 3M$, entonces, como $m=2x=3y$ para ciertos $x,y\in M$, se tiene que
 	\[
@@ -1079,7 +1084,7 @@ por las sumas finitas $\sum_i x_iy_i$, donde $x_i\in I$, $y_i\in J$.
 			\item $g$ es sobreyectiva.
 			\item $\ker(g)=\{(x,-x)\mid x\in I\cap J\}$.
 			\item $I\times J\simeq (I\cap J)\oplus R$ como $R$-modules.
-			\item Si $I\cap J$ es principal entonces $I$ y $J$ son $R$-modules
+			\item If $I\cap J$ es principal entonces $I$ y $J$ son $R$-modules
 				proyectivos.
 		\end{enumerate}
 	\end{lemma}
@@ -1113,10 +1118,10 @@ por las sumas finitas $\sum_i x_iy_i$, donde $x_i\in I$, $y_i\in J$.
 		como $R$-modules. 
 		
 		Para demostrar (4), supongamos que $I\cap
-		J=(x)$. Si $x=0$, como $I\cap J=\{0\}$, el 
+		J=(x)$. If $x=0$, como $I\cap J=\{0\}$, el 
 		ítem nos dice que $I\oplus J\simeq I\times J\simeq R$ y 
 		luego $I$ y $J$ son proyectivos por ser sumandos directos de un libre.  
-		Si $x\ne 0$, entonces, como $R$ es un dominio íntegro, $R\to I\cap J$, $r\mapsto rx$, es un isomorfismo de
+		If $x\ne 0$, entonces, como $R$ es un dominio íntegro, $R\to I\cap J$, $r\mapsto rx$, es un isomorfismo de
 		$R$-modules. Luego 
 		$I\oplus J\simeq I\times J\simeq (I\cap J)\oplus R\simeq R\oplus R$ y entonces 
 		$I$ y $J$ son proyectivos por ser sumandos directos de
@@ -1140,9 +1145,9 @@ Veamos una aplicación concreta del lema anterior.
 	\end{enumerate}
 	Valen además las afirmaciones análogas para $J$.
 
-	Demostremos la primera afirmación. Si $I$ es principal, digamos $I=(a+b\sqrt{-5})$ entonces,
+	Demostremos la primera afirmación. If $I$ es principal, digamos $I=(a+b\sqrt{-5})$ entonces,
 	como $3\in I$, existen $c,d\in\Z$ tales que
-	$3=(a+b\sqrt{-5})(c+\sqrt{-5}d)$.  Si aplicamos la función multiplicativa 
+	$3=(a+b\sqrt{-5})(c+\sqrt{-5}d)$.  If aplicamos la función multiplicativa 
 	$N(a+b\sqrt{-5})=a^2+5b^2$,
 	\[
 	9=(a^2+5b^2)(c^2+5d^2)

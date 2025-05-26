@@ -1,18 +1,16 @@
-\documentclass[graybox]{svmult}
-
+\documentclass[12pt]{amsproc}
+\newcommand{\course}{The Deaconescu--Walls theorem}
 \input{mystuff}
 
 \begin{document}
 
-\title*{The Deaconescu--Walls theorem}
-\author{Leandro Vendramin}
+\begin{abstract}
+We present a proof of Isaacs of a beautiful result
+originally proved by Deaconescu and Walls.
 
-\institute{Leandro Vendramin \at Vrije Universiteit Brussel, \email{Leandro.Vendramin@vub.be}}
-
+\end{abstract}
 \maketitle
 
-\abstract{We present a proof of Isaacs of a beautiful result
-originally proved by Deaconescu and Walls.}
 
 \section{The Deaconescu--Walls theorem}
 
@@ -69,8 +67,7 @@ The proof presented here goes back to Isaacs, see~\cite{MR2922681}.
 \end{corollary}
 
 \begin{proof}
-	The group $A=G$ acts on $G$ by conjugation. Since $C_G(A)=Z(G)$ and 
-	$[A,G]=[G,G]$, Theorem~\ref{thm:DeaconescuWalls} implies that the index 
+	The group $A=G$ acts on $G$ by conjugation, and this is an action by automorphisms. Since $[A,G]=[G,G]$ and $C_G(A)=Z(G)$, Theorem~\ref{thm:DeaconescuWalls} implies that the index 
 	$(Z(G):Z(G)\cap [G,G])$ divides $k(G)$. Since $k(G)$ and $|Z(G)|$ are coprime, we conclude that 
  \[
  Z(G)=Z(G)\cap [G,G]\subseteq [G,G].\qedhere 
