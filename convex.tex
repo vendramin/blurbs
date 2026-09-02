@@ -32,16 +32,17 @@ We present a proof of Fermat's two squares theorem and Lagrange's four squares t
 
 \section{Introduction}
 
-Given a positive integer $n$, it is an 
-interesting question to know whether it is a sum of squares. Around 1640, Fermat 
-found his result on sums of two squares (see Theorems \ref{thm:Fermat} and \ref{thm:2squares}). It was a century later, in 1749, that Euler managed to provide 
-the first published proof of the \emph{Two Squares Theorem} by following Fermat’s ideas.
-Later, in 1797, Legendre published his famous \emph{Three Squares Theorem}, 
-which provides a classification for $m = 3$ (see Theorem \ref{thm:Legendre}).
-It was actually a bit earlier in 1770 that Lagrange proved that every integer 
-can be represented as a sum of four squares (see Theorem \ref{thm:Lagrange}). 
-This completed the picture, as for $m > 4$, 
-one can simply add squares of zeros as necessary to express any integer as a sum of $m$ squares. 
+Given a positive integer $n$, it is an interesting question to know whether it
+is a sum of squares. Around 1640, Fermat found his result on sums of two
+squares (see Theorems \ref{thm:Fermat} and \ref{thm:2squares}). It was a
+century later, in 1749, that Euler managed to provide the first published proof
+of the \emph{Two Squares Theorem} by following Fermat’s ideas.  Later, in 1797,
+Legendre published his famous \emph{Three Squares Theorem} 
+(see Theorem \ref{thm:Legendre}).  It was actually a
+bit earlier in 1770 that Lagrange proved that every integer can be represented
+as a sum of four squares (see Theorem \ref{thm:Lagrange}).  This completed the
+picture, as for $m > 4$, one can simply add squares of zeros as necessary to
+express any integer as a sum of $m$ squares. 
 
 
 \section{Blichfeldt's theorem}
@@ -67,7 +68,7 @@ For $r>0$, let $B(0,r)=\{x\in\R^n:\|x\|<r\}$. Then
 \label{thm:Blichfeldt}
 Let $S\subseteq\R^n$ be a bounded subset 
 such that $\vol(S)>1$. 
-Then there exists $v,w\in S$ 
+Then there exist $v,w\in S$ 
 such that $0\ne v-w\in\Z^n$. 
 \end{theorem}
 
@@ -102,7 +103,7 @@ such that $0\ne v-w\in\Z^n$.
     \vol(S_P)=\vol(T_P)
     \]
     for all $P\in\Z^2$.  
-    This implies that the sets $T_P$ cannot be disjoint (otherwise, 
+    This implies that the sets $T_P$ cannot be pairwise disjoint (otherwise, 
     \[
     \vol(T)=\sum_{P\in\Z^2}\vol(T_P)=\sum_{P\in\Z^2}\vol(S_P)=\vol(S)>1,
     \]
@@ -184,9 +185,9 @@ $\Lambda$ is defined as the number $\det\Lambda=|\det A|$.
 
 \begin{exercise}
 \label{xca:Minkownski}
-    Let $A\in\GL_n(\R)$ and $\Lambda=A\Z^n$. Let $X\subseteq\R^n$ be a convex, bounded, 
-    symmetric subset such that $\vol(X)>2^n\det A$. Prove that  
-    there exist $v\in\Lambda$ such that $0\ne v\in X$.     
+    Let $A\in\GL_n(\R)$ and $\Lambda=A\Z^n$. Let $X\subseteq\R^n$ be a convex,
+    bounded, symmetric subset such that $\vol(X)>2^n|\det A|$. Prove that  there
+    exists $v\in\Lambda$ such that $0\ne v\in X$.     
 \end{exercise}
 
 Hint: To solve Exercise~\ref{xca:Minkownski}, apply Minkowski's theorem to the set $A^{-1}X$. 
@@ -200,7 +201,8 @@ In this section, we will prove the following result:
 
 \begin{theorem}
 \label{thm:2squares}
-An integer greater than one can be written as a sum of two squares if and only if its prime decomposition contains no factor $p^k$, where $p\equiv3\bmod 4$ and 
+A positive integer can be written as a sum of two squares if and only if
+its prime decomposition contains no factor $p^k$, where $p\equiv3\bmod 4$ and
 $k$ is odd. 
 \end{theorem}
 
@@ -217,16 +219,16 @@ $\gamma_1,\dots,\gamma_l$ are all even.
 %all the exponents $\gamma$ are even. 
 
 The theorem will follow from Fermat's theorem, which characterizes
-which prime numbers that can be written as a sum of two squares. 
+the prime numbers that can be written as a sum of two squares. 
 To prove Fermat's theorem, we shall need some lemmas. 
  
 \begin{lemma}[Wilson]
 \label{lem:Wilson}
-    Let $p$ be a prime number. Prove that $(p-1)!\equiv -1\bmod p$.
+    Let $p$ be a prime number. Then $(p-1)!\equiv -1\bmod p$.
 \end{lemma}
 
 \begin{proof}
-    The theorem trivially holds if $p=2$. Let us then assume that 
+    The lemma trivially holds if $p=2$. Let us then assume that 
     $p>2$. 
     By Fermat's little theorem, every non-zero 
     element of the field 
@@ -252,14 +254,14 @@ To prove Fermat's theorem, we shall need some lemmas.
         -1\equiv (p-1)!&\equiv (4k)!\equiv 
         (2k)!(2k+1)\cdots(4k)\bmod p.
     \end{align*}
-    Since $2k+j\equiv -2k+(j-1)$ for all $j$ and 
+    Since $2k+j\equiv -2k+(j-1)\bmod p$ for all $j$ and 
     \begin{align*}
        (2k+1)\cdots(4k)&=\prod_{j=1}^{2k}(2k+j)
        \equiv\prod_{j=1}^{2k}(-2k+(j-1)) \bmod p\\
        &\equiv (-2k)(-2k+1)\cdots (-2)(-1)\bmod p\\
        &\equiv (-1)^{2k}(2k)!\bmod p.
     \end{align*}
-    Take $a=(2k)!$ and therefore $a^2=(2k)!(2k)!\equiv -1\bmod p$. 
+    Let $a=(2k)!$. Then $a^2=(2k)!(2k)!\equiv -1\bmod p$. 
 \end{proof}
 
 \begin{theorem}[Fermat]
@@ -269,7 +271,7 @@ To prove Fermat's theorem, we shall need some lemmas.
 \end{theorem}
 
 \begin{proof}
-    Let $\Lambda$ the lattice generated by $a_1=(p,0)$ and $a_2=(a,1)$, where
+    Let $\Lambda$ be the lattice generated by $a_1=(p,0)$ and $a_2=(a,1)$, where
     $a\in\Z$ is such that $a^2\equiv-1\bmod p$ (see Lemma~\ref{lem:2squares}). Then 
     $\Lambda\subseteq\Z^2$ and $\det\Lambda=p$. Let $\alpha=(\alpha_1,\alpha_2)\in\Lambda$. 
     Then
@@ -286,7 +288,11 @@ To prove Fermat's theorem, we shall need some lemmas.
     \]
 \end{proof}
 
-Theorem \ref{thm:Fermat} is sometimes called Girard's Theorem. In 1640, Fermat wrote an elaborate version of the statement in a letter dated December 25. For this reason, this version of the theorem is sometimes referred to as the \emph{Fermat's Christmas Theorem}. For more details on the history of representing numbers as sums of two squares, see \cite[Chapter VI]{MR245500}.
+Theorem \ref{thm:Fermat} is sometimes called Girard's Theorem. In 1640, Fermat
+wrote an elaborate version of the statement in a letter dated December 25. For
+this reason, this version of the theorem is sometimes referred to as 
+\emph{Fermat's Christmas Theorem}. For more details on the history of
+representing numbers as sums of two squares, see \cite[Chapter VI]{MR245500}.
 
 With Fermat's theorem and 
 the formula 
@@ -304,12 +310,22 @@ The formula \eqref{eq:Diophantus} demonstrates that if two numbers are sums of t
 
 Fermat died in 1665 and was one of the most famous mathematicians in Europe. His work in number theory was revolutionary. However, Fermat was a jurist and never published a single mathematical paper. After his death, his son Samuel went through his father's papers and books. Samuel discovered that his father had made several notes in the margins of his copy of Bachet's translation of Diophantus, and he published a new edition of this book, which included Fermat's marginal notes\footnote{One of these observations is the famous Fermat's Last Theorem.}.
 
-There are at least three passages about sums of squares in Diophantus, but they are not entirely clear. Bachet and Viete tried, without much success, to clarify these statements. Girard succeeded in giving the necessary and sufficient conditions for a number to be representable as a sum of two squares. This was some years before Fermat's earliest writings on the topic, but there is no evidence that Fermat was aware of Girard's work. Fermat stated the conditions independently and in a slightly different way (see Theorem \ref{thm:Fermat}). He also claimed that he could prove it rigorously, though, as usual, his proof never appeared. In 1747, Euler succeeded in proving Theorem \ref{thm:Fermat}, 
-which appears in a letter to Goldbach. Euler's main goal, however, was another theorem of Fermat on writing numbers as a sum of at most four squares (see Theorem \ref{thm:Lagrange}).
+There are at least three passages about sums of squares in Diophantus, but they
+are not entirely clear. Bachet and Viete tried, without much success, to
+clarify these statements. Girard succeeded in giving the necessary and
+sufficient conditions for a number to be representable as a sum of two squares.
+This was some years before Fermat's earliest writings on the topic, but there
+is no evidence that Fermat was aware of Girard's work. Fermat stated the
+conditions independently and in a slightly different way (see Theorem
+\ref{thm:Fermat}). He also claimed that he could prove it rigorously, though,
+as usual, his proof never appeared. Euler succeeded in proving Theorem
+\ref{thm:Fermat}, which appears in a letter to Goldbach. Euler's main goal,
+however, was another theorem of Fermat on writing numbers as a sum of at most
+four squares (see Theorem \ref{thm:Lagrange}).
 
 \section{Sum of four squares}
 
-In this section, we follows the presentation of \cite{MR22864}. 
+In this section, we follow the presentation of \cite{MR22864}. 
 We shall need a lemma.
 
 \begin{lemma}
@@ -325,19 +341,30 @@ We shall need a lemma.
          &B=\{-b^2-1:0\leq b\leq (p-1)/2\}\subseteq\Z/p.
     \end{align*}   
     Note that 
-    $|A|=|B|=(p+1)/2$. (For example, 
-    if $a,a_1\in A$ and $a^2\equiv a_1^2\bmod p$, then 
+    $|A|=|B|=(p+1)/2$. (Indeed, 
+    if $a,a_1\in\{0,1,\dots,(p-1)/2\}$ and $a^2\equiv a_1^2\bmod p$, then 
     \[
     p\mid (a^2-a_1^2)=(a-a_1)(a+a_1).
     \]
-    Since $p$ is prime, $p$ divides $a-a_1$ or $p$ divides $a+a_1$. If $p$ divides $a+a_1$, 
-    then 
+    Since $p$ is prime, $p$ divides $a-a_1$ or $p$ divides $a+a_1$. In the
+    second case, 
     \[
-    p\leq a+a_1\leq (p-1)/2+(p-1)/2=p-1,
+      0\leq a+a_1\leq (p-1)/2+(p-1)/2=p-1,
     \]
-    a contradiction. Thus $a\equiv a_1\bmod p$.) 
-    Since $|A\cup B|\leq p$, $A\cap B\ne\emptyset$. Hence there exists 
-    $a^2=-b^2-1\in A\cap B$ with $0\leq a,b\leq (p-1)/2$. 
+    so $p\mid a+a_1$ forces
+    $a+a_1=0$ and hence $a=a_1=0$. In both cases $a\equiv a_1\bmod p$.)
+   % Since $p$ is prime, $p$ divides $a-a_1$ or $p$ divides $a+a_1$. If $p$ divides $a+a_1$, 
+   % then 
+   % \[
+   % p\leq a+a_1\leq (p-1)/2+(p-1)/2=p-1,
+   % \]
+   % a contradiction. Thus $a\equiv a_1\bmod p$.) 
+    Since $A\cup B\subseteq\Z/p$, 
+    \[
+      |A\cup B|\leq p<p+1=|A|+|B|,
+    \]
+    so $A\cap B\ne\emptyset$. Hence there exists 
+    $a^2=-b^2-1\in A\cap B$ with $0\leq a,b\leq (p-1)/2$.
 \end{proof}
 
 The following result was proved by Lagrange in 1770. It was 
@@ -353,8 +380,8 @@ conjectured by Bachet, who translated in 1621 into Latin the book \emph{Arithmet
     \begin{multline}
     \label{eq:Euler}
         (a^2 + b^2 + c^2 + d^2)(w^2 + x^2 + y^2 + z^2) \\
-        = (aw + bx + cy + dz)^2 + (az - by + cx - dw)^2\\ 
-        + (ay + bz - cx - dw)^2 + (az + bx - cy - dw)^2,
+        = (aw + bx + cy + dz)^2 + (ax - bw + cz - dy)^2\\ 
+        + (ay - bz - cw + dx)^2 + (az + by - cx - dw)^2,
     \end{multline}
     it is enough 
     to prove the theorem for a prime number $p$. 
@@ -372,19 +399,19 @@ conjectured by Bachet, who translated in 1621 into Latin the book \emph{Arithmet
     \]
     where $a$ and $b$ are chosen so that $a^2+b^2+1\equiv 0\bmod p$ 
     (see Lemma~\ref{lem:4Lagrange}). Note that
-    $\Lambda\subseteq\Z^4$ and $\det\Lambda=p$. Let $\alpha=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\in\Lambda$.
+    $\Lambda\subseteq\Z^4$ and $\det\Lambda=p^2$. Let $\alpha=(\alpha_1,\alpha_2,\alpha_3,\alpha_4)\in\Lambda$.
     Then 
     \[
     \alpha=(m_1p+m_3a+m_4b,m_2p+m_3b-m_4a,m_3,m_4)
     \]
-    for some $m_1,m_2,m_3,m_4\in\Z$. 
+    for some $m_1,m_2,m_3,m_4\in\Z$, 
     and hence $\|\alpha\|^2=\alpha_1^2+\alpha_2^2+\alpha_3^2+\alpha_4^2\equiv 0\bmod p$. Let 
     $K=B(0,\sqrt{2p})$. Then 
     \[
-    \vol(K)=2\pi^2p^2>4\det\Lambda.
+    \vol(K)=2\pi^2p^2>16\det\Lambda.
     \]
     
-    By Minkowski's theorem (that of Exercise~\ref{xca:Minkownski}), there exists $0\ne\alpha\in K\cap\Lambda$. Since 
+    By Minkowski's theorem (Exercise~\ref{xca:Minkownski}), there exists $0\ne\alpha\in K\cap\Lambda$. Since 
     $0<\|\alpha\|^2<2p$ and $\alpha_1^2+\alpha_2^2+\alpha_3^2+\alpha_4^2\equiv 0\bmod p$, 
     \[ 
     \alpha_1^2+\alpha_2^2+\alpha_3^2+\alpha_4^2=p.\qedhere 
@@ -392,7 +419,7 @@ conjectured by Bachet, who translated in 1621 into Latin the book \emph{Arithmet
 \end{proof}
 
 The formula \eqref{eq:Euler} used in the proof of Lagrange's theorem 
-was discovered by Euler; it appears in a letter to Goldbach from 1748. 
+was discovered by Euler; it appears in a letter to Goldbach.
 The formula can be easily verified by a direct calculation. 
 Alternatively, it can be proved using quaternions.
 
@@ -421,7 +448,7 @@ The next three exercises were borrowed from \cite{MR1083765}.
 
 \begin{exercise}    
     Prove that there are infinitely many positive integers 
-    that cannot be written by exactly four positive squares. 
+    that cannot be written as a sum of exactly four positive squares. 
 \end{exercise}
 
 %\begin{proof}
@@ -480,7 +507,7 @@ They are obtained by building up regular triangles out of dots:
 \end{figure}
   
 The first
-triangular numbers are 1, 3, 6, 10, 15... (see the online sequence
+triangular numbers are 1, 3, 6, 10, 15\dots (see the online sequence
 \href{https://oeis.org/A000217}{A000217}).
 In 1796, Gauss proved the following beautiful result, sometimes known as Gauss's Eureka Theorem:
 
@@ -500,7 +527,11 @@ in his diary. See \cite{MR4323540,MR4706726} for more information.
     Use Legendre's theorem to prove Theorem \ref{thm:Gauss}.
 \end{exercise}
 
-In 1638, Fermat proposed that every positive integer can be expressed as a sum of at most three triangular numbers, four square numbers, five pentagonal numbers, six hexagonal numbers... As usual, Fermat claimed to have a proof of this result, but the proof was finally found by Cauchy in 1813; see \cite{MR866422} for an elementary proof. 
+In 1638, Fermat proposed that every positive integer can be expressed as a sum
+of at most three triangular numbers, four square numbers, five pentagonal
+numbers, six hexagonal numbers\dots As usual, Fermat claimed to have a proof of
+this result, but the proof was finally found by Cauchy in 1813; see
+\cite{MR866422} for an elementary proof. 
 
 \bibliographystyle{abbrv}
 \bibliography{refs}
