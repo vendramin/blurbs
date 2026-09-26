@@ -1,0 +1,715 @@
+\documentclass[12pt]{amsproc}
+\usepackage{mynotes}
+
+\usepackage{enumitem}
+
+% To list statements of a theorem
+\newlist{statements}{enumerate}{1}
+\setlist[statements]{
+    label=\textbf{\arabic*)},    
+    ref=\textbf{\arabic*)}               
+}
+% Macro to write implications
+\newcommand{\imp}[2]{\ref{#1} $\implies$ \ref{#2}}
+
+\newcommand{\upnil}{\operatorname{Nil}}
+
+\renewcommand{\course}{K\"othe's conjecture}
+
+\title{\course}
+\author{Leandro Vendramin}
+\address{Department of Mathematics and Data
+Science, Vrije Universiteit Brussel, Pleinlaan 2, 1050 Brussel}
+\email{Leandro.Vendramin@vub.be}
+\thanks{}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+\end{abstract}
+
+\maketitle
+
+\section{The conjecture and some equivalences}
+
+All rings are associative and have an identity, unless
+explicitly stated otherwise. Subrings are not
+required to contain the identity of the ambient ring.
+Nil rings are allowed to have no identity.
+
+\begin{definition}
+Let $R$ be a ring, and let $I$ be a left ideal of $R$. We say that
+$I$ is \emph{nilpotent} if $I^n=0$ for some $n\geq1$. 
+\end{definition}
+
+Similarly one defines right nilpotent ideals and nilpotent ideals. 
+
+\begin{lemma}
+  \label{lem:sum_of_nilpotent}
+  Let $R$ be a ring, and let $I$ and $J$ be nilpotent ideals.  Then $I+J$
+  is nilpotent. 
+\end{lemma}
+
+\begin{proof}
+  By assumption, $I^n=\{0\}$ for some $n\geq1$ and 
+  $J^m=\{0\}$ for some $m\geq1$. We claim that $(I+J)^{n}\subseteq J$. 
+  Let $a_1,\dots,a_{n}\in I$ and $b_1,\dots,b_{n}\in J$. 
+  Since $J$ is an ideal,  
+  \[
+    (a_1+b_1)(a_2+b_2)\cdots(a_{n}+b_{n})=a_1a_2\cdots a_{n}+z
+  \]
+  for some $z\in J$. Moreover, $a_1a_2\cdots a_{n}\in I^n=\{0\}$. Now 
+  $(I+J)^{nm}\subseteq J^m=\{0\}$. 
+\end{proof}
+
+\begin{proposition}
+  \label{pro:sum_of_nilpotent}
+  If $I$ and $J$ are nilpotent left ideals, then 
+  $I+J$ is nilpotent.
+\end{proposition}
+
+\begin{proof}
+  There exists $n$ such that $I^n=\{0\}$. 
+  We claim that $I+IR$ is a nilpotent ideal. In fact, 
+  $I+IR$ is clearly a left ideal. It is also a right ideal, as 
+  \[ 
+    (I+IR)R\subseteq IR+(IR)R=IR\subseteq I+IR.
+  \]
+
+  We claim that if $z_1,\dots,z_k\in I\cup IR$, then
+  $z_1\cdots z_k\in I^k\cup I^kR$. We proceed by induction on $k$,
+  the case $k=1$ being trivial. If $z_1\cdots z_{k-1}\in I^{k-1}\cup I^{k-1}R$,
+  then, since $RI\subseteq I$,
+  \[
+    z_1\cdots z_k\in I^{k-1}I\;\cup\; I^{k-1}(IR)\;\cup\; I^{k-1}(RI)\;\cup\; I^{k-1}(RI)R
+    \subseteq I^k\cup I^kR.
+  \]
+
+  We now prove that $(I+IR)^n=\{0\}$.  Let $a\in (I+IR)^n$. Then $a$ is a sum
+  of products of $n$ elements of $I+IR$. Distributivity implies
+  that $a$ is a sum of elements of the form $z_1z_2\cdots z_n$, where
+  $z_j\in I\cup IR$ for all $j$. Since 
+  \[
+    z_1z_2\cdots z_n\in I^n\cup (I^n)R=\{0\},
+  \]
+  every summand is zero. Thus $a=0$, proving that
+  $(I+IR)^n=\{0\}$.
+
+  For example, if $x,y,z\in I$ and $r,s\in R$, then 
+  $ry\in I$ and 
+  \[
+    (xr)y(zs)=x(ry)(zs)\in (I^3)s. 
+  \]
+
+  Similarly, if $J^m=\{0\}$, then $J+JR$ is an ideal with
+  $(J+JR)^m=\{0\}$.  
+  Since both $I+IR$ and $J+JR$ are nilpotent ideals,
+  their sum 
+  \[
+    I+IR+J+JR=(I+J)+(I+J)R
+  \]
+  is nilpotent (see Lemma~\ref{lem:sum_of_nilpotent}). In particular, 
+  $I+J\subseteq (I+J)+(I+J)R$ is nilpotent. 
+\end{proof}
+
+\begin{definition}
+  Let $R$ be a ring. We say that $I$ is \emph{nil} if every element of $I$ is nilpotent. 
+\end{definition}
+
+Clearly, if a left ideal $I$ is nilpotent, then it is nil. The converse
+does not hold. 
+
+\begin{example}
+  Let $N$ be the set of infinite matrices over $\C$ 
+  that are strictly upper triangular and have only finitely many 
+  non-zero entries. Then $N$ is a non-unitary ring, and
+  an ideal of the unitary ring $\C I+N$, where $I$ denotes the infinite
+  identity matrix. 
+
+  For every $x\in N$, there exists $m\geq1$ such that
+  all non-zero entries of $x$ lie in its upper-left
+  $m\times m$ block. Since this block is strictly upper
+  triangular, $x^m=0$. Thus $N$ is nil.
+  However, $N$ is not nilpotent, as 
+  \[
+    E_{12}E_{23}\cdots E_{k(k+1)}=E_{1(k+1)}\ne0.
+  \]
+  Thus $N^k\ne\{0\}$ for all $k\geq1$. 
+\end{example}
+
+Köthe's conjecture attempts to refine Proposition~\ref{pro:sum_of_nilpotent}, where
+nilpotency is replaced by nilness. It was formulated in 1930:
+
+\begin{conjecture}[K\"othe]
+\label{con:Koethe}
+  In any ring, the sum of two nil left ideals is nil.
+\end{conjecture}
+
+Let us review the \emph{unitization} of a ring. 
+For a ring $R$, consider $R^{\#}=\Z\oplus R$ 
+with multiplication
+\[
+(m,r)(m_1,r_1)=(mm_1,mr_1+m_1r+rr_1).
+\]
+Then $R^{\#}$ is a unitary ring with identity $(1,0)$. 
+Moreover, $R$ embbeds as the ideal $\{0\}\oplus R$. 
+
+\begin{exercise} 
+  Let $R$ be a ring. Prove that if $I$ is a left ideal of $R$, then  
+  $\{0\}\oplus I$ is an ideal of $R^{\#}$. In particular, K\"othe's conjecture 
+  holds for all rings if and only if it holds for rings with identity. 
+\end{exercise} 
+
+Let $R$ be a ring and $\{I_\alpha:\alpha\in\Lambda\}$ be a collection of left ideals. The sum
+$\sum_{\alpha\in\Lambda} I_\alpha$ is defined as 
+the set of elements of the form 
+\[ 
+x_1+x_2+\cdots+x_k
+\]
+for $k\geq1$ and $x_j\in I_{\alpha_j}$ for some $\alpha_j\in\Lambda$. 
+
+\begin{exercise}
+  \label{xca:sum_of_nil}
+  Assume that Conjecture~\ref{con:Koethe} holds. Prove
+  that the sum of an arbitrary family of nil left ideals is nil.
+\end{exercise} 
+
+\section{The nilradical}
+
+\begin{lemma}
+\label{lem:nil}
+  Let $R$ be a ring, $I$ a nil left ideal and $J$ a nil ideal. Then $I+J$ is
+  nil. 
+\end{lemma}
+
+\begin{proof}
+  Let $x\in I$ and $y\in J$. Since $I$ is nil, 
+  $x^n=0$ for some $n\geq1$. Since $J$ is an ideal, 
+  \[
+    (x+y)^n=x^n+z=z
+  \]
+  for some $z\in J$. As $J$ is nil, $z^m=0$ for some $m\geq1$. Thus 
+  \[ 
+    (x+y)^{nm}=\left( (x+y)^n \right)^m=z^m=0
+  \]
+  and hence $I+J$ is nil. 
+\end{proof}
+
+The lemma implies the following result: 
+
+\begin{definition}
+For a ring $R$, the \emph{(upper) nilradical} of $R$ is 
+the sum $\upnil(R)$ of all the nil ideals of $R$. 
+\end{definition}
+
+\begin{lemma}
+  \label{lem:upnil}
+  Let $R$ be a ring. Then $\upnil(R)$ is the largest nil ideal of $R$. Moreover, 
+  \[
+  \upnil(R/\upnil(R))=\{0\}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Let us first prove that $\upnil(R)$ is nil. The sum of finitely many nil ideals is nil. An element
+  of $\upnil(R)$ belongs to a finite sum of nil ideals. By Lemma~\ref{lem:nil}, the element is then nilpotent. 
+  By definition, $\upnil(R)$ is the largest nil ideal, as it contains any other nil ideal of $R$. 
+  
+  Let $\pi\colon R\to R/\upnil(R)$ be the canonical map and let $J$ be a nil ideal of $R/\upnil(R)$. 
+  By the correspondence theorem, $J=\pi(I)$ for some ideal $I$ of $R$ containing $\upnil(R)$. We claim 
+  that $I$ is nil. In fact, let $x\in I$. Then $\pi(x)\in J$ and, since $J$ is nil, 
+  \[
+  \pi(x^n)=\pi(x)^n=0
+  \]
+  for some $n$. This implies that $x^n\in\upnil(R)$. Since $\upnil(R)$ is nil, there exists $m$ such that
+  $x^{nm}=(x^n)^m=0$. Thus $I\subseteq \upnil(R)$ and therefore $J=\{0\}$.   
+\end{proof}
+
+
+\begin{proposition}
+  The following statements are equivalent:
+  \begin{statements}
+    \item K\"othe's conjecture holds.\label{it:Koethe1}
+    \item Every ring with no non-zero nil ideals has no non-zero nil one-sided ideals.\label{it:Koethe2}
+    \item For every ring $R$, every nil left ideal $I$ satisfies $I\subseteq\upnil(R)$.\label{it:Koethe3}
+    \item For every ring $R$, the ideal generated by any nil left ideal of $R$ is nil.\label{it:Koethe4}
+  \end{statements}
+\end{proposition}
+
+\begin{proof}
+  We first prove \imp{it:Koethe1}{it:Koethe3}. By Exercise~\ref{xca:sum_of_nil}, the sum $S$ 
+  of all nil left ideals is a nil left ideal. We claim that $S$ is a right ideal. Let $J$ be a nil left ideal 
+  and $r\in R$. Then $Jr$ is a left ideal. Let $x\in J$. Then $rx\in J$. Since $J$ is nil, 
+  $(rx)^n=0$ for some $n$. Thus 
+  \[
+  (xr)^{n+1}=x(rx)^nr=0
+  \]
+  and hence $Jr$ is a nil left ideal. In particular, $Jr\subseteq S$. Hence 
+  $S$ is a right ideal. Since it is also a left ideal, it is an ideal. Therefore $S\subseteq\upnil(R)$. 
+
+  We now prove \imp{it:Koethe3}{it:Koethe1}. Let $I$ and $J$ be nil left ideals. Then
+  $I+J\subseteq\upnil(R)$ by assumption. In particular, since $\upnil(R)$ is nil, $I+J$ is nil. 
+
+  We now prove \imp{it:Koethe4}{it:Koethe3}. Let $I$ be a nil left ideal and let 
+  $J$ be the ideal generated by $I$. Then $I\subseteq J\subseteq\upnil(R)$. 
+
+  We now prove \imp{it:Koethe3}{it:Koethe4}. Let $I$ be a nil left ideal. By assumption, 
+  $I\subseteq\upnil(R)$. Since $\upnil(R)$ is an ideal, the ideal $J$ generated by $I$ is also contained in $\upnil(R)$. 
+  In particular, $J$ is nil. 
+
+  Now we prove \imp{it:Koethe2}{it:Koethe3}. Let $\pi\colon R\to R/\upnil(R)$ be the canonical map. If 
+  $I$ is a nil left ideal, then $\pi(I)=\{0\}$, as $R/\upnil(R)$ has no non-zero nil ideals (see~Lemma~\ref{lem:upnil}). 
+  Thus $I\subseteq\upnil(R)$. 
+
+  Finally, we prove \imp{it:Koethe3}{it:Koethe2}. Assume that $R$ has no non-zero nil ideals. Let 
+  $I$ be a nil left ideal. Then $I\subseteq\upnil(R)=\{0\}$. Applying the same argument to the opposite ring $R^{\mathrm{op}}$ 
+  excludes non-zero nil right ideals as well: the nil ideals of $R$ and $R^{\mathrm{op}}$ coincide. 
+
+\end{proof}
+
+\section{Krempa's theorem}
+
+\begin{theorem}[Krempa]
+  The following statements are equivalent:
+  \begin{statements}
+    \item K\"othe's conjecture holds.\label{it:Krempa1}
+    \item For every nil ring $N$, the ring $M_2(N)$ is nil. \label{it:Krempa2}
+    \item For every $n\geq2$ and every nil ring $N$, the ring $M_n(N)$ is nil. \label{it:Krempa3}
+  \end{statements}
+\end{theorem}
+
+\begin{proof}
+  We first prove \imp{it:Krempa1}{it:Krempa2}. Let $N$ be a nil ring and 
+  \[
+  C_1=\begin{pmatrix}N&0\\N&0\end{pmatrix}. 
+  \]
+  Then $C_1$ is a left ideal of $M_2(N^{\#})$. 
+  We claim that $C_1$ is nil. Let $x=\begin{pmatrix}x_{11}&0\\x_{21}&0\end{pmatrix}\in C_1$. 
+  Then 
+  \[
+  x^2=\begin{pmatrix}x_{11}^2&0\\x_{21}x_{11}&0\end{pmatrix}.
+  \]
+  By induction, 
+  \[
+  x^{k+1}=\begin{pmatrix}x_{11}^{k+1}&0\\x_{21}x_{11}^k&0\end{pmatrix} 
+  \]
+  for all $k\geq1$. Since $x_{11}\in N$ and $N$ is nil, $x_{11}^m=0$ for some $m$.
+  Thus $x^{m+1}=0$ and $x$ is nilpotent. 
+
+  Similarly, $C_2=\begin{pmatrix}0&N\\0&N\end{pmatrix}$ is a nil left ideal of $M_2(N^{\#})$. 
+  Assuming that the sum of nil left ideals is nil, 
+  $M_2(N)=C_1+C_2$ is nil. 
+
+  Now we prove \imp{it:Krempa2}{it:Krempa3}. Assume that $N$ is nil. Then $M_2(N)$ is nil. 
+  Moreover, $M_4(N)\simeq M_2(M_2(N))$ is nil. Similarly, one proves that 
+  $M_{2^k}(N)$ is nil for all $k\geq1$. Let $k$ be such that $2^k\geq n$ and 
+  \[
+  f\colon M_n(N)\to M_{2^k}(N),\quad 
+  x\mapsto\begin{pmatrix}x&0\\0&0\end{pmatrix}.
+  \]
+  Then $f$ is an injective ring homomorphism. Thus 
+  \[
+  M_n(N)\simeq f(M_n(N))\subseteq M_{2^k}(N)
+  \]
+  and hence $M_n(N)$ is nil, because it 
+  is isomorphic to a subring of a nil ring. 
+
+  Finally, we prove that \imp{it:Krempa3}{it:Krempa1}. Let $I$ be a nil left ideal of $R$. Since $II\subseteq I$, 
+  $I$ is a subring of $N$. Let $J$ be the ideal generated by $I$. We need to show that $J$ is nil. Let $x\in J$. 
+  Then 
+  \[
+  x=a_0+\sum_{i=1}^k a_ir_i
+  \]
+  for some $k\geq1$, $a_0,\dots,a_k\in I$ and $r_1,\dots,r_k\in R$. Let 
+  \[
+  a=(a_0,\dots,a_k),\quad 
+  r=\colvec{4}{r_0}{r_1}{\vdots}{r_k},
+  \]
+  where $r_0=1\in R$, and $y=ra\in M_{k+1}(R)$. Then 
+  \[
+  y_{ij}=(ra)_{ij}=r_ia_j\in I
+  \]
+  for all $i,j$. Thus $y\in M_{k+1}(I)$. Since $M_{k+1}(I)$ is nil, 
+  $y^m=0$ for some $m$. Thus 
+  \[
+  x^{m+1}=(ar)^{m+1}=a(ra)^mr=ay^mr=0
+  \]
+  and $x$ is nilpotent. Therefore $J$ is nil. 
+\end{proof}
+
+\section{Some rings where K\"othe's conjecture holds}
+
+The conjecture remained open until September 2026, when it was shown to be
+false. Before presenting a counterexample, we will prove that it holds for
+several classes of rings.
+
+\subsection{Commutative rings}
+
+\begin{proposition}
+  K\"othe's conjecture holds in commutative rings.
+\end{proposition}
+
+\begin{proof}
+  Let $I$ and $J$ be nil left ideals. 
+  Since $R$ is commutative, $I$ and $J$ are ideals. 
+  By Lemma~\ref{lem:nil}, $I+J$ is nil. 
+\end{proof}
+
+\subsection{Algebras over uncountable fields}
+
+\begin{theorem}[Amitsur]
+  % my associative algebras notes
+\end{theorem}
+
+\begin{lemma}
+	\label{lemma:algebraico=nil}
+	Let $A$ be an algebra with one and let $x\in J(A)$.
+	Then $x$ is algebraic if and only if $x$ is nilpotent.
+\end{lemma}
+
+\begin{proof}
+    If $x$ is nilpotent, then it is algebraic. Conversely, assume that
+    $x$ is algebraic.
+    Then there exist $a_0,\dots,a_n\in K$
+    not all zero such that
+    \[
+		a_0+a_1x+\cdots+a_nx^n=0.
+	\]
+	Let $r$ be the smallest integer such that $a_r\ne 0$. Then
+	\[
+		x^r(1+b_1x+\cdots+b_mx^m)=0,
+	\]
+	for some $b_1,\dots,b_m\in K$.
+    Since $J(A)$ is an ideal, $b_1x+\cdots+b_mx^m\in J(A)$. Hence $1+b_1x+\cdots+b_mx^m$ is a unit by
+    Exercise~\ref{xca:Jcon1}, and therefore $x^r=0$.
+%     Since $J(A)$ is an ideal,
+%   $1+b_1x+\cdots+b_mx^m\in J(A)$ and a unit by
+% 	Exercise~\ref{xca:Jcon1}. Thus $x^r=0$.
+\end{proof}
+
+An application:
+
+\begin{proposition}
+	\label{pro:algebraica=>Jnil}
+	If $A$ is an algebraic algebra with one, then $J(A)$ is the largest nil ideal of $A$.
+\end{proposition}
+
+\begin{proof}
+	The previous lemma implies that $J(A)$ is a nil ideal.
+	Proposition~\ref{pro:nilJ} now implies that $J(A)$ is the largest nil ideal of $A$.
+\end{proof}
+
+\begin{theorem}[Amitsur]
+	\label{thm:Amitsur}
+	\index{Amitsur's theorem}
+	Let $A$ be a $K$-algebra with one such that $\dim_KA<|K|$ (as cardinals). Then
+	$J(A)$ is the largest nil ideal of $A$.
+\end{theorem}
+
+\begin{proof}
+    The result is immediate if $A=\{0\}$. Assume that $A\ne\{0\}$.
+
+    If $K$ is finite, then $A$ is a finite-dimensional algebra. In particular, $A$ is algebraic and
+	hence $J(A)$ is a nil ideal by Proposition~\ref{pro:algebraica=>Jnil}.
+
+	Assume that $K$ is infinite and let $a\in J(A)$. Exercise~\ref{xca:Jcon1} implies that
+	every element of the form
+	$1-\lambda^{-1}a$, $\lambda\in K\setminus\{0\}$, is invertible. Thus
+	\[
+		a-\lambda=-\lambda(1-\lambda^{-1}a)
+	\]
+  is invertible for all $\lambda\in K\setminus\{0\}$.  Let
+	$S=\{(a-\lambda)^{-1}:\lambda\in K\setminus\{0\}\}$. Since
+	\[
+	(a-\lambda)^{-1}=(a-\mu)^{-1}\Longleftrightarrow\lambda=\mu,
+	\]
+	it follows that $|S|=|K\setminus\{0\}|=|K|>\dim_KA$. Then $S$
+	is a linearly dependent set, so there are $\beta_1,\dots,\beta_n\in K$
+	not all zero and distinct elements $\lambda_1,\dots,\lambda_n\in K$ such that
+	\begin{equation}
+		\label{eq:Amitsur}
+		\sum_{i=1}^n \beta_i(a-\lambda_i)^{-1}=0.
+	\end{equation}
+   Note that all the
+  elements $a-\lambda_i$ and their inverses commute with one another.
+	Multiplying~\eqref{eq:Amitsur} by $\prod_{i=1}^n(a-\lambda_i)$ we get
+	\[
+		\sum_{i=1}^n\beta_i\prod_{j\ne i}(a-\lambda_j)=0.
+	\]
+	We claim that $a$ is algebraic over $K$. Indeed,
+	\[
+		f(X)=\sum_{i=1}^n\beta_i\prod_{j\ne i}(X-\lambda_j)
+	\]
+	is non-zero, as, for example, if $\beta_1\ne0$, then
+	$f(\lambda_1)=\beta_1(\lambda_1-\lambda_2)\cdots(\lambda_1-\lambda_n)\ne0$
+	and $f(a)=0$. Since $a\in J(A)$ is algebraic, it follows that
+	$a$ is nilpotent by Lemma~\ref{lemma:algebraico=nil}.
+  Thus $J(A)$ is a nil ideal. Since every nil ideal is contained in $J(A)$ by
+  Proposition~\ref{pro:nilJ}, $J(A)$ is the largest nil ideal.
+\end{proof}
+
+Amitsur's theorem implies the following result.
+
+\begin{corollary}
+Let $K$ be an uncountable field and let $A$ be a unital
+$K$-algebra of at most countable dimension. Then $J(A)$
+is the largest nil ideal of $A$.
+\end{corollary}
+
+\begin{proof}
+Since $\dim_K A\leq\aleph_0<|K|$, the result follows from Theorem~\ref{thm:Amitsur}.
+\end{proof}
+
+
+%The bridge is Krempa's matrix criterion plus a dimension count.
+%
+%## The argument
+%
+%Let $K$ be uncountable and $A$ a nil $K$-algebra. By Krempa, Köthe holds for
+%$K$-algebras once we know: $\mathrm{M}_2(A)$ is nil for every nil $K$-algebra
+%$A$.
+%
+%Take $X \in \mathrm{M}_2(A)$ and let $B \subseteq A$ be the $K$-subalgebra
+%generated by the four entries of $X$. Everything now happens inside $B$.
+%
+%**1. $B$ has countable dimension.** It is generated by four elements, so it is
+%spanned by the words in them, of which there are countably many. Hence $\dim_K
+%B \le \aleph_0$, and $$\dim_K \mathrm{M}_2(B^1) = 4\dim_K B^1 \le \aleph_0 <
+%|K|,$$ the last inequality because $K$ is uncountable. Note this is where
+%uncountability enters, and the only place.
+%
+%**2. Apply Amitsur's theorem to $S = \mathrm{M}_2(B^1)$.** This is a
+%$K$-algebra with $1$ and $\dim_K S < |K|$, so $J(S)$ is the largest nil ideal
+%of $S$.
+%
+%**3. Identify $\mathrm{M}_2(B)$ as a nil ideal.** Since $B$ is nil (a
+%subalgebra of the nil algebra $A$), $B$ is Jacobson radical, so $B = J(B^1)
+%\cap B$; more simply, $B$ is a nil ideal of $B^1$, hence $\mathrm{M}_2(B)$ is
+%an ideal of $S = \mathrm{M}_2(B^1)$. Using the standard identity
+%$$J(\mathrm{M}_2(B^1)) = \mathrm{M}_2(J(B^1)) \supseteq \mathrm{M}_2(B),$$ we
+%get $\mathrm{M}_2(B) \subseteq J(S)$.
+%
+%**4. Conclude.** By Step 2, $J(S)$ is nil. Hence $\mathrm{M}_2(B)$ is nil, so
+%$X$ is nilpotent. As $X$ was arbitrary, $\mathrm{M}_2(A)$ is nil, and Köthe
+%holds for $K$-algebras. $\square$
+%
+%## Why Amitsur's theorem is the right input
+%
+%The content of his theorem is the upgrade *Jacobson radical $\Rightarrow$ nil*,
+%which is false in general (that's the Puczyłowski–Smoktunowicz example) but
+%true when the algebra is small compared with the field. And "nil $\Rightarrow$
+%Jacobson radical" is free. So for algebras of dimension $< |K|$ the two notions
+%coincide: $$\text{nil} \iff \text{Jacobson radical}.$$ Köthe's conjecture, in
+%Krempa's polynomial form, is exactly the assertion that nil implies Jacobson
+%radical for polynomial rings; in the matrix form it asks that matrix algebras
+%over nil algebras be nil. Once nil and Jacobson radical agree, the question
+%evaporates, because the Jacobson radical is an ideal and ideals can be
+%gathered. That is the same moral as the other positive cases: a finiteness
+%hypothesis (here, dimension below $|K|$) upgrades "nil" to something that adds
+%up.
+%
+%## The mechanism inside Amitsur's theorem
+%
+%Worth one line if someone asks. If $x \in J(A)$ were not nilpotent, then for
+%every $\lambda \in K$ the element $1-\lambda x$ is invertible, and the family
+%$\{(1-\lambda x)^{-1} : \lambda \in K\}$ has $|K|$ members. A dimension count
+%with $\dim_K A < |K|$ gives a nontrivial linear relation among them, which
+%turns into a polynomial equation $h(x) = 0$ with $h \ne 0$; factoring $h(t) =
+%t^k g(t)$ with $g(0) \ne 0$ and noting that $g(x)$ is invertible yields $x^k =
+%0$. So a large field leaves no room for a non-nilpotent radical element.
+
+\begin{corollary}
+  K\"othe's conjecture holds for algebraic algebras. In particular, 
+  it holds for finite-dimensional algebras. 
+\end{corollary}
+
+\begin{proof}
+  ...
+  In particular, since
+  finite-dimensional algebras are algebraic, the claim follows.
+\end{proof}
+
+\subsection{Left noetherian rings}
+
+We start with a lemma.
+
+\begin{lemma}
+\label{lem:nil_right}
+  Let $R$ be a ring and $I$ a non-zero nil one-sided ideal. Then $R$ has a
+  non-zero nil right ideal. 
+\end{lemma}
+
+\begin{proof}
+  If $I$ is a right ideal, there is nothing to prove.
+  Otherwise, let $I\ne\{0\}$ be a nil left ideal and 
+  $0\ne x\in I$. Then 
+  $xR$ is a non-zero nil right ideal. In fact, let $r\in R$.  Then $rx\in I$
+  because $I$ is a left ideal. Since $I$ is nil, $(rx)^n=0$ for some $n\geq1$.
+  Thus $(xr)^{n+1}=x(rx)^nr=0$. 
+\end{proof}
+
+% proof for non-unital ideals
+% If $I$ is a right ideal, there is nothing to prove.
+% Otherwise, let $I\ne\{0\}$ be a nil left ideal and 
+% $0\ne x\in I$. If $xR\ne\{0\}$, then
+% $xR$ is a non-zero nil right ideal. In fact, let $r\in R$.  Then $rx\in I$
+% because $I$ is a left ideal. Since $I$ is nil, $(rx)^n=0$ for some $n\geq1$.
+% Thus $(xr)^{n+1}=x(rx)^nr=0$. If $xR=\{0\}$, then $\Z x$ is a non-zero nil
+% right ideal. 
+
+\begin{theorem}[Levitzki]
+  \label{thm:Levitzki}
+  Let $R$ be a left noetherian ring and let $I$ be a nil one-sided ideal of
+  $R$.  Then $I$ is nilpotent. 
+\end{theorem}
+
+\begin{proof}
+  If $I=\{0\}$, there is nothing to prove. 
+  By Lemma~\ref{lem:nil_right}, there exists a non-zero nil right ideal $J$. 
+  For $x\in J$, let 
+  $\operatorname{ann}(x)=\{r\in R:rx=0\}$. It is a left ideal of $R$. 
+  Let $S=\{\operatorname{ann}(x):0\ne x\in J\}$. 
+  Since $R$ is left noetherian, $S$ has a maximal element, say 
+  $\operatorname{ann}(a)$ for some $0\ne a\in J$. 
+
+  Let $r\in R$ be such that $ar\ne0$. Since $ar\in J$ and $J$ is nil, 
+  $(ar)^n=0$ and $(ar)^{n-1}\ne0$ for some $n\geq2$. In particular, 
+  \[
+    ar\in\operatorname{ann}((ar)^{n-1})\in S.
+  \]
+  Since $(ar)^{n-1}=a((rara\cdots a)r)=ab$ for some $b\in R$, 
+  $\operatorname{ann}(a)\subseteq\operatorname{ann}((ar)^{n-1})$. 
+  By the maximality of $\operatorname{ann}(a)$, 
+  \[
+    \operatorname{ann}(a)=\operatorname{ann}((ar)^{n-1}).
+  \]
+  Hence $ar\in\operatorname{ann}(a)$ and therefore $ara=0$. 
+  In conclusion, $aRa=\{0\}$. 
+
+  \begin{claim}
+    There is a non-zero nilpotent ideal of $R$.
+  \end{claim} 
+
+  Let $K=RaR$. Then $K$ is a non-zero
+  nilpotent ideal of $R$. In fact, $K$ is trivially an ideal. It 
+  is non-zero because $a\ne 0$ and $R$ is unitary. 
+  Since $RR\subseteq R$, 
+  \begin{align*}
+    K^2 &= (RaR)(RaR)=R(aRa)R=\{0\}. 
+  \end{align*} 
+  We have therefore shown that every left noetherian ring
+  with a non-zero nil one-sided ideal has a non-zero
+  nilpotent ideal.
+
+  % proof for non-unitary rings
+  %   If $aR\ne\{0\}$, let $K=aR+RaR$. Then $K$ is a non-zero
+  % nilpotent ideal of $R$. In fact, $K$ is trivially an ideal. It 
+  % is non-zero because 
+  % $\{0\}\ne aR\subseteq K$. And, since $RR\subseteq R$, 
+  % \begin{align*}
+  %   K^2 &= (aR+RaR)(aR+RaR)\\
+  %       &=(aRa)R+aR(RaR)+(RaR)(aR)+(RaR)(RaR)\\
+  %       &\subseteq (aRa)R+(aRa)R+R(aRa)R+R(aRa)R=\{0\}.
+  % \end{align*}
+  % If $aR=\{0\}$, let $K=\Z a+Ra$. Then $K$ is an ideal of $R$. It is non-zero
+  % because $0\ne a\in K$ and $K^2\subseteq KR=\{0\}$. 
+  % We have therefore shown that every left noetherian ring
+  % with a non-zero nil one-sided ideal has a non-zero
+  % nilpotent ideal.
+
+  \bigskip 
+  Since $R$ is left noetherian, 
+  the set of nilpotent ideals has a maximal element, say $M$ with $M^p=\{0\}$. 
+  If $I\subseteq M$, then $I$ is nilpotent and the theorem is proved. 
+  Assume that $I\not\subseteq M$. Let $\pi\colon R\to R/M$ be the canonical map. 
+  Note that $R/M$ is left noetherian. 
+  Since $\pi(I)$ is a non-zero nil one-sided ideal of $R/M$, the previous 
+  claim shows that $R/M$ admits a non-zero nilpotent ideal $L$, with 
+  $L^q=\{0\}$ for some $q\geq1$.  
+  By the correspondence
+  theorem, $L_1=\pi^{-1}(L)$ is an ideal of $R$ properly containing $M$. 
+
+  To finish the proof, we need to show that 
+  $L_1$ is nilpotent, and this will contradict the maximality of $M$.
+  If $x_1,\dots,x_q\in L_1$, then 
+  $\pi(x_j)\in L$ for all $j\in\{1,\dots,q\}$. Since 
+  \[
+    \pi(x_1x_2\cdots x_q)=\pi(x_1)\pi(x_2)\cdots\pi(x_q)\in L^q=\{0\},
+  \]
+  it follows that $x_1x_2\cdots x_q\in\ker\pi=M$. Thus 
+  $L_1^q\subseteq M$ and hence 
+  $L_1^{pq}\subseteq M^p=\{0\}$. 
+\end{proof}
+
+The proof presented goes back to Utumi~\cite{MR1532056}; see
+also~\cite{MR1838439}. 
+
+\begin{corollary}
+  K\"othe's conjecture holds for left noetherian rings. 
+\end{corollary}
+
+\begin{proof}
+  Let $I$ and $J$ be nil left ideals. By Theorem~\ref{thm:Levitzki}, both $I$
+  and $J$ are nilpotent left ideals. The sum of nilpotent left ideals is
+  nilpotent 
+  (see Proposition~\ref{pro:sum_of_nilpotent}). 
+  In particular, $I+J$
+  is nil. 
+\end{proof}
+
+%Because nilpotent one-sided ideals, unlike nil ones, can always be gathered.
+%Two steps.
+%
+%## Step 1: a nilpotent left ideal generates a nilpotent two-sided ideal
+%
+%Let $L$ be a left ideal with $L^n = 0$. The two-sided ideal it generates is $I
+%= L + LR$ (recall $RL \subseteq L$). Then $$I^{2n} = 0 .$$
+%
+%Reason: a product of $2n$ factors from $I$ is a sum of products of $2n$ terms,
+%each of the form $\ell$ or $\ell r$ with $\ell \in L$, $r \in R$. In such a
+%product, look at the letters $\ell_1, \dots, \ell_{2n}$ in order. Between
+%$\ell_i$ and $\ell_{i+1}$ there may be an $r$, but $r\ell_{i+1} \in L$ because
+%$L$ is a left ideal. So after absorbing each $r$ into the $\ell$ on its right,
+%the product becomes $\ell_1 \ell_2' \cdots \ell_{2n}'$ with all factors in $L$,
+%possibly followed by a trailing $r$. That is an element of $L^{2n} r \subseteq
+%L^n \cdot L^n \cdot R = 0$.
+%
+%(Concretely for $I^2$: $(\ell_1 + \ell_1 r_1)(\ell_2 + \ell_2 r_2) =
+%\ell_1\ell_2 + \ell_1 \ell_2 r_2 + \ell_1 r_1 \ell_2 + \ell_1 r_1 \ell_2 r_2$,
+%and each term lies in $L^2 + L^2R$ since $r_1\ell_2 \in L$. Inductively $I^m
+%\subseteq L^m + L^mR$.)
+%
+%So: **nilpotent one-sided ideals are automatically inside nilpotent two-sided
+%ideals.** This is the statement that is a theorem for "nilpotent" and a
+%conjecture for "nil".
+%
+%## Step 2: assemble
+%
+%Let $R$ be left Noetherian and let $L$ be a nil left ideal. By Levitzki, $L$ is
+%nilpotent. By Step 1, the ideal $I = L + LR$ generated by $L$ is nilpotent,
+%hence nil. That is exactly condition (4) of the elementary equivalences, which
+%is equivalent to Köthe's conjecture.
+%
+%If you prefer the "sum" form directly: given two nil left ideals $L_1, L_2$,
+%Levitzki makes both nilpotent, Step 1 makes both lie inside nilpotent ideals
+%$I_1, I_2$, and $I_1 + I_2$ is nilpotent (if $I_1^a = I_2^b = 0$ then
+%$(I_1+I_2)^{a+b} = 0$, since every term in the expansion has $a$ factors from
+%two-sided). So $L_1 + L_2 \subseteq I_1 + I_2$ is nil.
+%
+%## The moral for the talk
+%
+%The whole positive theory is: *upgrade nil to nilpotent, then use that
+%nilpotent behaves well*. Levitzki does the upgrade, using the Noetherian
+%hypothesis; Step 1 is the free part, true in every ring. Köthe's conjecture is
+%what remains when there is no finiteness hypothesis to perform the upgrade.
+
+\section{A counterexample to K\"othe's conjecture}
+
+\subsection{Point modules}
+
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}

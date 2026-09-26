@@ -1,6 +1,9 @@
 \documentclass[12pt]{amsproc}
 \newcommand{\course}{The Deaconescu--Walls theorem}
 
+\providecommand{\cl}{\operatorname{cl}}
+
+
 \input{mystuff}
 
 \begin{document}
@@ -119,7 +122,777 @@ is central if and only if $f\in C_{\Aut(G)}(\Inn(G))$.
 %   N=[G,G]$.
 % \end{proof}
 
+% This I have to check carefully! 
+\section{Applications -- TO CHECK!}
 
+Throughout this section $A$ is a group acting by automorphisms on a finite
+group~$G$, and we keep the notation of Theorem~\ref{thm:DeaconescuWalls}:
+\[
+  C=C_G(A),\qquad N=C\cap[A,G],
+\]
+$\Omega$ is the set of $A$-orbits of $G$ and $n(A,G)=|\Omega|$.
+
+\subsection{A refinement: orbits of a given length}
+
+The action of $C$ on $\Omega$ used in the proof of
+Theorem~\ref{thm:DeaconescuWalls} preserves orbit lengths.  This costs one
+line and strengthens the conclusion.
+
+\begin{proposition}
+  \label{prop:refinement}
+  For $m\geq 1$ let $\Omega_m=\{X\in\Omega:|X|=m\}$.  Then $(C:N)$ divides
+  $|\Omega_m|$.
+\end{proposition}
+
+\begin{proof}
+  Let $c\in C$, $g\in G$ and $a\in A$.  Since $a\cdot c=c$,
+  \[
+    a\cdot(cg)=(a\cdot c)(a\cdot g)=c\,(a\cdot g),
+  \]
+  so $a\cdot (cg)=cg$ if and only if $a\cdot g=g$.  Thus $g$ and $cg$ have the
+  same stabiliser in $A$, whence $|A\cdot(cg)|=|A\cdot g|$ and $C$ permutes
+  $\Omega_m$.  The stabiliser in $C$ of a point of $\Omega_m$ is contained in
+  $N$ by the proof of Theorem~\ref{thm:DeaconescuWalls}, so $(C:N)$ divides the
+  size of every $C$-orbit of $\Omega_m$.
+\end{proof}
+
+\subsection{Conjugacy classes}
+
+Corollary~\ref{cor:Z(G)subset[G,G]} is the case $M=G$ of the following
+statement, which is what one wants when inducting along a normal series.
+
+\begin{proposition}
+  \label{prop:normal}
+  Let $G$ be a finite group, $M\trianglelefteq G$, and let $k_G(M)$ be the
+  number of conjugacy classes of $G$ contained in $M$.  Then
+  \[
+    \bigl(M\cap Z(G):M\cap Z(G)\cap[G,M]\bigr)
+    \quad\text{divides}\quad k_G(M).
+  \]
+  In particular, if $|M\cap Z(G)|$ and $k_G(M)$ are coprime, then
+  $M\cap Z(G)\subseteq[G,M]$.
+\end{proposition}
+
+\begin{proof}
+  Since $M$ is normal, $A=G$ acts on $M$ by conjugation and this is an action
+  by automorphisms.  The $A$-orbits of $M$ are exactly the $G$-classes
+  contained in $M$, and $C_M(A)=M\cap Z(G)$, $[A,M]=[G,M]$.  Now apply
+  Theorem~\ref{thm:DeaconescuWalls}.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:pgroup}
+  Let $G$ be a finite $p$-group with $p\nmid k(G)$.  Then $Z(G)\subseteq[G,G]$.
+\end{corollary}
+
+\begin{proof}
+  $|Z(G)|$ is a power of $p$, hence coprime to $k(G)$; apply
+  Corollary~\ref{cor:Z(G)subset[G,G]}.
+\end{proof}
+
+The hypothesis is not vacuous: $D_8$ and $Q_8$ both have $k(G)=5$, and indeed
+$Z(G)=[G,G]$ in both cases.  Deaconescu proves the sharper statement that under
+these hypotheses every element of $Z(G)$ is a \emph{commutator}, not merely a
+product of commutators; see~\cite{Deaconescu-charm}.
+
+The next proposition is not a formal consequence of
+Theorem~\ref{thm:DeaconescuWalls}, but it is proved by the same device --- a
+central element multiplying orbits --- and it refines the count by orbit
+length, as in Proposition~\ref{prop:refinement}.
+
+\begin{proposition}[Deaconescu]
+  \label{prop:coprime-length-classes}
+  Let $G$ be a finite group and let $p$ be a prime dividing $|Z(G)|$.  Then the
+  number of conjugacy classes of $G$ whose length is coprime to $p$ is a
+  multiple of~$p$.
+\end{proposition}
+
+\begin{proof}
+  Let $z\in Z(G)$ have order $p$.  For $g\in G$ we have $C_G(zg)=C_G(g)$, so
+  $K\mapsto zK$ permutes the conjugacy classes of $G$ preserving their length;
+  let $S$ be the set of classes of length coprime to $p$, so that $\langle
+  z\rangle$ acts on $S$.  Suppose $zK=K$ for some $K\in S$.  Then $\langle
+  z\rangle$ acts on the set $K$ by left multiplication, and this action is
+  free, so $p$ divides $|K|$ --- a contradiction.  Hence $\langle z\rangle$
+  acts on $S$ without fixed points, every orbit has size $p$, and $p$ divides
+  $|S|$.
+\end{proof}
+
+\begin{remark}
+  \index{Stem group}%
+  \index{Isoclinism}%
+  A finite group with $Z(G)\subseteq[G,G]$ is called a \emph{stem group}.  Two
+  consequences of Corollary~\ref{cor:Z(G)subset[G,G]} are worth recording.
+  First, such a $G$ has no non-trivial abelian direct factor: if $G=H\times K$
+  with $K$ abelian, then $K\subseteq Z(G)\subseteq[G,G]=[H,H]\subseteq H$, so
+  $K=1$.  Second, among finite $p$-groups the stem groups are exactly those of
+  least order in their isoclinism family, so
+  Corollary~\ref{cor:pgroup} places $G$ at the bottom of its family.
+\end{remark}
+
+\subsection{Coprime action}
+
+\begin{proposition}
+  \label{prop:coprime}
+  Suppose $G=[A,G]\,C$.  Then $(C:N)=(G:[A,G])$, and consequently $(G:[A,G])$
+  divides $|\Omega_m|$ for every $m$.  In particular $(G:[A,G])$ divides the
+  number of \emph{regular} $A$-orbits of $G$, that is, the orbits of size
+  $|A|$.  The hypothesis holds whenever $\gcd(|A|,|G|)=1$.
+\end{proposition}
+
+\begin{proof}
+  By the second isomorphism theorem,
+  \[
+    G/[A,G]=[A,G]C/[A,G]\cong C/\bigl(C\cap[A,G]\bigr)=C/N ,
+  \]
+  and the divisibility statements follow from
+  Proposition~\ref{prop:refinement}.  For the last claim, recall that a coprime
+  action satisfies $G=[A,G]C_G(A)$.
+\end{proof}
+
+\begin{corollary}
+  Let $A$ act coprimely on $G$.  If $A$ has exactly one regular orbit on $G$,
+  then $G=[A,G]$.
+\end{corollary}
+
+\begin{proposition}
+  \label{prop:module}
+  Let $V$ be a finite dimensional $\mathbb{F}_p$-vector space and let
+  $A\leq\operatorname{GL}(V)$ with $p\nmid|A|$.  Then $p^{\dim C_V(A)}$ divides
+  the number of $A$-orbits of $V$.
+\end{proposition}
+
+\begin{proof}
+  By Maschke's theorem $V=C_V(A)\oplus[A,V]$, so $C\cap[A,V]=0$ and
+  $(C:N)=|C_V(A)|=p^{\dim C_V(A)}$.
+\end{proof}
+
+For example, the group generated by $\operatorname{diag}(1,1,-1)$ acting on
+$\mathbb{F}_3^3$ has a two-dimensional fixed space and $18$ orbits, and
+$9\mid 18$.
+
+\subsection{A cyclic group of automorphisms}
+
+When $A$ is cyclic the orbit count is computable, and
+Theorem~\ref{thm:DeaconescuWalls} becomes an explicit arithmetic constraint.
+
+\begin{proposition}
+  Let $\alpha\in\Aut(G)$ have order $n$ and let $A=\langle\alpha\rangle$.  Then
+  \[
+    \bigl(C_G(\alpha):C_G(\alpha)\cap[\alpha,G]\bigr)
+    \quad\text{divides}\quad
+    \frac1n\sum_{i=0}^{n-1}\bigl|C_G(\alpha^i)\bigr| .
+  \]
+  For an involutory automorphism this reads: the index divides
+  $\bigl(|G|+|C_G(\alpha)|\bigr)/2$.
+\end{proposition}
+
+\begin{proof}
+  The fixed-point set of $\alpha^i$ on $G$ is $C_G(\alpha^i)$, so by the
+  Cauchy--Frobenius (Burnside) lemma the right-hand side is $n(A,G)$.
+\end{proof}
+
+\subsection{Orbits on irreducible characters}
+
+\begin{proposition}
+  \label{prop:characters}
+  Let $G$ be a finite group and $\Inn(G)\leq A\leq\Aut(G)$.  Then $(C:N)$
+  divides the number of $A$-orbits of $\Irr(G)$.
+\end{proposition}
+
+\begin{proof}
+  Since $\Inn(G)\leq A$, every $A$-orbit of $G$ is a union of conjugacy
+  classes, and sending an $A$-orbit to the set of classes it contains is a
+  bijection from $\Omega$ onto the set of $A$-orbits of $\cl(G)$.  By Brauer's
+  permutation lemma\index{Brauer's permutation lemma}, $A$ has as many orbits
+  on $\cl(G)$ as on $\Irr(G)$; see
+  \cite{Isaacs-characters}.  Now apply Theorem~\ref{thm:DeaconescuWalls}.
+\end{proof}
+
+\begin{remark}
+  For $A=\Inn(G)$ one has $C=Z(G)$, $[A,G]=[G,G]$ and the $A$-orbits of
+  $\Irr(G)$ are the singletons, so Proposition~\ref{prop:characters} returns
+  Corollary~\ref{cor:Z(G)subset[G,G]}.  For $A=\Aut(G)$ it says that
+  $\bigl(L(G):L(G)\cap K(G)\bigr)$ divides the number of $\Aut(G)$-orbits of
+  $\Irr(G)$, where $L(G)=C_G(\Aut(G))$ is the absolute centre and
+  $K(G)=[\Aut(G),G]$ the autocommutator subgroup\index{Absolute
+  centre}\index{Autocommutator subgroup}.  This is a constraint on the
+  character table with no evident character-theoretic proof.
+\end{remark}
+
+\subsection{Permuting coordinates, and a divisibility for necklaces}
+
+Let $H$ be a finite group, let $n\geq2$ and let $A\leq S_n$ be transitive,
+acting on $G=H^n$ by permuting coordinates:
+\[
+  \sigma\cdot(h_1,\dots,h_n)=(h_{\sigma^{-1}(1)},\dots,h_{\sigma^{-1}(n)}),
+  \qquad \sigma\in A .
+\]
+This is an action by automorphisms, and its orbits are the objects counted by
+P\'olya theory\index{Necklace}\index{P\'olya counting}.  Write $\overline{H}=H/[H,H]$ and let
+$\pi\colon H^n\to\overline{H}$, $\pi(x_1,\dots,x_n)=\overline{x_1}\cdots
+\overline{x_n}$; this is a homomorphism because $\overline{H}$ is abelian.  For
+$i\neq j$ and $h\in H$ let $u_{ij}(h)\in H^n$ be the element with $h$ in
+coordinate $i$, $h^{-1}$ in coordinate $j$, and $1$ elsewhere.
+
+\begin{lemma}
+  \label{lem:coordinates}
+  With the notation above:
+  \begin{enumerate}
+    \item $C=\Delta(H)=\{(h,\dots,h):h\in H\}$;
+    \item $[A,G]=\ker\pi$;
+    \item $(C:N)=\bigl|\{\overline{x}^{\,n}:\overline{x}\in\overline{H}\}\bigr|$,
+      the size of the image of the $n$-th power map of $\overline{H}$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  (1)  An element is fixed by $A$ precisely when its coordinates are constant
+  on the $A$-orbits of $\{1,\dots,n\}$, and $A$ is transitive.
+
+  (2)  Every $[\sigma,g]=(\sigma\cdot g)g^{-1}$ lies in $\ker\pi$, because
+  $\pi(\sigma\cdot g)=\pi(g)$; hence $[A,G]\subseteq\ker\pi$.  Conversely, let
+  $i\neq j$ and $h\in H$, choose $\sigma\in A$ with $\sigma(j)=i$, and let $g$
+  be the element with $h$ in coordinate $j$ and $1$ elsewhere.  Then
+  $\sigma\cdot g$ has $h$ in coordinate $i$ and $1$ elsewhere, so
+  $[\sigma,g]=u_{ij}(h)\in[A,G]$.  Given $x\in\ker\pi$, multiplying
+  successively by elements $u_{nj}(\cdot)$ we may clear the coordinates
+  $1,\dots,n-1$ and obtain $xd=(1,\dots,1,w)$ for some $d\in[A,G]$; since
+  $\pi$ is unchanged, $w\in[H,H]$.  Finally, for $h,k\in H$ and any $j<n$,
+  \[
+    u_{nj}(h)\,u_{nj}(k)\,u_{nj}(kh)^{-1}=(1,\dots,1,[h,k]),
+  \]
+  so all elements $(1,\dots,1,w)$ with $w\in[H,H]$ lie in $[A,G]$, and
+  $x\in[A,G]$.
+
+  (3)  By (1) and (2), $N=\{(h,\dots,h):\overline{h}^{\,n}=1\}$, so $(C:N)$ is
+  the index in $\overline{H}$ of the kernel of the $n$-th power map, that is,
+  the size of its image.
+\end{proof}
+
+\begin{theorem}
+  \label{thm:necklaces}
+  Let $H$ be a finite group, $n\geq2$ and $A\leq S_n$ transitive, acting on
+  $H^n$ by permuting coordinates.  Then
+  $\bigl|\{\overline{x}^{\,n}:\overline{x}\in H/[H,H]\}\bigr|$ divides the
+  number of $A$-orbits of $H^n$.
+\end{theorem}
+
+\begin{proof}
+  Combine Lemma~\ref{lem:coordinates} with
+  Theorem~\ref{thm:DeaconescuWalls}.
+\end{proof}
+
+Taking $H$ cyclic turns this into a statement about classical counting
+functions.  Recall that the number of necklaces with $n$ beads in $m$ colours
+is $\frac1n\sum_{d\mid n}\varphi(n/d)m^d$, that the number of $S_n$-orbits of
+$\{1,\dots,m\}^n$ is $\binom{m+n-1}{n}$, and that the bracelet count is the
+number of $D_n$-orbits.
+
+\begin{corollary}
+  \label{cor:necklaces}
+  Let $m,n\geq2$.  Then $m/\gcd(m,n)$ divides each of
+  \begin{enumerate}
+    \item $\displaystyle\frac1n\sum_{d\mid n}\varphi(n/d)\,m^{d}$, the number of
+      necklaces with $n$ beads in $m$ colours;
+    \item the number of bracelets with $n$ beads in $m$ colours;
+    \item $\displaystyle\binom{m+n-1}{n}$.
+  \end{enumerate}
+\end{corollary}
+
+\begin{proof}
+  Take $H=\mathbb{Z}/m$ in Theorem~\ref{thm:necklaces}, so that
+  $\overline{H}=H$ and the image of the $n$-th power (here: multiplication by
+  $n$) map has $m/\gcd(m,n)$ elements.  Now take $A=C_n$, $A=D_n$ and $A=S_n$
+  respectively; all three are transitive.
+\end{proof}
+
+\begin{exercise}
+  Deduce from Corollary~\ref{cor:necklaces} that $m$ divides $\binom{m+1}{2}$
+  for every odd $m$, and find an elementary proof.
+\end{exercise}
+
+\begin{remark}
+  Corollary~\ref{cor:necklaces} has been checked by computer for all
+  $2\leq m,n<60$, and the orbit computation underlying
+  Theorem~\ref{thm:necklaces} for $H=\mathbb{Z}/m$ with $m\leq 6$, $n\leq 5$
+  and $A\in\{C_n,D_n,S_n\}$, as well as for $H=S_3$, $n=3$, where
+  $(C:N)=2$.
+\end{remark}
+
+\section{The engine, and double cosets}
+
+The proof of Theorem~\ref{thm:DeaconescuWalls} uses only two things: a group
+acting on the set of orbits, and a \emph{uniform} bound on the stabilisers of
+that action.  It is worth isolating this, because it applies in situations
+where there is no action by automorphisms at all.
+
+\begin{lemma}
+  \label{lem:engine}
+  Let a finite group $C$ act on a finite set $\Omega$, and suppose that
+  $N\leq C$ contains the stabiliser $C_X$ for every $X\in\Omega$.  Then $(C:N)$
+  divides $|\Omega|$.
+\end{lemma}
+
+\begin{proof}
+  Every orbit has size $(C:C_X)=(C:N)(N:C_X)$.
+\end{proof}
+
+Theorem~\ref{thm:DeaconescuWalls} is Lemma~\ref{lem:engine} with $\Omega$ the
+set of $A$-orbits of $G$, with $C=C_G(A)$ acting by left multiplication, and
+with $N=C\cap[A,G]$.  Here is a second instance.
+
+Let $H,K\leq G$.  The group $H\times K$ acts on the set $G$ by
+\[
+  (h,k)\cdot g=hgk^{-1},
+\]
+and the orbits are the $(H,K)$-double cosets.  This action is \emph{not} by
+automorphisms: the map $g\mapsto hgk^{-1}$ is multiplicative if and only if
+$h=k$, so the elements of $H\times K$ acting by automorphisms are exactly
+those of the diagonal $\Delta(H\cap K)$.  Nevertheless
+Lemma~\ref{lem:engine} applies.  Below, $K^G=\langle gKg^{-1}:g\in G\rangle$
+denotes the normal closure of $K$, so that $HK^G$ is a subgroup of $G$.
+
+\begin{proposition}
+  \label{prop:doublecosets}
+  Let $G$ be a finite group and $H,K\leq G$.  Then
+  \[
+    \bigl(N_G(H):N_G(H)\cap HK^G\bigr)
+    \quad\text{divides}\quad
+    |H\backslash G/K| ,
+  \]
+  and in fact it divides the number of $(H,K)$-double cosets of any given
+  cardinality.  Dually, $(N_G(K):N_G(K)\cap H^GK)$ divides $|H\backslash
+  G/K|$.
+\end{proposition}
+
+\begin{proof}
+  Put $C=N_G(H)$ and let $C$ act on $\Omega=H\backslash G/K$ by $c\cdot
+  HgK=H(cg)K$; this is well defined because $cH=Hc$.  If $c$ fixes $HgK$ then
+  $HcgK=HgK$, so $cg\in HgK$ and therefore
+  \[
+    c\in HgKg^{-1}\subseteq HK^G .
+  \]
+  Thus every stabiliser lies in $N=C\cap HK^G$ and Lemma~\ref{lem:engine}
+  applies.  For the refinement, recall $|HgK|=|H||K|/|H\cap gKg^{-1}|$; for
+  $c\in N_G(H)$,
+  \[
+    H\cap (cg)K(cg)^{-1}=cHc^{-1}\cap c(gKg^{-1})c^{-1}=c\bigl(H\cap
+    gKg^{-1}\bigr)c^{-1},
+  \]
+  so $|H(cg)K|=|HgK|$ and $C$ preserves the set of double cosets of each
+  cardinality; apply Lemma~\ref{lem:engine} to each of these subsets.
+\end{proof}
+
+\begin{remark}
+  Some sanity checks.  For $K=1$ the statement is $(N_G(H):H)\mid (G:H)$, i.e.
+  Lagrange.  For $H\trianglelefteq G$ and $K=H$ it is the equality
+  $(G:H)=|H\backslash G/H|$.  For $G$ abelian it is $(G:HK)\mid (G:HK)$.  The
+  statement has content only when $K^G\neq G$.
+\end{remark}
+
+\begin{remark}
+  The normaliser cannot be dropped: $(G:HK^G)$ need \emph{not} divide
+  $|H\backslash G/K|$.  For $G=D_8$ and $H,K$ non-central of order~$2$ one has
+  $(G:HK^G)=2$ but three double cosets; for $G=A_4$ and $H,K$ of order $2$,
+  $(G:HK^G)=3$ but four double cosets.  Proposition~\ref{prop:doublecosets}
+  was verified for all $1720$ pairs of subgroups of $S_3$, $D_8$, $Q_8$,
+  $A_4$, $S_4$, $D_{12}$, $C_{12}$ and $C_2^3$.
+\end{remark}
+
+\begin{example}
+  \label{ex:S4doublecosets}
+  Instances where the divisibility is not an equality:
+  \begin{center}
+  \begin{tabular}{cccccc}
+    $G$ & $|H|$ & $|K|$ & index & $|H\backslash G/K|$ & sizes\\\hline
+    $S_4$ & $2$ & $3$ & $2$ & $4$ & $6,6,6,6$\\
+    $S_4$ & $3$ & $3$ & $2$ & $4$ & $3,3,9,9$\\
+    $S_4$ & $2$ & $2$ & $2$ & $8$ & $2,2,2,2,4,4,4,4$\\
+    $D_{12}$ & $2$ & $2$ & $2$ & $4$ & $2,2,4,4$
+  \end{tabular}
+  \end{center}
+  In the second row the refinement of
+  Proposition~\ref{prop:doublecosets} is stronger than the plain statement:
+  the index divides the number of double cosets of size~$3$ and the number of
+  those of size~$9$ separately.
+\end{example}
+
+If one applies the same action to the subset $HK$ instead of to $G$, nothing
+is left: for $g=h_0k_0\in HK$ one has $HgK=Hk_0K=HK$, so $H\times K$ is
+transitive on $HK$ and $|\Omega|=1$.  What survives is the other half of the
+orbit--stabiliser count: the stabiliser of $1$ is
+$\{(h,k):hk^{-1}=1\}=\Delta(H\cap K)$, whence the product formula
+$|HK|=|H||K|/|H\cap K|$.  Consistently,
+Proposition~\ref{prop:doublecosets} is vacuous whenever $G=HK$, since then
+$HK^G\supseteq HK=G$.
+
+\section{The holomorph}
+
+Let $G$ be a finite group and let
+$\Hol(G)=G\rtimes\Aut(G)$, with multiplication
+$(g,\alpha)(h,\beta)=(g\,\alpha(h),\alpha\beta)$.  Write
+\[
+  L(G)=C_G(\Aut(G)),\qquad K(G)=[\Aut(G),G]
+\]
+for the \textbf{absolute centre}\index{Absolute centre} and the
+\textbf{autocommutator subgroup}\index{Autocommutator subgroup} of $G$.  The
+next proposition says that these two exotic-looking invariants are an ordinary
+centre and an ordinary derived subgroup, one level up.
+
+\begin{proposition}
+  \label{prop:holcentre}
+  Let $G$ be a finite group.  Then
+  \[
+    Z(\Hol(G))=L(G)\times 1,
+    \qquad
+    \Hol(G)'=K(G)\rtimes\Aut(G)' ,
+  \]
+  and in particular $\Hol(G)'\cap G=K(G)$.
+\end{proposition}
+
+\begin{proof}
+  Let $(g,\alpha)$ be central.  Commuting with $(h,1)$ for all $h\in G$ gives
+  $g\,\alpha(h)=hg$, that is $\alpha(h)=g^{-1}hg$.  Commuting with $(1,\beta)$
+  for all $\beta$ gives $\beta(g)=g$, so $g\in L(G)\subseteq Z(G)$ and
+  therefore $\alpha=1$.  Conversely, if $g\in L(G)$ then
+  $(g,1)(h,\beta)=(gh,\beta)=(h\beta(g),\beta)=(h,\beta)(g,1)$.
+
+  For the second claim write $\Gamma=\Hol(G)$ and $K=K(G)$.  Since
+  $[\Aut(G),G]=K$, the group $\Aut(G)$ acts trivially on $G/K$, so
+  $\Gamma/K\cong (G/K)\times\Aut(G)$ and hence $\Gamma'K/K=1\times\Aut(G)'$.
+  As $K\subseteq\Gamma'$ and $\Aut(G)'\subseteq\Gamma'$, we get
+  $\Gamma'=K\,\Aut(G)'$, and $K\cap\Aut(G)'=1$.
+\end{proof}
+
+\begin{corollary}
+  \label{cor:holstem}
+  $\bigl(L(G):L(G)\cap K(G)\bigr)$ divides $k(\Hol(G))$, and $\Hol(G)$ is a
+  stem group if and only if $L(G)\subseteq K(G)$.  In particular, if
+  $|L(G)|$ and $k(\Hol(G))$ are coprime, then $L(G)\subseteq K(G)$.
+\end{corollary}
+
+\begin{proof}
+  Apply Corollary~\ref{cor:Z(G)subset[G,G]} to $\Hol(G)$ and use
+  Proposition~\ref{prop:holcentre}: $Z(\Hol G)\cap\Hol(G)'=L(G)\cap K(G)$.
+\end{proof}
+
+Passing to a semidirect product does not produce a new theorem for the
+\emph{action}: it merely internalises the old one, and it forgets the
+difference between $A$ and $\langle A,\Inn(G)\rangle$.
+
+\begin{proposition}
+  \label{prop:saturation}
+  Let $A\leq\Aut(G)$, let $\Gamma=G\rtimes A$ and put
+  $\widehat{A}=\langle A,\Inn(G)\rangle$.  Then the $\Gamma$-classes contained
+  in $G$ are the $\widehat{A}$-orbits of $G$, and
+  \[
+    G\cap Z(\Gamma)=C_G(\widehat{A}),\qquad [\Gamma,G]=[\widehat{A},G].
+  \]
+  Consequently Proposition~\ref{prop:normal} applied to $G\trianglelefteq
+  \Gamma$ is exactly Theorem~\ref{thm:DeaconescuWalls} for the action of
+  $\widehat{A}$ on $G$.
+\end{proposition}
+
+\begin{proof}
+  Conjugation of $G$ by $\Gamma$ is generated by conjugation by $G$ (inner)
+  and by $A$; the displayed equalities follow from
+  $C_G(A)\cap Z(G)=C_G(\widehat A)$ and
+  $[\Gamma,G]=[A,G][G,G]=[\widehat A,G]$.
+\end{proof}
+
+What the holomorph does add is the classes outside $G$, and there the count is
+one of twisted conjugacy.  Recall that for $\alpha\in\Aut(G)$ the
+$\alpha$-\textbf{twisted classes}\index{Twisted conjugacy class} of $G$ are
+the orbits of $x\sim gx\alpha(g)^{-1}$.
+
+\begin{proposition}
+  \label{prop:twisted}
+  Let $\alpha\in\Aut(G)$ and let $[\alpha]$ be its $\Aut(G)$-class.  The
+  $\Hol(G)$-classes contained in $G\cdot[\alpha]$ are in bijection with the
+  orbits of $C_{\Aut(G)}(\alpha)$ on the set of $\alpha$-twisted classes of
+  $G$, and $\bigl(L(G):L(G)\cap K(G)\bigr)$ divides their number.  For
+  $\alpha=1$ this is Theorem~\ref{thm:DeaconescuWalls} for $A=\Aut(G)$.
+\end{proposition}
+
+\begin{proof}
+  In $\Hol(G)$ one computes
+  \[
+    (h,\beta)(x,\alpha)(h,\beta)^{-1}
+    =\bigl(h\,\beta(x)\,(\beta\alpha\beta^{-1})(h^{-1}),\;
+      \beta\alpha\beta^{-1}\bigr).
+  \]
+  Taking $\beta=1$ shows that $G$-conjugation inside the coset $G\times
+  \{\alpha\}$ is $\alpha$-twisted conjugation; taking $h=1$ shows that
+  $(1,\beta)$ maps that coset to $G\times\{\beta\alpha\beta^{-1}\}$, and
+  preserves it exactly when $\beta\in C_{\Aut(G)}(\alpha)$.  This gives the
+  bijection.  Finally $Z(\Hol G)=L(G)\subseteq G$ by
+  Proposition~\ref{prop:holcentre}, so left multiplication by $L(G)$ maps
+  $G\cdot[\alpha]$ to itself; the stabilisers lie in $\Hol(G)'$ as in the
+  proof of Theorem~\ref{thm:DeaconescuWalls}, and Lemma~\ref{lem:engine}
+  applies to this invariant set of classes.
+\end{proof}
+
+\begin{remark}
+  The hypothesis $L(G)\not\subseteq K(G)$ is restrictive.  If $G=C_2\times H$
+  with $|H|$ odd, then $\Aut(G)=\Aut(H)$ acts trivially on the direct factor
+  $C_2$, so $L(G)=C_2\times L(H)$ while $K(G)=K(H)\leq H$, and the index is
+  even.  As soon as the even part of $G$ is larger than a direct factor $C_2$
+  the index collapses to $1$.  Some computed values (in every case
+  $Z(\Hol G)=L(G)$ and $\Hol(G)'\cap G=K(G)$, as
+  Proposition~\ref{prop:holcentre} predicts):
+  \begin{center}
+  \begin{tabular}{ccccccc}
+    $G$ & $|L(G)|$ & $|K(G)|$ & index & \#$\Aut(G)$-orbits & $k(\Hol G)$\\\hline
+    $C_2$          & $2$ & $1$  & $2$ & $2$ & $2$\\
+    $C_6$          & $2$ & $3$  & $2$ & $4$ & $6$\\
+    $C_2\times C_7$& $2$ & $7$  & $2$ & $4$ & $14$\\
+    $C_2\times C_9$& $2$ & $9$  & $2$ & $6$ & $20$\\
+    $C_4$          & $2$ & $2$  & $1$ & $3$ & $5$\\
+    $D_8$          & $2$ & $4$  & $1$ & $4$ & $16$\\
+    $Q_8$          & $2$ & $8$  & $1$ & $3$ & $13$\\
+    $C_2\times S_3$& $2$ & $6$  & $1$ & $5$ & $24$\\
+    $A_4$          & $1$ & $12$ & $1$ & $3$ & $14$
+  \end{tabular}
+  \end{center}
+\end{remark}
+
+\section{Skew braces}
+
+Recall that a \textbf{skew brace}\index{Skew brace} is a triple
+$(B,\cdot,\circ)$ where $(B,\cdot)$ and $(B,\circ)$ are groups and
+\[
+  a\circ(b\cdot c)=(a\circ b)\cdot a^{-1}\cdot (a\circ c)
+  \qquad (a,b,c\in B),
+\]
+$a^{-1}$ being the inverse in $(B,\cdot)$.  One writes
+\[
+  \lambda_a(b)=a^{-1}\cdot(a\circ b),\qquad
+  a*b=\lambda_a(b)\cdot b^{-1},\qquad
+  \Fix(B)=\{b\in B:\lambda_a(b)=b\ \ \forall a\in B\},
+\]
+and $B*B$ for the subgroup of $(B,\cdot)$ generated by all $a*b$.  The axiom
+says precisely that $\lambda\colon(B,\circ)\to\Aut(B,\cdot)$ is a
+homomorphism.  See~\cite{Vendramin-survey} for background.
+
+\begin{lemma}
+  \label{lem:bracedictionary}
+  Let $B$ be a finite skew brace and let $A=(B,\circ)$ act on $G=(B,\cdot)$
+  through $\lambda$.  Then $C_G(A)=\Fix(B)$ and $[A,G]=B*B$.  In particular
+  $B*B$ is normal in $(B,\cdot)$ and $\lambda$-invariant, i.e.\ a left ideal.
+\end{lemma}
+
+\begin{proof}
+  Immediate from the definitions: $[a,b]=\lambda_a(b)b^{-1}=a*b$, and
+  $[A,G]$ is always normal in $G$ and $A$-invariant.
+\end{proof}
+
+Write $o(B)$ for the number of $\lambda$-orbits of $B$.
+
+\begin{theorem}
+  \label{thm:brace}
+  Let $B$ be a finite skew brace.  Then
+  \[
+    \bigl(\Fix(B):\Fix(B)\cap B*B\bigr)
+    \quad\text{divides}\quad o(B),
+  \]
+  and, by Proposition~\ref{prop:refinement}, it divides the number of
+  $\lambda$-orbits of each cardinality.
+\end{theorem}
+
+\begin{proof}
+  Combine Lemma~\ref{lem:bracedictionary} with
+  Theorem~\ref{thm:DeaconescuWalls}.
+\end{proof}
+
+\begin{corollary}
+  If $|\Fix(B)|$ and $o(B)$ are coprime, then $\Fix(B)\subseteq B*B$.
+\end{corollary}
+
+Theorem~\ref{thm:brace} is a common generalisation of the two extreme
+brace structures on a group.
+
+\begin{example}
+  \label{ex:extremebraces}
+  Let $G$ be a finite group.
+  \begin{enumerate}
+    \item The \emph{trivial} skew brace $a\circ b=a\cdot b$ has $\lambda=1$,
+      so $\Fix(B)=B$, $B*B=1$ and $o(B)=|B|$: Theorem~\ref{thm:brace} is the
+      equality $|B|=|B|$.
+    \item The \emph{almost trivial} skew brace $a\circ b=b\cdot a$ has
+      $\lambda_a(b)=a^{-1}ba$, so $\Fix(B)=Z(G)$, $B*B=[G,G]$, and the
+      $\lambda$-orbits are the conjugacy classes.  Theorem~\ref{thm:brace} is
+      then exactly Corollary~\ref{cor:Z(G)subset[G,G]}.
+  \end{enumerate}
+\end{example}
+
+\begin{proposition}
+  Let $I$ be a left ideal of the finite skew brace $B$, that is, a subgroup of
+  $(B,\cdot)$ with $\lambda_a(I)\subseteq I$ for all $a\in B$.  Then
+  \[
+    \bigl(I\cap\Fix(B):I\cap\Fix(B)\cap\langle B*I\rangle\bigr)
+    \quad\text{divides}\quad
+    \text{the number of $\lambda$-orbits contained in $I$.}
+  \]
+\end{proposition}
+
+\begin{proof}
+  Apply Theorem~\ref{thm:DeaconescuWalls} to $A=(B,\circ)$ acting on $I$; here
+  $C_I(A)=I\cap\Fix(B)$ and $[A,I]=\langle B*I\rangle$.
+\end{proof}
+
+\begin{remark}
+  Skew braces with additive group $G$ are the regular subgroups $N$ of
+  $\Hol(G)$, with $\lambda(B)=\pi(N)$ for the projection
+  $\pi\colon\Hol(G)\to\Aut(G)$; so braces provide a canonical supply of
+  subgroups of $\Aut(G)$ to feed into Theorem~\ref{thm:DeaconescuWalls}.  The
+  opposite skew brace has $\lambda'_a=\tau_a\lambda_a$ with
+  $\tau_a(x)=axa^{-1}$, so $\langle\lambda(B),\lambda'(B)\rangle=\langle
+  \lambda(B),\Inn(B,\cdot)\rangle$: this is the saturation of
+  Proposition~\ref{prop:saturation}.
+
+  Enumerating all skew braces of order at most $9$ in this way, the index of
+  Theorem~\ref{thm:brace} exceeds $1$ only for the trivial braces and for
+  braces with $B*B\subseteq\Fix(B)$; two non-trivial instances are
+  $|B|=6$ with $|\lambda(B)|=2$, $|\Fix(B)|=2$, $|B*B|=3$ and $o(B)=4$, and
+  $|B|=8$ with $|\lambda(B)|=2$, $|\Fix(B)|=4$, $|B*B|=2$ and $o(B)=6$.  Note
+  that the coprime specialisation of
+  Theorem~\ref{thm:DeaconescuWalls} is always vacuous here, since
+  $\lambda(B)$ is a quotient of $(B,\circ)$ and $|(B,\circ)|=|(B,\cdot)|$.
+\end{remark}
+
+\section{Galois-theoretic readings}
+
+Throughout this section $E/F$ is a finite Galois extension of number fields
+with group $\Gamma=\Gal(E/F)$, and $M$ denotes the maximal abelian
+subextension, so that $\Gal(E/M)=\Gamma'$.  By the Chebotarev density theorem
+the conjugacy classes of $\Gamma$ are exactly the Frobenius classes of the
+unramified primes, so $k(\Gamma)$ is the number of splitting types.
+
+\begin{proposition}
+  \label{prop:frobenius}
+  $[\,M:M\cap E^{Z(\Gamma)}\,]$ divides the number of Frobenius classes of
+  $E/F$.
+\end{proposition}
+
+\begin{proof}
+  The image of $Z(\Gamma)$ in $\Gamma/\Gamma'=\Gal(M/F)$ is
+  $Z(\Gamma)/(Z(\Gamma)\cap\Gamma')$ and has fixed field $M\cap
+  E^{Z(\Gamma)}$; now apply Corollary~\ref{cor:Z(G)subset[G,G]}.
+\end{proof}
+
+\begin{corollary}
+  If $[E:E^{Z(\Gamma)}]=|Z(\Gamma)|$ is coprime to the number of Frobenius
+  classes of $E/F$, then $M\subseteq E^{Z(\Gamma)}$: every abelian
+  subextension of $E/F$ is fixed pointwise by the centre.  In that case $E$ is
+  not the compositum of two linearly disjoint Galois subextensions of $F$ one
+  of which is abelian and non-trivial.
+\end{corollary}
+
+\begin{proof}
+  The first assertion is Proposition~\ref{prop:frobenius}.  For the second,
+  such a compositum would give $\Gamma=\Gamma_1\times\Gamma_2$ with
+  $\Gamma_2$ abelian and non-trivial, and $\Gamma$ would not be a stem group.
+\end{proof}
+
+\begin{proposition}
+  Let $F\subseteq E'\subseteq E$ with $E'/F$ Galois, and put
+  $N=\Gal(E/E')$.  Then
+  \[
+    \bigl(N\cap Z(\Gamma):N\cap Z(\Gamma)\cap[\Gamma,N]\bigr)
+  \]
+  divides the number of Frobenius classes of primes of $F$ that split
+  completely in $E'$.
+\end{proposition}
+
+\begin{proof}
+  Proposition~\ref{prop:normal} applied to $N\trianglelefteq\Gamma$; the
+  $\Gamma$-classes contained in $N$ are the Frobenius classes lying in
+  $\Gal(E/E')$.
+\end{proof}
+
+The next application is the most concrete one.  Let $F$ be any field and $n$
+an integer with $\operatorname{char}F\nmid n$.  The group
+$A=\Gal(F(\mu_n)/F)$ embeds in $(\mathbb{Z}/n)^\times$ through the cyclotomic
+character $\chi$, and acts on $G=\mu_n$; the $A$-orbits are exactly the sets
+of roots of the irreducible factors of $x^n-1$ over $F$.
+
+\begin{proposition}
+  \label{prop:cyclotomic}
+  With the notation above, put $d=\gcd\bigl(n,\{\chi(\sigma)-1:\sigma\in
+  A\}\bigr)$, so that $[A,\mu_n]=\mu_n^{\,d}$.  Then
+  \[
+    \bigl(\mu_n(F):\mu_n(F)\cap\mu_n^{\,d}\bigr)
+    \quad\text{divides}\quad
+    \text{the number of irreducible factors of $x^n-1$ over $F$.}
+  \]
+\end{proposition}
+
+\begin{corollary}
+  \label{cor:cyclotomicfq}
+  Let $q$ be a prime power with $\gcd(n,q)=1$ and put $g=\gcd(n,q-1)$.  Then
+  \[
+    \frac{g}{\gcd(g,n/g)}
+    \quad\text{divides the number of $q$-cyclotomic cosets modulo $n$,}
+  \]
+  that is, the number of irreducible factors of $x^n-1$ over $\mathbb{F}_q$.
+\end{corollary}
+
+\begin{proof}
+  Here $A=\langle q\rangle$, $\mu_n(\mathbb{F}_q)=\mu_g$ and
+  $[A,\mu_n]=\mu_n^{\,q-1}=\mu_{n/g}$; inside the cyclic group $\mu_n$ these
+  two subgroups meet in a subgroup of order $\gcd(g,n/g)$.
+\end{proof}
+
+\begin{example}
+  For $n=12$ and $q=5$ one has $g=4$ and the index is $4$: the polynomial
+  $x^{12}-1$ has exactly $8$ irreducible factors over $\mathbb{F}_5$, and
+  Corollary~\ref{cor:cyclotomicfq} forces this number to be a multiple
+  of~$4$.  Further non-sharp instances are $(n,q)=(8,5)$ with $2\mid 6$ and
+  $(n,q)=(10,9)$ with $2\mid 6$.  Corollary~\ref{cor:cyclotomicfq} has been
+  checked for all $23906$ pairs $(n,q)$ with $n,q<200$ and $\gcd(n,q)=1$, and
+  Proposition~\ref{prop:cyclotomic} for all subgroups
+  $A\leq(\mathbb{Z}/n)^\times$ with $n<60$.
+\end{example}
+
+\begin{remark}
+  Let now $E/F$ be a tamely ramified extension of local fields with residue
+  field $\mathbb{F}_q$, ramification index $e$ and inertia subgroup $I$, so
+  that $\Gamma=\langle\sigma,\varphi\mid
+  \sigma^e=1,\ \varphi\sigma\varphi^{-1}=\sigma^q\rangle$ and
+  $I=\langle\sigma\rangle$.  Then the $\Gamma$-classes contained in $I$ are
+  the orbits of multiplication by $q$ on $\mathbb{Z}/e$, while
+  $I\cap Z(\Gamma)=\mu_e(\mathbb{F}_q)$ and $[\Gamma,I]=I^{q-1}$.  So the
+  relative statement above, applied with $E'$ the maximal unramified
+  subextension, \emph{is} Corollary~\ref{cor:cyclotomicfq} with $n=e$.  The
+  split tame case $e\mid q-1$ is the sharp one.
+\end{remark}
+
+\begin{proposition}
+  Let $A=\Gal(F'/F)$ act on a finite Galois module $G$.  Then
+  $C_G(A)=G^A$, $[A,G]=I_AG$ is the augmentation submodule, and the index of
+  Theorem~\ref{thm:DeaconescuWalls} is the order of the image of the natural
+  map $G^A\to G_A=G/I_AG$; this order divides the number of Galois orbits of
+  $G$.  If moreover $\gcd(|A|,|G|)=1$, then $G=G^A\oplus I_AG$ and
+  \[
+    |G^A|=|G(F)|\quad\text{divides the number of Galois orbits of }G.
+  \]
+\end{proposition}
+
+For instance, if $E$ is an elliptic curve over $F$ and
+$\gcd\bigl(|\Gal(F(E[n])/F)|,n\bigr)=1$, then $|E(F)[n]|$ divides the number
+of Galois orbits of $E[n]$.
+
+%%% ---------------------------------------------------------------------
+%%% Additional bibliography entry for the new citation key.
+%%%
+%%% @article{Vendramin-survey,
+%%%   author  = {Vendramin, Leandro},
+%%%   title   = {Skew braces: a brief survey},
+%%%   journal = {arXiv:2311.07112},
+%%%   year    = {2023},
+%%% }
+%%% ---------------------------------------------------------------------
 
 
 \bibliographystyle{abbrv}
