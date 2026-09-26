@@ -65,56 +65,70 @@ Similarly one defines right nilpotent ideals and nilpotent ideals.
 
 \begin{proposition}
   \label{pro:sum_of_nilpotent}
-  If $I$ and $J$ are nilpotent left ideals, then 
+  Let $R$ be a ring, and $I$ and $J$ be nilpotent left ideals. Then 
   $I+J$ is nilpotent.
 \end{proposition}
 
 \begin{proof}
-  There exists $n$ such that $I^n=\{0\}$. 
-  We claim that $I+IR$ is a nilpotent ideal. In fact, 
-  $I+IR$ is clearly a left ideal. It is also a right ideal, as 
-  \[ 
-    (I+IR)R\subseteq IR+(IR)R=IR\subseteq I+IR.
-  \]
-
-  We claim that if $z_1,\dots,z_k\in I\cup IR$, then
-  $z_1\cdots z_k\in I^k\cup I^kR$. We proceed by induction on $k$,
-  the case $k=1$ being trivial. If $z_1\cdots z_{k-1}\in I^{k-1}\cup I^{k-1}R$,
-  then, since $RI\subseteq I$,
+  The additive subgroup $IR$ is an ideal, as 
   \[
-    z_1\cdots z_k\in I^{k-1}I\;\cup\; I^{k-1}(IR)\;\cup\; I^{k-1}(RI)\;\cup\; I^{k-1}(RI)R
-    \subseteq I^k\cup I^kR.
-  \]
-
-  We now prove that $(I+IR)^n=\{0\}$.  Let $a\in (I+IR)^n$. Then $a$ is a sum
-  of products of $n$ elements of $I+IR$. Distributivity implies
-  that $a$ is a sum of elements of the form $z_1z_2\cdots z_n$, where
-  $z_j\in I\cup IR$ for all $j$. Since 
-  \[
-    z_1z_2\cdots z_n\in I^n\cup (I^n)R=\{0\},
-  \]
-  every summand is zero. Thus $a=0$, proving that
-  $(I+IR)^n=\{0\}$.
-
-  For example, if $x,y,z\in I$ and $r,s\in R$, then 
-  $ry\in I$ and 
-  \[
-    (xr)y(zs)=x(ry)(zs)\in (I^3)s. 
-  \]
-
-  Similarly, if $J^m=\{0\}$, then $J+JR$ is an ideal with
-  $(J+JR)^m=\{0\}$.  
-  Since both $I+IR$ and $J+JR$ are nilpotent ideals,
-  their sum 
-  \[
-    I+IR+J+JR=(I+J)+(I+J)R
-  \]
-  is nilpotent (see Lemma~\ref{lem:sum_of_nilpotent}). In particular, 
-  $I+J\subseteq (I+J)+(I+J)R$ is nilpotent. 
+  R(IR)\subseteq (RI)R\subseteq IR,\quad 
+  (IR)R\subseteq IR. 
+  \] 
+  Since $RI\subseteq I$, 
+  $(IR)^k\subseteq I^kR$ for every $k\geq1$. In particular, $(IR)^n=\{0\}$ for some $n$. Similarly, 
+  $JR$ is a nilpotent ideal of $R$. By Lemma~\ref{lem:sum_of_nilpotent}, $IR+JR$ is nilpotent. 
+  Since $I+J\subseteq IR+JR$, it follows that $I+J$ is nilpotent. 
 \end{proof}
 
+% This is for rings without one
+% \begin{proof}
+%   There exists $n$ such that $I^n=\{0\}$. 
+%   We claim that $I+IR$ is a nilpotent ideal. In fact, 
+%   $I+IR$ is clearly a left ideal. It is also a right ideal, as 
+%   \[ 
+%     (I+IR)R\subseteq IR+(IR)R=IR\subseteq I+IR.
+%   \]
+
+%   We claim that if $z_1,\dots,z_k\in I\cup IR$, then
+%   $z_1\cdots z_k\in I^k\cup I^kR$. We proceed by induction on $k$,
+%   the case $k=1$ being trivial. If $z_1\cdots z_{k-1}\in I^{k-1}\cup I^{k-1}R$,
+%   then, since $RI\subseteq I$,
+%   \[
+%     z_1\cdots z_k\in I^{k-1}I\;\cup\; I^{k-1}(IR)\;\cup\; I^{k-1}(RI)\;\cup\; I^{k-1}(RI)R
+%     \subseteq I^k\cup I^kR.
+%   \]
+
+%   We now prove that $(I+IR)^n=\{0\}$.  Let $a\in (I+IR)^n$. Then $a$ is a sum
+%   of products of $n$ elements of $I+IR$. Distributivity implies
+%   that $a$ is a sum of elements of the form $z_1z_2\cdots z_n$, where
+%   $z_j\in I\cup IR$ for all $j$. Since 
+%   \[
+%     z_1z_2\cdots z_n\in I^n\cup (I^n)R=\{0\},
+%   \]
+%   every summand is zero. Thus $a=0$, proving that
+%   $(I+IR)^n=\{0\}$.
+
+%   For example, if $x,y,z\in I$ and $r,s\in R$, then 
+%   $ry\in I$ and 
+%   \[
+%     (xr)y(zs)=x(ry)(zs)\in (I^3)s. 
+%   \]
+
+%   Similarly, if $J^m=\{0\}$, then $J+JR$ is an ideal with
+%   $(J+JR)^m=\{0\}$.  
+%   Since both $I+IR$ and $J+JR$ are nilpotent ideals,
+%   their sum 
+%   \[
+%     I+IR+J+JR=(I+J)+(I+J)R
+%   \]
+%   is nilpotent (see Lemma~\ref{lem:sum_of_nilpotent}). In particular, 
+%   $I+J\subseteq (I+J)+(I+J)R$ is nilpotent. 
+% \end{proof}
+
 \begin{definition}
-  Let $R$ be a ring. We say that $I$ is \emph{nil} if every element of $I$ is nilpotent. 
+  Let $R$ be a ring. We say that a left ideal $I$ is \emph{nil} 
+  if every element of $I$ is nilpotent. 
 \end{definition}
 
 Clearly, if a left ideal $I$ is nilpotent, then it is nil. The converse
@@ -153,7 +167,8 @@ with multiplication
 (m,r)(m_1,r_1)=(mm_1,mr_1+m_1r+rr_1).
 \]
 Then $R^{\#}$ is a unitary ring with identity $(1,0)$. 
-Moreover, $R$ embbeds as the ideal $\{0\}\oplus R$. 
+Moreover, $R$ embbeds in $R^{\#}$ 
+as the ideal $\{0\}\oplus R$. 
 
 \begin{exercise} 
   Let $R$ be a ring. Prove that if $I$ is a left ideal of $R$, then  
