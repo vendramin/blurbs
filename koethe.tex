@@ -496,11 +496,95 @@ be the \emph{group of units} of $R$.
   so is $I+J$. 
 \end{proof}
 
-\section{Some rings where the conjecture holds}
+% \section{Amitsur's conjecture}
 
-The conjecture remained open until September 2026, when it was shown to be
-false. Before presenting a counterexample, we will prove that it holds for
-several classes of rings.
+% \subsection{Bergman's theorem}
+
+% \begin{definition}
+% A ring $R$ is said to be \emph{$\Z$-graded} if $R=\bigoplus_{n\in\Z}R_n$ 
+% as abelian groups and $R_iR_j\subseteq R_{i+j}$ for all 
+% $i,j\in\Z$. 
+% \end{definition}
+
+% Every element $x$ of a $\Z$-graded ring $R=\bigoplus_{n\in\Z}R_n$ 
+% can be written uniquely as a finite sum
+% $x=x_1+\cdots+x_n$, where $x_j\in R_j$. 
+
+% \begin{example}
+% \end{example}
+
+% \begin{definition}
+%   Let $R=\bigoplus_{n\in\Z}R_n$ be a $\Z$-graded ring. An ideal 
+%   $I$ of $R$ is said to be \emph{graded} if 
+%   \[ 
+%   I=\bigoplus_{n\in\Z}(I\cap R_n).
+%   \] 
+% \end{definition}
+
+% \begin{theorem}[Bergman]
+%   If $R$ is $\Z$-graded, then $J(R)$ is a graded ideal. 
+% \end{theorem}
+
+% \begin{proof}
+% \end{proof}
+
+% \subsection{Krempa's theorem}
+
+% Let $N$ be a ring. Then $N[t]$ is the set
+% of formal sums 
+% \[
+% \sum_{i\geq0}a_it^i,
+% \]
+% where $a_i\in N$ and only finitely many $a_i$ are non-zero. 
+% The sum is defined componentwise and the multiplication
+% \[
+% \left(\sum_{i\geq0}a_it^i\right)\left(\sum_{j\geq0} b_jt^j\right)
+% =\sum_{k\geq0}\sum_{i+j=k}a_ib_jt^k.
+% \]
+% Then $N[t]$ is $\mathbb{Z}$-graded, where
+% \[ 
+%   N[t]_k=\begin{cases} 
+%   Nt^k & \text{for $k\geq0$},\\
+%   0 & \text{for $k<0$}.
+% \end{cases}
+% \] 
+% Note that if $N$ is not unitary, then $t\not\in N[t]$. 
+
+% \begin{theorem}[Krempa]
+%   K\"othe's conjecture holds if and only if 
+%   for any nil ring $N$, $N[t]$ is radical. 
+% \end{theorem}
+
+% \begin{proof}
+% \end{proof}
+
+% \subsection{Amitsur's theorem}
+
+% \begin{theorem}
+% Let $R$ be a ring. Then $J(R[t])\cap R$ is nil. 
+% \end{theorem}
+
+% \begin{proof}
+%   Let $N=J(R[t])\cap R$ and $a\in N$. Then $at\in J(R[t])$ and 
+%   $1-at\in\cU(R[t]^{\#})$... 
+% \end{proof}
+
+% \begin{corollary}
+%   If $N[t]$ radical, then $N$ is nil.
+% \end{corollary}
+
+% \begin{proof}
+%   Since $J(N[t])=N[t]$ by assumption, 
+%   $J(N[t])\cap N=N$ is nil...
+% \end{proof}
+
+% \subsection{Amitsur's conjecture}
+
+% \section{Some rings where the conjecture holds}
+
+% The conjecture remained open until September 2026, when it was shown to be
+% false. Before presenting a counterexample, we will prove that it holds for
+% several classes of rings.
 
 \subsection{Commutative rings}
 
@@ -515,7 +599,6 @@ several classes of rings.
 \end{proof}
 
 \subsection{Left artinian rings}
-
 
 \begin{lemma}
   \label{lem:leftartinian_J(R)nil}
@@ -605,8 +688,14 @@ The following theorem is the left-handed version of~\cite[Satz~8]{MR1545158}.
 In this section, $K$ is a field and $A$ is a unitary 
 $K$-algebra. 
 
+\begin{definition}
+  An element $a\in A$ is
+  \emph{algebraic} over $K$ if there exists a non-zero polynomial $f\in K[X]$
+  such that $f(a)=0$.
+\end{definition}
+
 \begin{lemma}
-	\label{lemma:algebraico=nil}
+	\label{lem:algebraico=nil}
 	Let $A$ be an algebra and let $x\in J(A)$.
 	Then $x$ is algebraic if and only if $x$ is nilpotent.
 \end{lemma}
@@ -629,10 +718,15 @@ $K$-algebra.
     1+b_1x+\cdots+b_mx^m
     \]
     is a unit by
-    Exercise~\ref{xca:Jcon1}, and therefore $x^r=0$.
+    Theorem~\ref{thm:J(R)}, and therefore $x^r=0$.
 \end{proof}
 
-Recall that a $K$-algebra is said to be algebraic if every element is algebraic.  
+Recall that a $K$-algebra is said to be \emph{algebraic} if every element is algebraic.  
+
+\begin{exercise}
+  Prove that finite-dimensional algebras
+  are algebraic.
+\end{exercise}
 
 \begin{proposition}
 	\label{pro:algebraica=>Jnil}
@@ -640,9 +734,21 @@ Recall that a $K$-algebra is said to be algebraic if every element is algebraic.
 \end{proposition}
 
 \begin{proof}
-	The previous lemma implies that $J(A)$ is a nil ideal.
-	Proposition~\ref{pro:nilJ} now implies that $J(A)$ is the largest nil ideal of $A$.
+	By Lemma~\ref{lem:algebraico=nil}, $J(A)$ is a nil ideal. Then $J(A)$ is the largest nil ideal of $A$ 
+  by Lemma~\ref{lem:nil_inside_J(R)}.
 \end{proof}
+
+\begin{exercise}
+  \label{xca:Koethe_for_algebraic}
+  Prove that K\"othe's conjecture holds for 
+  algebraic algebras.
+\end{exercise}
+
+% \begin{sol}{xca:Koethe_for_algebraic}
+% If $A$ is an algebriac algebra, then 
+% $J(A)$ is a nil ideal by Proposition~\ref{pro:algebraica=>Jnil}. Thus the claim
+% follows from Proposition~\ref{pro:Koethe_J(R)nil}. 
+% \end{sol}
 
 \begin{theorem}[Amitsur]
 	\label{thm:Amitsur}
@@ -657,8 +763,8 @@ Recall that a $K$-algebra is said to be algebraic if every element is algebraic.
     If $K$ is finite, then $A$ is a finite-dimensional algebra. In particular, $A$ is algebraic and
 	hence $J(A)$ is a nil ideal by Proposition~\ref{pro:algebraica=>Jnil}.
 
-	Assume that $K$ is infinite and let $a\in J(A)$. Exercise~\ref{xca:Jcon1} implies that
-	every element of the form
+	Assume that $K$ is infinite and let $a\in J(A)$. By Theorem~\ref{thm:J(R)}, 
+  every element of the form
 	$1-\lambda^{-1}a$, $\lambda\in K\setminus\{0\}$, is invertible. Thus
 	\[
 		a-\lambda=-\lambda(1-\lambda^{-1}a)
@@ -688,90 +794,21 @@ Recall that a $K$-algebra is said to be algebraic if every element is algebraic.
 	is non-zero, as, for example, if $\beta_1\ne0$, then
 	$f(\lambda_1)=\beta_1(\lambda_1-\lambda_2)\cdots(\lambda_1-\lambda_n)\ne0$
 	and $f(a)=0$. Since $a\in J(A)$ is algebraic, it follows that
-	$a$ is nilpotent by Lemma~\ref{lemma:algebraico=nil}.
-  Thus $J(A)$ is a nil ideal. Since every nil ideal is contained in $J(A)$ by
-  Proposition~\ref{pro:nilJ}, $J(A)$ is the largest nil ideal.
+	$a$ is nilpotent by Lemma~\ref{lem:algebraico=nil}.
+  Thus $J(A)$ is a nil ideal. Since every nil ideal is contained in $J(A)$ by Lemma~\ref{lem:nil_inside_J(R)}, 
+  $J(A)$ is the largest nil ideal.
 \end{proof}
 
-Amitsur's theorem implies the following result.
-
 \begin{corollary}
-Let $K$ be an uncountable field and let $A$ be a unital
-$K$-algebra of at most countable dimension. Then $J(A)$
-is the largest nil ideal of $A$.
+  Assume that $K$ is uncountable. 
+  K\"othe's conjecture holds for $K$-algebras 
+  of at most countable dimension.   
 \end{corollary}
 
 \begin{proof}
-Since $\dim_K A\leq\aleph_0<|K|$, the result follows from Theorem~\ref{thm:Amitsur}.
-\end{proof}
-
-
-%The bridge is Krempa's matrix criterion plus a dimension count.
-%
-%## The argument
-%
-%Let $K$ be uncountable and $A$ a nil $K$-algebra. By Krempa, Köthe holds for
-%$K$-algebras once we know: $\mathrm{M}_2(A)$ is nil for every nil $K$-algebra
-%$A$.
-%
-%Take $X \in \mathrm{M}_2(A)$ and let $B \subseteq A$ be the $K$-subalgebra
-%generated by the four entries of $X$. Everything now happens inside $B$.
-%
-%**1. $B$ has countable dimension.** It is generated by four elements, so it is
-%spanned by the words in them, of which there are countably many. Hence $\dim_K
-%B \le \aleph_0$, and $$\dim_K \mathrm{M}_2(B^1) = 4\dim_K B^1 \le \aleph_0 <
-%|K|,$$ the last inequality because $K$ is uncountable. Note this is where
-%uncountability enters, and the only place.
-%
-%**2. Apply Amitsur's theorem to $S = \mathrm{M}_2(B^1)$.** This is a
-%$K$-algebra with $1$ and $\dim_K S < |K|$, so $J(S)$ is the largest nil ideal
-%of $S$.
-%
-%**3. Identify $\mathrm{M}_2(B)$ as a nil ideal.** Since $B$ is nil (a
-%subalgebra of the nil algebra $A$), $B$ is Jacobson radical, so $B = J(B^1)
-%\cap B$; more simply, $B$ is a nil ideal of $B^1$, hence $\mathrm{M}_2(B)$ is
-%an ideal of $S = \mathrm{M}_2(B^1)$. Using the standard identity
-%$$J(\mathrm{M}_2(B^1)) = \mathrm{M}_2(J(B^1)) \supseteq \mathrm{M}_2(B),$$ we
-%get $\mathrm{M}_2(B) \subseteq J(S)$.
-%
-%**4. Conclude.** By Step 2, $J(S)$ is nil. Hence $\mathrm{M}_2(B)$ is nil, so
-%$X$ is nilpotent. As $X$ was arbitrary, $\mathrm{M}_2(A)$ is nil, and Köthe
-%holds for $K$-algebras. $\square$
-%
-%## Why Amitsur's theorem is the right input
-%
-%The content of his theorem is the upgrade *Jacobson radical $\Rightarrow$ nil*,
-%which is false in general (that's the Puczyłowski–Smoktunowicz example) but
-%true when the algebra is small compared with the field. And "nil $\Rightarrow$
-%Jacobson radical" is free. So for algebras of dimension $< |K|$ the two notions
-%coincide: $$\text{nil} \iff \text{Jacobson radical}.$$ Köthe's conjecture, in
-%Krempa's polynomial form, is exactly the assertion that nil implies Jacobson
-%radical for polynomial rings; in the matrix form it asks that matrix algebras
-%over nil algebras be nil. Once nil and Jacobson radical agree, the question
-%evaporates, because the Jacobson radical is an ideal and ideals can be
-%gathered. That is the same moral as the other positive cases: a finiteness
-%hypothesis (here, dimension below $|K|$) upgrades "nil" to something that adds
-%up.
-%
-%## The mechanism inside Amitsur's theorem
-%
-%Worth one line if someone asks. If $x \in J(A)$ were not nilpotent, then for
-%every $\lambda \in K$ the element $1-\lambda x$ is invertible, and the family
-%$\{(1-\lambda x)^{-1} : \lambda \in K\}$ has $|K|$ members. A dimension count
-%with $\dim_K A < |K|$ gives a nontrivial linear relation among them, which
-%turns into a polynomial equation $h(x) = 0$ with $h \ne 0$; factoring $h(t) =
-%t^k g(t)$ with $g(0) \ne 0$ and noting that $g(x)$ is invertible yields $x^k =
-%0$. So a large field leaves no room for a non-nilpotent radical element.
-
-\begin{corollary}
-  K\"othe's conjecture holds for algebraic algebras. In particular, 
-  it holds for finite-dimensional algebras. 
-\end{corollary}
-
-\begin{proof}
-  ...
-  In particular, since
-  finite-dimensional algebras are algebraic, the claim follows.
+  Let $A$ be a $K$-algebra of at most countable dimension. 
+  Since $\dim_K A<|K|$, Theorem~\ref{thm:Amitsur} implies that $J(A)$ is nil. Then
+  the claim follows from Proposition~\ref{pro:Koethe_J(R)nil}.
 \end{proof}
 
 \subsection{Left noetherian rings}
@@ -950,7 +987,7 @@ also~\cite{MR1838439}.
 
 \subsection{Point modules}
 
-Point modules were introduced by Artin, Tate and Van den Bergh in~\cite{MR1128218}. Later, point modules over nil algebras were considered by Small and Zelmanov~\cite{MR2273992}. In~\cite{MR1029310}, Rowen proposed addressing the Köthe conjecture using infinite matrices. Bell and Greenfeld later observed that Rowen's matrices generate a monomial algebra and that the action of this algebra on infinite row vectors gives a point module~\cite{MR3649816}. The point-module approach to the Köthe conjecture was then established by Eaton, Ford, Greenfeld and King in~\cite{MR4976689}.
+Point modules were introduced by Artin, Tate and Van den Bergh in~\cite{MR1086882,MR1128218}. Later, point modules over nil algebras were considered by Small and Zelmanov~\cite{MR2273992}. In~\cite{MR1029310}, Rowen proposed addressing the Köthe conjecture using infinite matrices. Bell and Greenfeld later observed that Rowen's matrices generate a monomial algebra and that the action of this algebra on infinite row vectors gives a point module~\cite{MR3649816}. The point-module approach to the Köthe conjecture was then established by Easton, Ford, Greenfeld and King in~\cite{MR4976689}.
 
 \begin{definition} 
 A \emph{graded algebra} $A$ is a unital 
