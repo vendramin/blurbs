@@ -1,0 +1,11 @@
+{
+  "latex-workshop.intellisense.citation.type": "browser",
+  "latex-workshop.intellisense.citation.format": [
+    "author",
+    "title",
+    "journal",
+    "booktitle",
+    "publisher",
+    "year"
+  ]
+}
