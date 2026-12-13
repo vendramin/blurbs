@@ -35,17 +35,18 @@ Summer School of Mathematics (BSSM) in August 2024.
 
 \section{Introduction}
 
-Given a positive integer $n$, it is an interesting question to know whether it
-is a sum of squares. Around 1640, Fermat found his result on sums of two
-squares (see Theorems \ref{thm:Fermat} and \ref{thm:2squares}). It was a
-century later, in 1749, that Euler managed to provide the first published proof
-of the \emph{Two Squares Theorem} by following Fermat’s ideas.  Later, in 1797,
+Given a positive integer $n$, how many squares do we
+need to write $n$ as a sum of squares? Around 1640, Fermat found his result on sums of two
+squares (see Theorems \ref{thm:Fermat} and \ref{thm:2squares}). 
+In 1749, Euler announced in a letter to Goldbach that
+he had succeeded in proving Fermat's theorem.
+Later, in 1798,
 Legendre published his famous \emph{Three Squares Theorem} 
 (see Theorem \ref{thm:Legendre}).  It was actually a
-bit earlier in 1770 that Lagrange proved that every integer can be represented
+bit earlier in 1770 that Lagrange proved that every positive integer can be represented
 as a sum of four squares (see Theorem \ref{thm:Lagrange}).  This completed the
 picture, as for $m > 4$, one can simply add squares of zeros as necessary to
-express any integer as a sum of $m$ squares. 
+express every positive integer as a sum of $m$ squares. 
 
 
 \section{Blichfeldt's theorem}
@@ -85,7 +86,8 @@ such that $0\ne v-w\in\Z^n$.
         S_{P}&=S\cap C_{P}.
     \end{align*}
     Then $\{C_P:P\in\Z^2\}$ is a partition of $\R^2$. Moreover, 
-    $\{S_P:P\in\Z^2\}$ is a partition of $S$ with  
+    $\{S_P:P\in\Z^2,\,S_P\ne\emptyset\}$
+    is a partition of $S$ with  
     only finitely many 
     of the $S_P$ being non-empty (because $S$ is bounded). In particular, 
     \[
@@ -187,15 +189,15 @@ to sets of the form $A\Z^n$ for $A\in\GL_n(\R)$. Such sets are called \emph{latt
 $\Lambda$ is defined as the number $\det\Lambda=|\det A|$. 
 
 \begin{exercise}
-\label{xca:Minkownski}
+\label{xca:Minkowski}
     Let $A\in\GL_n(\R)$ and $\Lambda=A\Z^n$. Let $X\subseteq\R^n$ be a convex,
     bounded, symmetric subset such that $\vol(X)>2^n|\det A|$. Prove that  there
     exists $v\in\Lambda$ such that $0\ne v\in X$.     
 \end{exercise}
 
-Hint: To solve Exercise~\ref{xca:Minkownski}, apply Minkowski's theorem to the set $A^{-1}X$. 
+Hint: To solve Exercise~\ref{xca:Minkowski}, apply Minkowski's theorem to the set $A^{-1}X$. 
 
-Exercise~\ref{xca:Minkownski} provides   
+Exercise~\ref{xca:Minkowski} provides   
 the version of Minkowski's theorem we will need for the number-theoretic applications. 
 
 \section{Sum of two squares}
@@ -205,8 +207,8 @@ In this section, we will prove the following result:
 \begin{theorem}
 \label{thm:2squares}
 A positive integer can be written as a sum of two squares if and only if
-its prime decomposition contains no factor $p^k$, where $p\equiv3\bmod 4$ and
-$k$ is odd. 
+every prime $p\equiv3\bmod 4$ occurs with even
+exponent in its prime factorization.
 \end{theorem}
 
 Theorem~\ref{thm:2squares} states that an integer $n$ 
@@ -257,7 +259,7 @@ To prove Fermat's theorem, we shall need some lemmas.
         -1\equiv (p-1)!&\equiv (4k)!\equiv 
         (2k)!(2k+1)\cdots(4k)\bmod p.
     \end{align*}
-    Since $2k+j\equiv -2k+(j-1)\bmod p$ for all $j$ and 
+    Since $2k+j\equiv -2k+(j-1)\bmod p$ for all $j$, 
     \begin{align*}
        (2k+1)\cdots(4k)&=\prod_{j=1}^{2k}(2k+j)
        \equiv\prod_{j=1}^{2k}(-2k+(j-1)) \bmod p\\
@@ -283,7 +285,7 @@ To prove Fermat's theorem, we shall need some lemmas.
     \]
     for some $m_1,m_2\in\Z$ and hence $\|\alpha\|^2=\alpha_1^2+\alpha_2^2\equiv 0\bmod p$. 
     Let $K=B(0,\sqrt{2p})$. Then $K$ is bounded, convex and symmetric, and 
-    $\vol(K)=2\pi p>4\det\Lambda$. By Minkowski's theorem (Exercise~\ref{xca:Minkownski}),
+    $\vol(K)=2\pi p>4\det\Lambda$. By Minkowski's theorem (Exercise~\ref{xca:Minkowski}),
     there exists a non-zero $\alpha=(\alpha_1,\alpha_2)\in K\cap\Lambda$. Since 
     $0<\|\alpha\|^2=\alpha_1^2+\alpha_2^2<2p$ and $\alpha_1^2+\alpha_2^2\equiv 0\bmod p$, 
     \[
@@ -311,10 +313,13 @@ The formula \eqref{eq:Diophantus} demonstrates that if two numbers are sums of t
     Prove Theorem~\ref{thm:2squares}. 
 \end{exercise}
 
-Fermat died in 1665 and was one of the most famous mathematicians in Europe. His work in number theory was revolutionary. However, Fermat was a jurist and never published a single mathematical paper. After his death, his son Samuel went through his father's papers and books. Samuel discovered that his father had made several notes in the margins of his copy of Bachet's translation of Diophantus, and he published a new edition of this book, which included Fermat's marginal notes\footnote{One of these observations is the famous Fermat's Last Theorem.}.
+Fermat died in 1665 and was one of the most famous mathematicians in Europe. His work in number theory was revolutionary. 
+However, Fermat was a jurist and published very little
+during his lifetime.
+After his death, his son Samuel went through his father's papers and books. Samuel discovered that his father had made several notes in the margins of his copy of Bachet's translation of Diophantus, and he published a new edition of this book, which included Fermat's marginal notes\footnote{One of these observations is the famous Fermat's Last Theorem.}.
 
 There are at least three passages about sums of squares in Diophantus, but they
-are not entirely clear. Bachet and Viete tried, without much success, to
+are not entirely clear. Bachet and Vi\'ete tried, without much success, to
 clarify these statements. Girard succeeded in giving the necessary and
 sufficient conditions for a number to be representable as a sum of two squares.
 This was some years before Fermat's earliest writings on the topic, but there
@@ -414,7 +419,7 @@ conjectured by Bachet, who translated in 1621 into Latin the book \emph{Arithmet
     \vol(K)=2\pi^2p^2>16\det\Lambda.
     \]
     
-    By Minkowski's theorem (Exercise~\ref{xca:Minkownski}), there exists $0\ne\alpha\in K\cap\Lambda$. Since 
+    By Minkowski's theorem (Exercise~\ref{xca:Minkowski}), there exists $0\ne\alpha\in K\cap\Lambda$. Since 
     $0<\|\alpha\|^2<2p$ and $\alpha_1^2+\alpha_2^2+\alpha_3^2+\alpha_4^2\equiv 0\bmod p$, 
     \[ 
     \alpha_1^2+\alpha_2^2+\alpha_3^2+\alpha_4^2=p.\qedhere 
@@ -460,14 +465,15 @@ The next three exercises were borrowed from \cite{MR1083765}.
     % correspondence: Let $n=x_1^2+x_2^2+x_3^2+x_4^2$ with $x_1\geq x_2\geq x_3\geq x_4\geq 0$. If 
     % $n\equiv0\bmod 8$, then $x_j\equiv0\bmod 2$ for all $j\in\{1,2,3,4\}$. Thus 
    % \[
-    % 8n=(x_1/2)^2+(x_2/2)^2+(x_3/2)^2+(x_4/2)^2.
+    % 2n=(x_1/2)^2+(x_2/2)^2+(x_3/2)^2+(x_4/2)^2.
     % \]
     % Conversely, if $2n=x_1^2+x_2^2+x_3^2+x_4^2$, then 
     % \[
     % 8n=(2x_1)^2+(2x_2)^2+(2x_3)^2+(2x_4)^2.
     % \]
     
-    % This proves that numbers of the form $2^{2m+1}=(2^m)^2)+(2^m)^2+0^0+0^2$ 
+    % This proves that numbers of the form 
+    %$2^{2m+1}=(2^m)^2+(2^m)^2+0^2+0^2$
     % cannot be written as a sum of four positive squares, because
     % $2=1^2+1^2+0^2+0^2$ is the only such representation for 2.
 %\end{proof}
@@ -486,7 +492,8 @@ is harder. For the history related to the problem, we refer to \cite[Chapter VII
 \begin{theorem}[Legendre]
 \label{thm:Legendre}
     Let $n$ be a positive integer. Then $n$ is a sum of three squares 
-    if and only if $n$ is not of the form $4^a(8b+7)$. 
+    if and only if $n$ is not of the form $4^a(8b+7)$
+    for some non-negative integers $a,b$.  
 \end{theorem}
 
 In \cite{MR85275}, Ankeny published a beautiful proof that uses Minkowski's theorem. We will

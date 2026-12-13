@@ -1,7 +1,7 @@
 \documentclass[12pt]{amsproc}
 \usepackage{mynotes}
 
-\renewcommand{\course}{A short proof of Wedderburn theorem}
+\renewcommand{\course}{A short proof of Wedderburn's theorem}
 
 \title{\course}
 \author{Leandro Vendramin}
@@ -14,7 +14,7 @@ Science, Vrije Universiteit Brussel, Pleinlaan 2, 1050 Brussel}
 \begin{document}
 
 \begin{abstract}
-We present Henderson's proof for Wedderburn's theorem and Nicholson's proof for
+We present Henderson's proof of Wedderburn's theorem and Nicholson's proof of 
 the Artin--Wedderburn theorem.
 \end{abstract}
 
@@ -22,7 +22,8 @@ the Artin--Wedderburn theorem.
 
 \section{Wedderburn's theorem}
 
-In this note, all algebras are unitary algebras over a fixed field $F$. 
+In this note, all algebras are associative
+and unital over a fixed field $F$.
 
 A \emph{left ideal} (resp. right ideal) 
 of an algebra
@@ -52,7 +53,7 @@ with the usual convention that the empty sum is equal to zero.
     Prove the following statements:
     \begin{enumerate}
         \item $XY$ is a left ideal of $A$.
-        \item $AX=X$ and $XA$ is a right ideal of $A$. 
+        \item $AX=X$ and $XA$ is an ideal of $A$. 
         \item If $Z$ is a left ideal of $A$, then $(XY)Z=X(YZ)$. 
     \end{enumerate}
 \end{exercise}
@@ -130,7 +131,7 @@ Since $Ae\subseteq AK\subseteq K$ and $Ae$ is a non-zero
 left ideal of $A$, 
 the minimality of $K$ implies that $Ae=K$. 
 
-It is an exercise to show that $eAe$ is an algebra. 
+It is an exercise to show that $eAe$ is an algebra with identity $e$. 
 
 Let us prove
 that every non-zero element $x$ of $eAe$ is invertible. Since  
@@ -237,7 +238,7 @@ of Wedderburn's theorem.
 
 Since 
 $A$ is finite-dimensional, so is 
-$K$, and hence $K\simeq D^n$ as a right $D$-module for some $n\geq1$.
+$K$, and hence $K\simeq D^r$ as a right $D$-module for some $r\geq1$.
 %Thus $A\simeq\End_D(K)\simeq M_n(D)$. 
 %    We now note that the set 
 %    \[
@@ -246,7 +247,7 @@ $K$, and hence $K\simeq D^n$ as a right $D$-module for some $n\geq1$.
 %    is a non-zero proper ideal of $\End_D(K)\simeq A$, a contradiction
 %    because $A$ is simple. 
 We conclude that 
-$A\simeq\End_D(K)\simeq M_n(D)$ for some $n\geq1$. 
+$A\simeq\End_D(K)\simeq M_r(D)$ for some $r\geq1$. 
 \end{proof}
 
 \section{The Artin--Wedderburn theorem}
@@ -270,7 +271,7 @@ is semiprime, $(IA)^2\ne\{0\}$. Then
 \[
 (IA)^2=IAIA\subseteq I^2A
 \]
-and hence $I^2\ne\{0\}$, otherwise, $(IA)^2=\{0\}$. By Brauer's lemma, there
+and hence $I^2\ne\{0\}$. By Brauer's lemma, there
 exists an idempotent $e\in I$ such that $I=Ae$. The element $e\in I\subseteq J$
 is a non-zero idempotent.
 \end{proof}
@@ -292,7 +293,7 @@ Artin--Wedderburn theorem. We shall need a lemma.
 \begin{lemma}
     \label{lem:ArtinWedderburn}
     Let $A$ be an algebra, $M$ be a maximal ideal of $A$ and $K$ be a non-zero ideal of $A$ 
-    such that $K\cap M=\{0\}$. Then $K$ and $M$ are unitary algebras, $K$ 
+    such that $K\cap M=\{0\}$. Then $K$ and $M$ are unital algebras, $K$ 
     is simple and $A\simeq K\times M$. 
 \end{lemma}
 
@@ -375,8 +376,8 @@ Artin--Wedderburn theorem. We shall need a lemma.
     \[
     f=f^2=(ef)(ef)=e(fe)f=0,
     \]
-    a contradiction. Therefore $0\ne e-1\in K$ and $K$ is non-zero.  By
-    Lemma~\ref{lem:ArtinWedderburn}, $K$ and $M$ are unitary algebras, $K$ is
+    a contradiction. Therefore $0\ne 1-e\in K$ and $K$ is non-zero.  By
+    Lemma~\ref{lem:ArtinWedderburn}, $K$ and $M$ are unital algebras, $K$ is
     simple and $A\simeq K\times M$. 
 
     Note that $M$ is semiprime. Indeed, since $K$ and $M$ are ideals of $A$
