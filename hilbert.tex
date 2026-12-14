@@ -1,20 +1,51 @@
 \documentclass[12pt]{amsproc}
-\newcommand{\course}{Hilbert's nullstellensatz theorem}
-\input{mystuff}
+\usepackage{mynotes}
+\renewcommand{\course}{Hilbert's Nullstellensatz}
+
+\title{\course}
+\author{Leandro Vendramin}
+\address{Department of Mathematics and Data
+Science, Vrije Universiteit Brussel, Pleinlaan 2, 1050 Brussel}
+\thanks{This version was compiled on \today\ at \currenttime.
+Please send comments and corrections to 
+\href{mailto:Leandro.Vendramin@vub.be}{Leandro.Vendramin@vub.be}.
+}
 
 \begin{document}
 
 \begin{abstract}
+    We present an elementary proof of Hilbert's weak
+    Nullstellensatz using fields of fractions and
+    a dimension argument from linear algebra. The proof is based on 
+    Artin's algebra book~\cite{MR1129886}.
 \end{abstract}
 
 \maketitle 
 
+
 \section{Introduction}
+
+We know that the maximal ideals of $\C[X]$ are precisely
+the ideals of the form $(X-a)$, where $a\in\C$. What happens
+if we consider polynomials in several variables?
+
+If $a=(a_1,\dots,a_n)\in\C^n$, then
+\[
+    (X_1-a_1,\dots,X_n-a_n)
+\]
+is a maximal ideal of $\C[X_1,\dots,X_n]$, since
+\[
+    \C[X_1,\dots,X_n]/(X_1-a_1,\dots,X_n-a_n)\simeq\C.
+\]
+Are there any others?
+Hilbert's weak Nullstellensatz gives a negative answer
+to this question. A nice feature of the proof we present
+here is that it uses a little linear algebra and the fact
+that $\C$ is uncountable.
 
 \section{Fields of quotients}
 
-% lecture 21
-Let $A$ be a non-empty set. A non-empty subset $R$ of $A\times A$ is called a \emph{relation} on $A$. 
+Let $A$ be a non-empty set. A subset $R$ of $A\times A$ is called a \emph{relation} on $A$. 
 We say that a relation $R$ on $A$ is an \emph{equivalence relation} if 
 the following properties hold:
 \begin{enumerate}
@@ -25,7 +56,7 @@ the following properties hold:
 
 Let $R$ be an equivalence relation on $A$. 
 We say that $a$ and $b$ are \emph{equivalent} if $(a,b)\in R$. When $a$ and $b$ are equivalent, we often
-use the following notation: $a\backsim_B b$, or simply $a\backsim b$ when there is no risk of confusion. 
+use the following notation: $a\backsim_R b$, or simply $a\backsim b$ when there is no risk of confusion. 
 The \emph{equivalence class} 
 of an element $a\in A$ is the set
 \[
@@ -36,7 +67,7 @@ We write $A/{\backsim}$ to denote the set of all equivalence classes in $A$.
 \begin{example}
     Let $A=\R^2$. For $p,q\in A$, $p\backsim q$ if and only if 
     $\|p\|=\|q\|$, where $\|(x,y)\|=\sqrt{x^2+y^2}$. 
-    Then $\backsim$ is an equivalence relation on $A$. The equivalence classes
+    Then $\backsim$ is an equivalence relation on $A$. The equivalence classes and the singleton $\{(0,0)\}$ 
     are the circles centered at $(0,0)$. 
 \end{example}
 
@@ -53,23 +84,23 @@ We write $A/{\backsim}$ to denote the set of all equivalence classes in $A$.
 
 \begin{exercise}
     Let $\backsim$ be an equivalence relation on a set $A$. Prove that  
-    $A/{\backsim}$ is a partition on $A$; that is, 
+    $A/{\backsim}$ is a partition of $A$; that is, 
     the following properties hold: 
     \begin{enumerate}
         \item Each $[a]$ is non-empty. 
         \item If $[a]\cap [b]\ne\emptyset$, then $[a]=[b]$.
-        \item $A=\cup_{a\in A}[a]$. 
+        \item $A=\bigcup_{a\in A}[a]$. 
     \end{enumerate}
 \end{exercise}
 
 In the previous exercise, the second property seems harder than the others. 
 Let us sketch the proof. If $c\in [a]\cap [b]$, then 
 $c\backsim a$ and $c\backsim b$. As $\backsim$ is an equivalence relation, 
-one obtains $a\backsim a$ and $c\backsim b$. Hence $a\backsim b$, because
+one obtains $a\backsim c$ and $c\backsim b$. Hence $a\backsim b$, because
 $\backsim$ is an equivalence relation. This means that $[a]=[b]$. 
 
 \begin{definition}
-    A non-zero commutative ring $R$ is an integral domain if $ab=0$ implies $a=0$ or $b=0$. 
+    A non-zero commutative ring $R$ is an \emph{integral domain} if $ab=0$ implies $a=0$ or $b=0$. 
 \end{definition}
 
 The ring $\Z$ of integers  is an integral domain. 
@@ -94,7 +125,7 @@ to denote the equivalence class of $(r,s)$.
 
 \begin{exercise}
 \label{xca:field_of_fractions}
-    Let $R$ be an integral domain and $S=R\setminus\{0\}$. Then 
+    Let $R$ be an integral domain and $S=R\setminus\{0\}$. Prove that  
     $(R\times S)/{\backsim}$ is a field with
     the operations
     \[
@@ -107,10 +138,10 @@ to denote the equivalence class of $(r,s)$.
 The previous exercise is easy but tedious. One needs to prove, for example, 
 that these operations are well-defined. In the case of the addition, 
 this means the following: 
+If $(r,s)\backsim(r_1,s_1)$ and
+$(r',s')\backsim(r'_1,s'_1)$, then
 \[
-\frac{r}{s}\backsim\frac{r_1}{s_1}\text{ and } 
-\frac{r'}{s'}\backsim\frac{r'_1}{s'_1}\implies 
-\frac{r}{s}+\frac{r'}{s'}\backsim\frac{r_1}{s_1}+\frac{r'_1}{s'_1}.
+(rs'+r's,ss')\backsim(r_1s'_1+r'_1s_1,s_1s'_1).
 \]
 
 \begin{definition}
@@ -134,7 +165,7 @@ $\mathcal{U}(R)$ is the group of invertible elements of $R$.
 \label{xca:exists_f}
     Let $R$ be an integral domain. 
     If $f\colon R\to T$ is a ring homomorphism such that 
-    $f(x)\in\mathcal{U}(T)$ for all $x\in R$, then 
+    $f(x)\in\mathcal{U}(T)$ for all $x\in R\setminus\{0\}$, then 
     there exists a unique ring homomorphism 
     $\overline{f}\colon F(R)\to T$ such that 
     $\overline{f}\circ\varphi=f$, where $\varphi$ is the map 
@@ -143,7 +174,9 @@ $\mathcal{U}(R)$ is the group of invertible elements of $R$.
 
 To solve Exercise \ref{xca:exists_f}, the crucial step is 
 to show that the map
-$\overline{f}\colon F(R)\to T$, $r/s\mapsto f(r)f(s)^{-1}$,  
+\[ 
+\overline{f}\colon F(R)\to T,\quad r/s\mapsto f(r)f(s)^{-1},
+\]  
 is a well-defined ring homomorphism. To prove that $\overline{f}$ 
 is unique, 
 let $g\colon F(R)\to T$ be a ring homomorphism 
@@ -163,7 +196,7 @@ for all $r\in R$ and $s\in S$.
     $\overline{f}|_{R}=f$. 
 \end{exercise}
 
-\section{Hilbert's weak nullstellensatz}
+\section{Hilbert's weak Nullstellensatz}
 
 % lecture 22
 
@@ -176,14 +209,16 @@ for all $r\in R$ and $s\in S$.
 We start with an exercise. 
 
 \begin{exercise}
-    Let $\C$ be a subring of a ring $R$. Prove that 
+    Let $\C$ be a subring of a ring $R$ containing the identity of $R$. Prove that 
     $R$ is a complex vector space. 
 \end{exercise}
 
 Let $M$ be a maximal ideal of $\C[X_1,\dots,X_n]$ 
 and $E=\C[X_1,\dots,X_n]/M$. Let 
-$\pi\colon \C[X_1,\dots,X_n]\to E$ be 
-the canonical map. Since the composition 
+\[ 
+\pi\colon \C[X_1,\dots,X_n]\to E
+\]
+be the canonical map. Since the composition 
 \[
 \C\hookrightarrow \C[X_1,\dots,X_n]\xrightarrow{\pi} E
 \]
@@ -244,7 +279,8 @@ Let $\C(X)$ be the field of fractions of $\C[X]$.
 \begin{proof}
     If $\sum_{j=1}^k\lambda_j(X-\alpha_j)^{-1}=0$ with
     all the elements $\alpha_1,\dots,\alpha_k\in\C$ different 
-    and $\lambda_1,\dots,\lambda_k\ne0$, then 
+    and  
+    $\lambda_1,\dots,\lambda_k\in\C$ then 
     \begin{multline*}
         0 = \lambda_1(X-\alpha_2)\cdots(X-\alpha_k)
         +\lambda_2(X-\alpha_1)(X-\alpha_3)\cdots(X-\alpha_k)+\cdots
@@ -280,8 +316,11 @@ We are ready to prove Hilbert's theorem.
     \[
     f_i = \pi|_{\C[X_i]}\colon \C[X_i]\to E
     \]
-    is a ring homomorphism. Then either $\ker f_i=\{0\}$ 
-    or $\ker f_i$ is a maximal ideal. By Exercise
+    is a ring homomorphism. 
+    Since $E$ is a field, $\ker f_i$ is a prime ideal.
+    Since $\C[X_i]$ is a principal ideal domain,
+    either $\ker f_i=\{0\}$ or $\ker f_i$ is maximal.
+    By Exercise
     \ref{xca:C[X]maximal_ideals}, the maximal ideals 
     of $\C[X_i]$ are of the form $(X_i-a_i)$ for some
     $a_i\in\C$. 
@@ -294,23 +333,31 @@ We are ready to prove Hilbert's theorem.
     homomorphism. By Exercise \ref{xca:exists_f_fields}, there exists
     a unique injective ring homomorphism 
     $\overline{f}_i\colon\C(X_i)\to E$ such that 
-    $\overline{f}_i|_{\C[X_i]}=f_i$. Thus $E$ contains a 
+    $\overline{f}_i|_{\C[X_i]}=f_i$. Since $\overline{f}_i$ fixes $\C$ pointwise,
+    it is a $\C$-linear map. Thus $E$ contains a 
     field isomorphic to $\C(X_i)$, a contradiction. 
 
     \bigskip
     Note that $\C(X_i)$ and $E$ are complex vector spaces. 
     Since $E$ contains a countable basis, 
     every independent subset of $E$ is finite or countably infinite. 
-    But $\C(X_i)$ contains a non-countable independent subset:
+    But $\C(X_i)$ contains a uncountable independent subset:
     \[
-        \left\{\frac{1}{X-\alpha}:\alpha\in\C\right\}
+        \left\{\frac{1}{X_i-\alpha}:\alpha\in\C\right\}
     \]
 
     Conversely, if $a=(a_1,\dots,a_n)\in\C^n$, let $s_a\colon\C[X_1,\dots,X_n]\to\C$ 
     be the evaluation homomorphism, that is $s_a(X_i)=a_i$ for all $i\in\{1,\dots,n\}$. 
-    Since $s_a$ is surjective, $\C[X_1,\dots,X_n]/\ker s_a\simeq\C$  is a field. Thus $\ker s_a$ 
+    Since $s_a$ is surjective, 
+    \[ 
+    \C[X_1,\dots,X_n]/\ker s_a\simeq\C
+    \]
+    is a field. Thus $\ker s_a$ 
     is a maximal ideal of $\C[X_1,\dots,X_n]$. It is an exercise to show that 
-    $\ker s_a=(X_1-a_1,\dots,X_n-a_n)$. From this the claim follows. 
+    $\ker s_a=(X_1-a_1,\dots,X_n-a_n)$. Going back to our maximal ideal $M$, 
+    $\ker f_i=(X_i-a_i)$ for a unique $a_i\in\C$.
+    Thus $\ker s_a\subseteq M$, where $a=(a_1,\dots,a_n)$.
+    Since $\ker s_a$ is maximal, $\ker s_a=M$.
 \end{proof}
 
 % \begin{proof}
@@ -328,7 +375,11 @@ We are ready to prove Hilbert's theorem.
 %     Thus $R$ is a complex vector space. 
 % \end{proof}
 
+\subsection*{Acknowledgments}
+Daniel Perrucci. 
 
+%I thank Daniel Perrucci 
+%for useful comments and suggestions.
 
 \bibliographystyle{abbrv}
 \bibliography{refs}
