@@ -44,6 +44,22 @@
 \RequirePackage{enumitem}
 
 % ------------------------------------------------------------
+% amsaddr's [foot] option always emits an address footnote, even
+% when there is no \address; the empty footnote pushes \thanks
+% down a line. Emit it only when at least one \address was given.
+% ------------------------------------------------------------
+\RequirePackage{etoolbox}
+\makeatletter
+\patchcmd{\@maketitle}
+  {\if@footaddr\@footnotetext{\@setfoot@addresses}\fi}
+  {\if@footaddr
+     \def\@tempa{\in@\address}\expandafter\@tempa\expandafter{\addresses}%
+     \ifin@\@footnotetext{\@setfoot@addresses}\fi
+   \fi}
+  {}{\PackageWarning{mynotes}{Could not patch \string\@maketitle}}
+\makeatother
+
+% ------------------------------------------------------------
 % Project bubble
 % ------------------------------------------------------------
 % Project marker: green pill in the RIGHT margin
