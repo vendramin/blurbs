@@ -1,0 +1,715 @@
+\documentclass[12pt]{amsproc}
+\usepackage{mynotes}
+
+\renewcommand{\course}{Jacobson's commutativity theorem}
+
+\title{\course}
+\author{Leandro Vendramin -- Vrije Universiteit Brussel}
+\thanks{This version was compiled on \today\ at \currenttime.
+Please send comments and corrections to
+\href{mailto:Leandro.Vendramin@vub.be}{Leandro.Vendramin@vub.be}.
+}
+
+\begin{document}
+
+\begin{abstract}
+We present two proofs of Wedderburn's little theorem
+and use this result to prove Jacobson's commutativity
+theorem.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $D$ be a finite division ring of order $q$.
+By Lagrange's theorem, $x^q=x$ for all $x\in D$.
+In 1905, Wedderburn proved that every finite
+division ring is commutative. The first proof we present goes back to Witt,
+whose original paper occupies only one
+page~\cite{MR3823190}. 
+What happens if we only assume that for each element
+$x$ of a ring $R$ there exists an integer $n(x)\geq2$
+such that $x^{n(x)}=x$?
+
+In 1945, Jacobson~\cite{MR14083} proved that $R$
+is still commutative. We will prove both results, following~\cite{MR3308118}.
+
+\section{Wedderburn's little theorem}
+
+\begin{definition}
+	The $n$-th cyclotomic polynomial 
+	is defined as the polynomial
+	\begin{equation}
+		\label{eq:ciclotomico}
+		\Phi_n(X)=\prod(X-\zeta),
+	\end{equation}
+	where the product is taken over all 
+	primitive $n$-th roots of unity. 
+\end{definition}
+
+Some examples:
+	\begin{align*}
+		&\Phi_2=X+1,\\
+		&\Phi_3=X^2+X+1,\\
+		&\Phi_4=X^2+1,\\
+		&\Phi_5=X^4+X^3+X^2+X+1,\\
+		&\Phi_6=X^2-X+1,\\
+		&\Phi_7=X^6+X^5+\cdots+X+1.
+	\end{align*}
+
+\begin{lemma}
+	If $n\in\Z_{>0}$, then
+	\[
+		X^n-1=\prod_{d\mid n}\Phi_d(X).
+	\]
+\end{lemma}
+
+\begin{proof}
+	Write 
+	\[
+		X^n-1=\prod_{j=1}^n (X-e^{2\pi ij/n})
+		=\prod_{d\mid n}\prod_{\substack{1\leq j\leq n\\\gcd(j,n)=n/d}}(X-e^{2\pi ij/n})
+		=\prod_{d\mid n}\Phi_d(X).\qedhere 
+	\]
+\end{proof}
+
+\begin{lemma}
+	If $n\in\Z_{>0}$, then $\Phi_n(X)\in\Z[X]$.
+\end{lemma}
+
+\begin{proof}
+	We proceed by induction on $n$. The case $n=1$ is trivial, as 
+	$\Phi_1(X)=X-1$. Assume that $\Phi_d(X)\in\Z[X]$ for all $d<n$.
+	Then 
+	\[
+		\prod_{d\mid n,d\ne n}\Phi_d(X)\in\Z[X]
+	\]
+	is a monic polynomial. Thus 
+    \[
+    \Phi_n(X)=\frac{X^n-1}{\prod_{d\mid
+	n,d<n}\Phi_d(X)}\in\Z[X].\qedhere
+    \]
+\end{proof}
+
+\begin{exercise}
+\label{xca:gcd}
+  Let $a\geq2$ and $n,m$ be positive integers. Prove that 
+  \[
+  \gcd(a^n-1,a^m-1)=a^{\gcd(n,m)}-1.
+  \]
+\end{exercise}
+
+\begin{theorem}[Wedderburn]
+\label{thm:Wedderburn} 
+	\index{Wedderburn's little theorem}
+	Every finite division ring is a field. 
+\end{theorem}
+
+\begin{proof}
+    Let $D$ be a finite division ring   
+	and $K=Z(D)$. Then $K$ is a finite field, say $|K|=q$. 
+	We claim that $|q-\zeta|>q-1$ for every
+	root of unity $\zeta\ne1$.
+	In fact, write $\zeta=\cos\theta+i\sin\theta$. Then 
+	$\cos\theta<1$ and 
+	\[
+	|q-\zeta|^2=q^2-(2\cos\theta)q+1>(q-1)^2.
+	\]
+	
+	Note that
+	$D$ is a $K$-vector space. Let 
+	$n=\dim_KD$.  We claim that $n=1$. If $n>1$, the 
+	class equation for the group 
+	$D^\times=D\setminus\{0\}$ 
+        % is 
+        % \[
+        % |D^\times|=|Z(D)\setminus\{0\}|+\sum_{j=1}^m (G:C_D(x_j)),
+        % \]
+        % where $x_1,\dots,x_m\in D$ and $(D^{\times}:C_{D^\times}(x_j))>1$ for all $j$. 
+        % ver Nicholson page 370
+        implies that 
+	\begin{equation}
+		\label{eq:clases}
+		q^n-1=q-1+\sum_{j=1}^m \frac{q^n-1}{q^{d_j}-1},
+	\end{equation}
+	where $1<\frac{q^n-1}{q^{d_j}-1}\in\Z$ for all $j\in\{1,\dots,m\}$. 
+    In fact, each centralizer, including the zero element, 
+    is a vector space over $K$ and hence has $q^{d_j}$ elements for some $d_j$. 
+    By the fundamental counting principle, the orbit has size $(q^n-1)/(q^{d_j}-1)$. 
+       
+	Since $q^{d_j}-1$ divides $q^n-1$ (see Exercise~\ref{xca:gcd}), 
+    each $d_j$ divides $n$. Since $d_j<n$, the two previous lemmas imply that
+	\begin{equation}
+		\label{eq:trick_ciclotomico}
+		X^n-1=\Phi_n(X)(X^{d_j}-1)h(X)
+	\end{equation}
+	for some $h(X)\in\Z[X]$. 
+	By evaluating~\eqref{eq:trick_ciclotomico} at $X=q$  
+	we obtain that $\Phi_n(q)$ divides $q^n-1$ and that $\Phi_n(q)$
+	divides $\frac{q^n-1}{q^{d_j}-1}$. By~\eqref{eq:clases}, 
+	$\Phi_n(q)$ divides $q-1$. 
+	Thus  
+	\[
+		q-1\geq |\Phi_n(q)|=\prod |q-\zeta|>q-1,
+	\]
+	as each $|q-\zeta|>q-1$, 
+	a contradiction. 
+\end{proof}
+
+There are several proofs of Wedderburn's theorem. 
+For example, \cite{MR360687} contains a proof that uses only 
+elementary linear algebra. In \cite[Chapter 14]{MR896269}
+the theorem is proved using group theory. 
+
+\begin{theorem}
+\label{thm:division}
+    Let $D$ be a division ring of characteristic $p>0$. 
+    If $G$ is a finite subgroup of $D\setminus\{0\}$, then 
+    $G$ is cyclic. 
+\end{theorem}
+
+We shall need a lemma. The lemma 
+uses a well-known result from elementary number theory:
+If $\varphi$ is the Euler function that 
+counts the positive integers up to a given integer $n$ 
+that are relatively prime to $n$, then 
+\[
+\sum_{d\mid n}\varphi(d)=n.
+\]
+Let us present a quick group-theoretical proof. 
+Let $G=\langle g\rangle$ be the cyclic group of order $n$.
+Then 
+\[
+n=|G|=\sum_{1\leq d\leq n}|\{g\in G:|g|=d\}|
+=\sum_{d\mid n}|\{g\in G:|g|=d\}|
+\]
+by Lagrange's theorem. Since $G$ is cyclic, 
+for each $d\mid n$, 
+$\langle g^{n/d}\rangle$ is the 
+unique subgroup of $G$ of order $d$. Now the claim follows, 
+as each subgroup
+of the form $\langle g^{n/d}\rangle$ has $\varphi(d)$ 
+generators. 
+
+\begin{lemma}
+    Let $K$ be a field. 
+    Any finite subgroup of $K\setminus\{0\}$ is cyclic. 
+\end{lemma}
+
+\begin{proof}
+    Let $G$ be a finite subgroup of $K\setminus\{0\}$ and
+    $n=|G|$. For a divisor $d$ of $n$, let
+    $f(d)$ be the number of elements of $G$ of order $d$. 
+    Then 
+    \begin{equation}
+    \label{eq:sum_f}
+    \sum_{d\mid n}f(d)=n.
+    \end{equation}
+    
+    We claim that if $d\mid n$ is such that
+    $f(d)\ne0$, then $f(d)=\varphi(d)$, where $\varphi$ is
+    the Euler function. In fact, if $f(d)\ne 0$, 
+    then there exists $g\in G$ such that $|g|=d$. Let 
+    $H=\langle g\rangle$ be the subgroup of $G$ generated by $g$.
+    Every element of $H$ is a root of the polynomial
+    $p(X)=X^d-1\in K[X]$. Since $p(X)$ has at most $d$ roots, 
+    $H$ is the set of roots of $p(X)$. In particular, 
+    $g^m\in H$ and $|g^m|=d$ if and only if $\gcd(m,d)=1$. Hence
+    $f(d)=\varphi(d)$.
+
+	Since $f(d)\leq\varphi(d)$ for all $d\mid n$ and
+	\[
+	\sum_{d\mid n}f(d)=n=\sum_{d\mid n}\varphi(d),
+	\]
+	it follows that $f(n)=\varphi(n)\ne0$.
+    Hence there exists $g\in G$ such that 
+    $|g|=n=|G|$ and $G$ is cyclic.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:division}]
+    Let $F=\sum_{g\in G}(\Z/p)g$. Then $F$ is a finite 
+    subring of $D$. Since $D$ is a domain, $F$ is a domain. 
+    Let $\alpha\in F\setminus\{0\}$. 
+    Then 
+    $\{\lambda\alpha:\lambda\in F\}=F$. Since $\lambda\alpha=1$
+    for some $\lambda\in F$, $F$ is a division ring. By Wedderburn's 
+    theorem, $F$ is a field. Note that $G\subseteq F$. 
+    Therefore $G$ is cyclic by the previous lemma. 
+\end{proof}
+
+\begin{exercise}
+    Let $R$ be a non-zero finite unitary ring.
+    Prove that the following statements are equivalent:
+    \begin{enumerate}
+        \item $R$ is not a division ring.
+        \item For each $n\geq1$, there exist
+        $x,y,z\in R\setminus\{0\}$ such that
+        $x^n+y^n=z^n$.
+    \end{enumerate}
+\end{exercise}
+
+% todo:  (draw a picture of $q$ and $\zeta$ in the complex plane)
+% explicar mejor!
+
+% Veamos como corolario una aplicación al último teorema de Fermat en anillos
+% finitos. Demostraremos el siguiente resultado:
+
+% \begin{theorem}
+% 	Sea $R$ un anillo unitario finito. Entonces para todo $n\geq1$ existen $x,y,z\in
+% 	R\setminus\{0\}$ tales que $x^n+y^n=z^n$ si y sólo si $R$ no es un anillo
+% 	de división.
+% \end{theorem}
+
+% \begin{proof}
+% 	Supongamos primero que $R$ es de división. Por el teorema de Wedderburn,
+% 	$R$ es entonces un cuerpo finito, digamos $|R|=q$. Como entonces
+% 	$x^{q-1}=1$ para todo $x\in R\setminus\{0\}$, se concluye que la ecuación
+% 	$x^{q-1}+y^{q-1}=z^{q-1}$ no tiene solución.
+
+% 	Supongamos ahora que $R$ no es de división. Como entonces, en particular,
+% 	$R$ no es un cuerpo, $|R|>2$ y luego $x+y=z$ tiene solución en
+% 	$R\setminus\{0\}$ (tomar por ejemplo $x=1$, $y=z-1$ y $z\not\in\{0,1\}$).
+% 	Como $R$ es finito, $R$ es artiniano a izquierda y entonces el radical de
+% 	Jacobson $J(R)$ es nilpotente. Si $J(R)\ne 0$, existe entonces $a\in
+% 	R\setminus\{0\}$ tal que $a^2=0$ y luego $a^n=0$ para todo $n\geq2$. En
+% 	este caso, la ecuación $x^n+y^n=z^n$ tiene solución en $R\setminus\{0\}$ si
+% 	$n\geq 2$ (tomar por ejemplo $x=a$, $y=z=1$). Si $J(R)=0$, entonces, $R$ es
+% 	semisimple y luego, por el teorema de Wedderburn,
+% 	\[
+% 		R\simeq \prod_{i=1}^k M_{n_i}(D_i)
+% 	\]
+% 	donde los $D_i$ son cuerpos finitos (por ser anillos de división finitos).
+% 	Como $R$ no es un cuerpo, hay dos posibilidades: o bien $n_i>1$ para algún
+% 	$i\in\{1,\dots,k\}$, o bien $k\geq 2$ y $n_i=1$ para todo
+% 	$i\in\{1,\dots,k\}$. En el primer caso, como $M_{n_i}(D_i)$ tiene elementos
+% 	no nulos cuyo cuadrado es cero, $R$ también los tiene, y luego, tal como se
+% 	hizo antes, vemos que $x^n+y^n=z^n$ tiene solución. En el segundo caso,
+% 	$x=(1,0,0,\dots,0)$, $y=(0,1,0,\dots,0)$ y $z=(1,1,0,\dots,0)$ es una
+% 	solución de $x^n+y^n=z^n$.
+% \end{proof}
+
+\begin{optional}
+  \section{Zsigmondy's theorem}
+
+  One of Wedderburn's original proofs of Theorem \ref{thm:Wedderburn} 
+  uses a 
+  result proved
+  by Zsigmondy \cite{MR1546236}. Zsigmondy's theorem is 
+  quite popular in mathematical contests. 
+
+  %Let $a>b\geq1$ be such that $\gcd(a,b)=1$. Let $n\geq2$. 
+  %We say that
+  %a prime divisor $p$ is a primitive divisor 
+  %of $a^n-b^n$ if $p\mid a^n-b^n$ and 
+  %$p\nmid a^k-b^k$ for all $k\in\{1,\dots,n-1\}$. 
+
+  \begin{theorem}[Zsigmondy]
+    \index{Zsigmondy's theorem}
+    Let $a>b\geq1$ be such that $\gcd(a,b)=1$ and $n\geq2$. 
+    Then there exists a prime divisor of $a^n-b^n$ that does not
+    divide $a^k-b^k$ for any $k\in\{1,\dots,n-1\}$ except 
+    when $n=2$ and $a+b$ is a power of two or $(a,b,n)=(2,1,6)$. 
+  \end{theorem}
+
+  % https://angyansheng.github.io/blog/an-elementary-proof-of-zsigmondys-theorem
+
+  \begin{proof}
+    See for example \cite{MR3172590}. 
+  \end{proof}
+
+  \subsection{Wedderburn's theorem via Zsigmondy's theorem}
+  
+  We now quickly sketch a proof of Theorem \ref{thm:Wedderburn} 
+  based on Zsigmondy's theorem~\cite{MR1402885}.  
+
+  Let $D$ be a division ring of dimension $n$ over $\Z/p$ for a prime
+  number $p$. The case $n=1$ is trivial. Assume that $n\geq2$ and that there exists a prime number $q$ such that 
+  $q\nmid p$ and the order of $p$ modulo $q$ is $n$. Let $x\in D\setminus\{0\}$ be an element of order $q$ and $F$ be the subring
+  of $D$ generated by $x$. Since $F$ is a finite commutative domain,
+  it is a field. Note that $F$ is a finite-dimensional
+  $(\Z/p)$-vector space. Let $m=\dim F$. 
+  Since $x^{p^m-1}=1$, $q$ divides $p^m-1$. Thus $m=n$ and
+  hence $D=F$ is commutative. 
+
+  Assume now that there is no prime number $q$ such that 
+  $q\nmid p$ and the order of $p$ modulo $q$ is $n$. By Zsigmondy's 
+  theorem, $n=2$ or $n=6$ and $p=2$. If $n=2$, then 
+  $D$ is commutative, as it is the subring generated by
+  any element of $D\setminus \Z/p$. 
+  If $n=6$ and $p=2$, let $H$ be a Sylow
+  $3$-subgroup of $D^\times$. Since $|D^\times|=63$,
+  it follows that $|H|=9$. 
+  Since $H$ is abelian, the subring $F$ generated by
+  $H$ is a finite field. Thus $9\mid 2^m-1$, where
+  $m=\dim_{\Z/2}F$. Since the order of two modulo
+  nine is six, $m=6$ and hence $D=F$.
+\end{optional}
+
+
+
+\section{Jacobson's commutativity theorem}
+
+We start with an easy exercise. 
+
+\begin{exercise}
+    \index{Ring!Boolean}
+    \label{xca:x^2=x}
+    A ring $R$ is \emph{Boolean} if $x^2=x$ for all $x\in R$. 
+    Prove that Boolean rings are commutative. 
+\end{exercise}
+
+To prove this fact, note that $x=(-x)^2=-x$
+for all $x\in R$. Let $x,y\in R$. Since
+$x+y=(x+y)^2=x^2+xy+yx+y^2$,
+it follows that $0=xy+yx$ and hence $xy=yx$.
+
+\begin{definition}
+	\index{Ring!reduced}
+	A ring $R$ is \emph{reduced} if $x^2=0$ implies $x=0$. 
+\end{definition}
+
+For example, Boolean rings and domains are reduced. 
+
+\begin{exercise}
+	\label{xca:idempotent+reduced=>central}
+    Prove that every idempotent of a reduced ring
+    is central.
+\end{exercise}
+
+For Exercise~\ref{xca:idempotent+reduced=>central}, if $e^2=e$ and $x\in R$, then
+$(ex-exe)^2=(xe-exe)^2=0$.
+
+\begin{exercise}
+	\label{xca:x^3=x}
+    Let $R$ be a ring such that $x^3=x$ for all
+    $x\in R$. Prove that $R$ is commutative.
+\end{exercise}
+
+For Exercise~\ref{xca:x^3=x}, prove that every square is central. Then prove
+that $2x$ and $3x$ are central for all $x\in R$.
+
+\begin{exercise}
+	\label{xca:x^4=x}
+    Let $R$ be a ring such that $x^4=x$ for all
+    $x\in R$. Prove that $R$ is commutative.
+\end{exercise}
+
+For Exercise~\ref{xca:x^4=x}, try to prove that $x^2+x$ is idempotent for all
+$x\in R$. Then prove that $x^2y+yx^2$ is central
+for all $x,y\in R$.
+
+
+\begin{exercise}
+\label{xca:x32^n=x}
+Let $n\geq1$ and $R$ be a ring 
+such that $x^{3\cdot 2^n}=x$ for all $x\in R$. 
+Prove that $R$ is commutative. 
+\end{exercise}
+
+For Exercise~\ref{xca:x32^n=x}, prove that $2x=0$
+for all $x\in R$. Apply the hypothesis to
+$x+x^{3\cdot2^n-1}$ to obtain
+$x^{2^{n+1}}=x^{2^n}$. Thus $R$ is a Boolean ring.
+
+\begin{proposition}
+\label{pro:Jacobson}
+    Let $R$ be a finite ring such that 
+    for each $x\in R$ there exists $n(x)\geq2$ such that 
+    $x^{n(x)}=x$. Then $R$ is commutative. 
+\end{proposition}
+
+\begin{proof}
+    Since $R$ is finite, $R$ is artinian and hence $J(R)$ is nil. 
+    Since $R$ is reduced, $J(R)=\{0\}$. 
+    By the Artin--Wedderburn theorem, $R\simeq\prod_{i=1}^k M_{n_i}(D_i)$ for some division rings $D_1,\dots,D_k$. 
+    Since $R$ is finite, each $D_i$ is finite. By Wedderburn's theorem,
+    every $D_i$ is a field. Again, since $R$ is reduced, 
+    $n_i=1$ for all $i$. Therefore $R$ is commutative, as it is 
+    a direct product of finitely many fields.
+\end{proof}
+
+We will extend the result of
+Proposition~\ref{pro:Jacobson} to arbitrary rings.
+
+\begin{theorem}[Jacobson]
+\label{thm:commutativity}
+\index{Jacobson's commutativity theorem}
+	Let $R$ be a ring such that 
+	for each $x\in R$ there exists $n(x)\geq2$ such that 
+	$x^{n(x)}=x$. Then $R$ is commutative. 
+\end{theorem}
+
+We shall need the following lemma.
+
+% The structure 
+% of reduced rings is described by the following result:
+
+% \begin{theorem}[Andrnakievich--Ryabukhin]
+% \index{Andrnakievich--Ryabukhin's theorem}
+% 	Let $R$ be a non-zero ring. Then $R$ is reduced if and only if
+% 	$R$ is a subdirect product of domains. 
+% \end{theorem}
+%https://ysharifi.wordpress.com/2010/06/04/about-reduced-rings-2/
+% \begin{proof}
+% 	Supongamos que $R$ es reducido.\framebox{?}
+
+% 	Supongamos ahora que $R$ es producto subdirecto de la familia $\{R_i:i\in I\}$ de dominios. Sea 
+% 	$f\colon R\to \prod_{i\in I}R_i$, $f(x)=(x_i)_{i\in I}$, el morfismo inyectivo. 
+% 	Si $x\in R$ es tal que $x^2=0$ entonces 
+% 	\[
+% 		(0)_{i\in I}=f(0)=f(x^2)=f(x)^2=(x_i^2)_{i\in I}
+% 	\]
+% 	y luego, como cada $R_i$ es un dominio, se concluye que $x_i=0$ para todo
+% 	$i\in I$.
+% \end{proof}
+
+% Let x,y \in R. Suppose that R is a domain. Then R is reduced and if xRy=(0), then xy=0 and thus, since R is a domain, either x=0 or y=0. So R is a prime ring. Now suppose that R is both prime and reduced and xy=0. Then, by Remark 1, yRx=(0) and so, since R is prime, either y=0 or x=0. To prove that every reduced ring is semiprime, suppose that xRx=(0) for some x \in R. Then x^2 \in xRx =(0) and so x=0. \ \Box    
+
+% \begin{lemma}
+% 	\label{lem:reducido}
+% 	Todo idempotente de un anillo reducido es central.
+% \end{lemma}
+
+% \begin{proof}
+% 	Sea $e\in R$ tal que $e^2=e$ y sea $x\in R$. Como
+% 	\[
+% 	(ex-exe)^2=exex-exexe-exex+exexe=0
+% 	\]
+% 	y el anillo $R$ es reducido, $ex=exe$. 
+% 	Similarmente la igualdad 
+% 	$(xe-exe)^2=0$ implica que $xe=exe$. Luego $ex=exe=xe$ para todo $x\in R$.
+% \end{proof}
+
+
+% \begin{proposition}
+% 	Sea $R$ un anillo tal que $x^3=x$ para todo $x\in R$. Entonces $R$ es
+% 	conmutativo.
+% \end{proposition}
+
+% \begin{proof}
+% 	El anillo $R$ es reducido pues si $x^2=0$ entonces $x=x^3=0$.  Como en $R$
+% 	todo cuadrado es idempotente (pues $x^2=x^4=(x^2)^2$ para todo $x\in R$),
+% 	el lema~\ref{lem:reducido} implica que todo cuadrado es central. 
+% 	Si $x\in R$, entonces 
+% 	$2x=(x^2+x)^2-2x^2$ 
+% 	es central. Como además 
+% 	\[
+% 		1+x=(1+x)^3=1+3x+3x^2+x,
+% 	\]
+% 	se tiene que $3x=-3x^2$ es un elemento central. Luego $x=3x-2x$ es central.
+% \end{proof}
+
+
+
+% \begin{proposition}
+% 	Sea $R$ un anillo tal que $x^4=x$ para todo $x\in R$. Entonces $R$ es conmutativo.
+% \end{proposition}
+
+% \begin{proof}
+% 	El anillo $R$ es reducido pues si $x^2=0$ entonces $x=x^4=0$.  Como
+% 	$x=x^4=(-x)^4=-x$ para todo $x\in R$, el anillo $R$ tiene característica
+% 	dos. Todo elemento de la forma $z^2+z$ es idempotente pues
+% 	$(z^2+z)^2=z^4+2z^3+z^2=z^2+z$. Luego, por el 
+% 	lema~\ref{lem:reducido}, todo elemento de la forma $z^2+z$ es central. Si $x,y\in R$, entonces 
+% 	\[
+% 		x^2y+yx^2=(x^2+y)^2-(x^2+y)-(x^2+x)-(y^2+y)
+% 	\]
+% 	es central. Como entonces $x^2(x^2y+yx^2)=(x^2y+yx^2)x^2$, se concluye que $xy=yx$.
+% \end{proof}
+
+% Parece difícil poder extender los resultados anteriores a otros exponentes. Antes 
+% de enunciar y demostrar un teorema de Jacobson que generaliza los resultados mencionados, necesitamos
+% dos lemas:
+
+\begin{lemma}
+	\label{lem:k_finito}
+	Let $K$ be a finite field of characteristic $p>0$. There exists 
+	$n\in\Z_{>0}$ such that $|K|=p^n$ and $x^{p^n}=x$ for all $x\in K$. Moreover, 
+	if $K\setminus\{0\}=\{x_1,\dots,x_{p^n-1}\}$, then 
+	$X^{p^n}-X=(X-x_1)\cdots(X-x_{p^n-1})X$. 
+\end{lemma}
+
+\begin{proof}
+	The field $K$ is a $(\Z/p)$-vector space. If $\dim_{\Z/p} K=n$, then 
+	$|K|=p^n$. In particular, $K\setminus\{0\}$ is an abelian
+	group of order $p^{n}-1$ and hence, by Lagrange's theorem, 
+	$x^{p^n-1}=1$ for all $x\in K\setminus\{0\}$. Thus $x^{p^n}=x$ for all $x\in K$
+	and hence every $x\in K$ is a root of the polynomial 
+	$X^{p^n}-X$ of degree $p^n$. 
+\end{proof}
+
+Let $R$ be a ring. For each $r\in R$ the map $\operatorname{ad}{r}\colon
+R\to R$, $x\mapsto rx-xr$, is a derivation. This means that if $\delta=\operatorname{ad}r$, then
+$\delta(xy)=\delta(x)y+x\delta(y)$ for all $x,y\in R$. 
+By induction one proves that 
+\begin{equation}
+	\label{eq:Leibniz}
+	(\operatorname{ad}{r})^n(x)=\sum_{k=0}^n(-1)^k\binom{n}{k}r^{n-k}xr^k
+\end{equation}
+for all $x\in R$ and $n\in\Z_{>0}$. If $p$ 
+is a prime number, 
+$p$ divides $\binom{p}{k}$ for all $k\in\{1,\dots,p-1\}$. This fact
+is needed to solve the following exercise:
+
+\begin{exercise}
+    Let $p$ be a prime number and $R$ be a ring of characteristic $p$. 
+    Prove that $(\operatorname{ad}{r})^{p^n}=\operatorname{ad}{r^{p^n}}$ for all $r\in R$ and $n\geq1$. 
+\end{exercise}
+
+% \begin{lemma}
+% 	\label{lem:Jacobson}
+% 	Sean $p$ un primo, 
+% 	$R$ un anillo de característica $p$ y $r\in R$. 
+% 	Entonces $(\operatorname{ad}{r})^{p^n}=\operatorname{ad}{r^{p^n}}$. 
+% \end{lemma}
+
+% \begin{proof}
+% 	Procederemos por inducción en $n$. Supongamos que $n=1$. Si $k\in\{1,\dots,p-1\}$, entonces 
+% 	$p$ no divide a $k!(p-k)!$ y luego $p$ divide a $\binom{p}{k}$. La igualdad~\eqref{eq:Leibniz} se
+% 	transforma entonces en\dots
+% \end{proof}
+
+Now we are ready to prove Jacobson's commutativity theorem. 
+
+\begin{proof}[Proof of Theorem \ref{thm:commutativity}]
+    We divide the proof into several steps and claims. We may assume that 
+    $R$ is non-zero. 
+    
+    \begin{claim}
+        $J(R)=\{0\}$. 
+    \end{claim}
+    
+    Let $x\in J(R)$ and $n=n(x)$. Since $-x^{n-1}\in J(R)$, 
+    there exists $y\in R$ such that $-x^{n-1}\circ y=-x^{n-1}+y-x^{n-1}y=0$. Thus
+    \[
+    -x^{n-1}+y=x^{n-1}y\implies
+    -x+xy=x(-x^{n-1}+y)=x^ny=xy.
+    \]
+    This implies that $x=0$.
+    
+    \begin{claim}
+        Without loss of generality, we may assume that $R$ is primitive. 
+    \end{claim}
+	
+	Let $\{P_i:i\in I\}$ be the collection of primitive ideals of $R$. 
+	The map 
+	$R\to \prod_{i\in I}R/P_i$, $r\mapsto (r+P_i)_{i\in I}$, 
+	is an injective homomorphism, since
+	its kernel is 
+	\[
+	\bigcap_{i\in I} P_i=J(R)=\{0\}.
+	\]
+	Note that
+	$R$ is commutative if each $R/P_i$ is commutative.        Moreover, 
+	each $R/P_i$ 
+	satisfies the assumption, that is 
+	$(x+P_i)^{n(x)}=x^{n(x)}+P_i=x+P_i$,  
+	and is a primitive ring. 
+	
+    \begin{claim}
+        $R$ is a division ring. 
+    \end{claim}
+
+    By Jacobson's density theorem,
+    there exists a division ring $D$ and 
+	a $D$-vector space $V$ such that
+	$R$ is dense in $\operatorname{End}_D(V)$.
+    We claim that $\dim_DV=1$. If $\dim_DV\geq 2$, 
+    let $\{v_1,v_2\}\subseteq V$ be a linearly independent set. Then
+    there exists $f\in R$ such that $f(v_1)=v_2$ and $f(v_2)=0$. This implies
+    that $f^{k}(v_1)=0$ for all $k\geq 2$ and $f(v_1)\ne 0$. This contradicts
+    the fact that $f^{n}=f$ for $n=n(f)$. Thus $R\simeq D^{\op}$, 
+    a division ring. 
+    
+    \begin{claim}
+        $R$ has positive characteristic. 
+    \end{claim}
+
+    Since $R$ is a division ring, $2=1+1\in R$. There exists $n\geq2$ 
+    such that $2^n=2$. In particular, 
+    $2(2^{n-1}-1)=0$. This implies the claim. 
+    
+    \begin{claim}
+        Every non-zero subring of $R$ is a division ring. 
+    \end{claim}
+    
+    Let $S\subseteq R$ be a non-zero subring of $R$. If $x\in S\setminus\{0\}$, 
+    then 
+    $x^{n(x)}=x$. Thus 
+	\[ 
+	1=x^{n(x)-1}\in S.
+	\] 
+	In particular, 
+    $x^{-1}=x^{n(x)-2}\in S$.
+    
+    \begin{claim}
+        $R$ is commutative.
+    \end{claim}
+    
+    Let us assume that $R$ is not commutative. Let $x\in R\setminus Z(R)$. 
+    Since $R$ has positive characteristic, there exists $m>0$ such that 
+    $mx=0$. Moreover, since $R$ is a division ring and 
+    $x^{n(x)}=x$, it follows that $x^{n(x)-1}=1$. These facts imply that
+    the subring $K$ of $R$ generated by
+    $x$ is finite. By Wedderburn's theorem, $K$ is 
+    a finite field. 
+    Thus 
+    $|K|=p^k$ for some prime number $p$ and some $k>0$ and 
+    \[
+    x^{p^k}=x.
+    \]
+    Note that $R$ is a $K$-vector space
+    and $\delta=\operatorname{ad} x\colon R\to R$, $y\mapsto xy-yx$, is a $K$-linear map. Moreover, 
+    by the exercise, 
+    \[
+    \delta^{p^k}=(\operatorname{ad} x)^{p^k}=\operatorname{ad} \left(x^{p^k}\right)=\operatorname{ad} x=\delta
+    \]
+    and 
+    \begin{equation}
+        \label{eq:delta}
+        \delta(\delta-x_1\id)\cdots (\delta-x_{p^{k}-1}\id)=0
+    \end{equation}
+    if $K=\{0,x_1,\dots,x_{p^k-1}\}$. Since $x$ is not central, $\delta\ne0$. Since the
+factors in~\eqref{eq:delta} commute, the product
+$$
+(\delta-x_1\id)\cdots(\delta-x_{p^k-1}\id)
+$$
+vanishes on $\delta(R)\ne\{0\}$. Thus one of these
+factors is not injective. Hence there exists
+$y\in R\setminus\{0\}$ such that
+\[
+x_iy=\delta(y)=xy-yx
+\]
+for some $i$.
+	Let $R_0$ be the subring of $R$ generated by $x$ and $y$. 
+    Since $xy-yx=\delta(y)\ne 0$, the ring $R_0$ is a 
+    non-commutative division ring. Note that 
+    $yx=(x-x_i)y\in Ky$, as $x\in K$ and $x_i\in K$. By induction one proves
+    that $yx^j\in Ky$ for all $j\geq 1$ and hence
+    $y^iK\subseteq Ky^i$ for
+    all $i\geq1$. Since $y^{n(y)-1}=1$, this implies that 
+	\[
+    K+Ky+\cdots+Ky^{n(y)-2}\subseteq R
+    \]
+    is a subring. It follows that $K+Ky+\cdots+Ky^{n(y)-2}=R_0$, 
+    as it is a subring of $R$ included in $R_0$ 
+    that contains $x$ and $y$. Since 
+    $R_0$ is a finite division ring, it is a field 
+    by Wedderburn's theorem, a contradiction since
+    it is non-commutative.
+\end{proof}
+
+There are elementary proofs of Jacobson's commutativity theorem.
+See for example \cite{MR347890}. 
+
+\subsection*{Acknowledgments}
+
+In preparing this note, I made extensive use of
+Yaghoub Sharifi's excellent
+\href{https://ysharifi.wordpress.com}{blog}.
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}
