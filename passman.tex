@@ -1,0 +1,797 @@
+\documentclass[12pt]{amsproc}
+\usepackage{mynotes}
+
+\renewcommand{\course}{Passman's theorem}
+
+\title{\course}
+\author{Leandro Vendramin -- Vrije Universiteit Brussel}
+\thanks{This version was compiled on \today\ at \currenttime.
+Please send comments and corrections to
+\href{mailto:Leandro.Vendramin@vub.be}{Leandro.Vendramin@vub.be}.
+}
+
+\begin{document}
+
+\begin{abstract}
+We prove that the group algebra of a torsion-free
+group is a domain if and only if it is reduced.
+We also characterize prime and artinian group
+algebras.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $K$ be a field and $G$ be a torsion-free group.
+Suppose that $K[G]$ has zero divisors. Can we find
+a non-zero element $\alpha\in K[G]$ such that
+$\alpha^2=0$?
+A theorem of Passman implies that the answer is
+affirmative. We will use this result to study the
+relationship between several questions on group
+algebras, two of which already appeared in Higman's
+doctoral thesis in 1940, see~\cite{MR4334981}.
+We will also prove two theorems of Connell that
+characterize prime and artinian group algebras.
+
+\section{Passman's theorem}
+
+\index{Trivial units in group algebras}
+Let $K$ be a field and $G$ be a group. A unit $u\in K[G]$ is said
+to be \emph{trivial} if $u=\lambda g$ for some $\lambda\in K\setminus\{0\}$ and
+$g\in G$.
+
+\begin{exercise}
+\label{xca:non_trivial:C2andC5}
+        Prove that $\C[C_2]$ and $\C[C_5]$ have non-trivial units.
+\end{exercise}
+
+The following question is usually attributed to Kaplansky.
+
+\begin{question}[Units in group algebras]
+        \label{question:units}
+        Let $K$ be a field and $G$ be a torsion-free group. Is it true that all
+        units of $K[G]$ are
+        trivial?
+\end{question}
+
+Question \ref{question:units} was negatively answered by Gardam~\cite{MR4334981}.
+
+% \begin{graybox}
+%   \project
+%   \begin{theorem}[Gardam]
+%     \label{thm:Gardam_char2}
+%     \index{Gardam's theorem}
+%     Let $\F_2$ be the field of two elements. Consider the elements
+%     $x=a^2$, $y=b^2$ and $z=(ab)^2$ of $P$ and let
+%     \begin{align*}
+%         &p=(1+x)(1+y)(1+z^{-1}),
+%         &&q = x^{-1}y^{-1}+x+y^{-1}z+z,\\
+%         &r = 1+x+y^{-1}z+xyz,
+%         &&s=1+(x+x^{-1}+y+y^{-1})z^{-1}.
+%     \end{align*}
+%     Then $u=p+qa+rb+sab$ is a non-trivial unit in $\F_2[P]$.
+%   \end{theorem}
+
+%   \begin{proof}
+%     See \cite{MR4334981}.
+%   \end{proof}
+%   % Also for F_p and cyclotomics. 
+% \end{graybox}
+
+\begin{definition}
+\index{Ring!reduced}
+A ring $R$ is \emph{reduced} if for all $r\in R$ such that 
+$r^2=0$ one has $r=0$.
+\end{definition}
+
+Integral domains and Boolean rings are reduced. The ring $\Z/8$ of integers
+modulo eight 
+and $M_2(\R)$ are not reduced. 
+
+\begin{example}
+    The ring over the abelian group $\Z^n$ with multiplication  \[
+    (a_1,\dots,a_n)(b_1,\dots,b_n)=(a_1b_1,\dots,a_nb_n)\]
+    is reduced. 
+\end{example}
+
+The structure of 
+reduced rings is described by the 
+Andrunakevic--Rjabuhin theorem. It states
+that a ring is reduced if and only if
+it is a subdirect product of domains. See
+\cite[3.20.5]{MR2015465} for a proof. 
+
+\begin{question}[Reduced group algebras]
+	\label{question:reduced}
+	Let $K$ be a field and $G$ be a torsion-free group. Is it true that 
+	$K[G]$ is reduced? 
+\end{question}
+
+Recall that if $R$ is a unitary ring, one proves that 
+the Jacobson radical $J(R)$ is 
+the set of elements $x$ such that
+$1+\sum_{i=1}^n r_ixs_i$ is invertible 
+for all $n$ and all $r_i,s_i\in R$.
+
+\begin{question}[Semiprimitive group algebras]
+	\label{question:J}
+	Let $K$ be a field and $G$ be a torsion-free group. Is it true that 
+	$J(K[G])=\{0\}$?
+\end{question}
+
+\index{Idempotent}
+Recall that an element $e$ of a ring is said to be \emph{idempotent} 
+if $e^2=e$. Examples of idempotents are $0$ and $1$ and 
+these are known as the \emph{trivial idempotents}. 
+
+\begin{question}[Idempotents in group algebras]
+	\label{question:idempotente}
+Let $K$ be a field and $G$ be a torsion-free group.
+If $\alpha\in K[G]$ is an idempotent, is it true
+that $\alpha\in\{0,1\}$?
+\end{question}
+
+\begin{exercise}
+	Prove that if $K[G]$ has no zero-divisors and $\alpha\in K[G]$ is an
+	idempotent, then $\alpha\in\{0,1\}$.
+\end{exercise}
+
+\begin{exercise}
+    Let $K$ be a field of characteristic two. 
+	Prove that $K[C_4]$ contains non-trivial zero divisors and every
+	idempotent of $K[C_4]$ is trivial. What happens if the characteristic of $K$ is not two?
+\end{exercise}
+
+For completeness, let us 
+recall the following important question. 
+%restate Conjecture~\ref{conjecture:zero} as follows:
+
+\begin{question}[Zero divisors in group algebras]
+    \label{question:zero}
+ 	Let $K$ be a field and 
+  $G$ be a torsion-free group. Is it true that 
+ 	$K[G]$ is a domain?
+\end{question}
+
+Our goal is to prove
+the following implications:
+\[
+\ref{question:J}\Longleftarrow\ref{question:units}
+\Longrightarrow\ref{question:reduced}
+\Longleftrightarrow\ref{question:zero}
+\]
+
+We first prove that an affirmative solution to Question~\ref{question:units} 
+yields a solution to Question~\ref{question:reduced}. 
+
+\begin{theorem}
+\label{thm:units=>reduced}
+    Let $K$ be a field of characteristic $\ne2$ 
+	and $G$ be a non-trivial group. Assume that $K[G]$ has only trivial units.
+	Then $K[G]$ is reduced. 
+\end{theorem}
+
+\begin{proof}
+	Let $\alpha\in K[G]$ be such that $\alpha^2=0$. We claim that 
+	$\alpha=0$. Since $\alpha^2=0$, 
+	\[
+	(1-\alpha)(1+\alpha)=(1+\alpha)(1-\alpha)=1. 
+	\]
+	It follows that $1-\alpha$ is a unit of $K[G]$. Since units of $K[G]$ are 
+	trivial, there exist $\lambda\in K\setminus\{0\}$ and $g\in G$ such that 
+	$1-\alpha=\lambda g$. We claim that $g=1$. If not, 
+	\[
+		0=\alpha^2=(1-\lambda g)^2=1-2\lambda g+\lambda^2g^2,
+	\]
+	a contradiction. Therefore $g=1$ and hence $\alpha=1-\lambda\in K$. Since
+	$K$ is a field, one concludes that $\alpha=0$.
+\end{proof}
+
+\begin{exercise}
+Prove that the theorem holds in characteristic two
+if $G$ has no elements of order two. What happens
+if $K=\F_2$ and $G=C_2$?
+\end{exercise}
+
+We now prove that an affirmative solution to Question~\ref{question:units} 
+also yields a solution to Question~\ref{question:J}. 
+
+\begin{theorem}
+	Let $K$ be a field and $G$ be a non-trivial group. Assume that $K[G]$ has only trivial units. 
+	If $|K|>2$ or $|G|>2$, then $J(K[G])=\{0\}$.
+\end{theorem}
+
+\begin{proof}
+	Let $\alpha\in J(K[G])$. There exist $\lambda\in K\setminus\{0\}$ and $g\in
+	G$ such that $1-\alpha=\lambda g$. We claim that $g=1$. Assume $g\ne 1$. 
+	If $|K|\geq3$,
+	then there exists $\mu\in K\setminus\{0,1\}$ such that
+	\[
+		1-\alpha\mu=1-\mu+\lambda\mu g 
+	\]
+	is a non-trivial unit, a contradiction.
+	If $|G|\geq3$, there exists $h\in G\setminus\{1,g^{-1}\}$ such that
+	\[
+        1-\alpha h=1-h+\lambda gh
+    \]
+    is a non-trivial unit, a contradiction.  Thus
+	$g=1$ and hence $\alpha=1-\lambda\in K$. Therefore $1+\alpha h$ is a
+	trivial unit for all $h\ne 1$ and hence 	$\alpha=0$.
+\end{proof}
+
+\begin{exercise}
+	Prove that if $G=\langle g\rangle\simeq\Z/2$, then 
+	$J(\F_2[G])=\{0,g-1\}\ne\{0\}$. 
+\end{exercise}
+
+
+We now want to prove that an affirmative answer to 
+Question~\ref{question:reduced} yields an affirmative answer to Question~\ref{question:zero}. We first need some preliminaries. 
+
+For a group $G$ we consider
+\[
+        \Delta(G)=\{g\in G:(G:C_G(g))<\infty\}.
+\]
+
+\begin{proposition}
+    If $G$ is a group, then $\Delta(G)$
+    is a characteristic subgroup of $G$.
+\end{proposition}
+
+\begin{proof}
+        We first prove that $\Delta(G)$ is a subgroup of $G$. If $x,y\in\Delta(G)$
+        and $g\in G$, then 
+        \[
+        g(xy^{-1})g^{-1}=(gxg^{-1})(gyg^{-1})^{-1}.
+        \]
+		Since $x$ and $y$ have finitely many conjugates,
+		so does $xy^{-1}$.
+        Moreover,
+        $1\in\Delta(G)$. Let us show now that $\Delta(G)$ is characteristic in $G$. If
+        $f\in\Aut(G)$ and $x\in\Delta(G)$, then, since
+        \[
+        f(gxg^{-1})=f(g)f(x)f(g)^{-1},
+        \]
+        it follows that $f(x)\in\Delta(G)$.
+\end{proof}
+
+\begin{exercise}
+    Prove that $\Delta(\Delta(G))=\Delta(G)$.
+\end{exercise}
+
+\begin{exercise}
+        Prove that if $G=\langle r,s:s^2=1,srs=r^{-1}\rangle$ is the
+        infinite dihedral group, then $\Delta(G)=\langle r\rangle$.
+\end{exercise}
+
+The following exercise uses the transfer map and
+is needed 
+in Proposition \ref{pro:FCabeliano}. 
+
+\begin{exercise}
+        \label{xca:center}
+        If $G$ is a group such that $Z(G)$ has finite index $n$, then
+        $(gh)^n=g^nh^n$ for all $g,h\in G$.
+\end{exercise}
+
+\begin{proposition}
+	\label{pro:FCabeliano}
+	If $G$ is a torsion-free group such 
+	that $\Delta(G)=G$, then $G$ is abelian.
+\end{proposition}
+
+\begin{proof}
+	Let $x,y\in G=\Delta(G)$ and $S=\langle x,y\rangle$. The group $Z(S)=C_S(x)\cap C_S(y)$ has 
+	finite index, say $n$, in $S$. By Exercise~\ref{xca:center}, 
+	the map $S\to Z(S)$, $s\mapsto s^n$, is a group homomorphism. Thus  
+	\[
+		[x,y]^n=(xyx^{-1}y^{-1})^n=x^ny^nx^{-n}y^{-n}=1
+	\]
+	as $x^n\in Z(S)$. Since $G$ is torsion-free, $[x,y]=1$.
+\end{proof}
+
+\begin{lemma}[Neumann]
+	\index{Neumann's!lemma}
+	\label{lem:Neumann}
+	Let $H_1,\dots,H_m$ be subgroups of $G$. 
+	Assume there are finitely many elements
+	$a_{ij}\in G$, $1\leq i\leq m$, $1\leq j\leq n$, such that 
+	\[
+		G=\bigcup_{i=1}^m\bigcup_{j=1}^n H_ia_{ij}.
+	\]
+	Then some $H_i$ has finite index in $G$.
+\end{lemma}
+
+\begin{proof}
+	We proceed by induction on $m$. The case $m=1$ is trivial. 
+	Let us assume that $m\geq2$. If $(G:H_1)=\infty$, there exists $b\in G$
+	such that 
+	\[
+		H_1b\cap\left(
+	\bigcup_{j=1}^nH_1a_{1j}\right)=\emptyset.
+	\]
+	Since $H_1b\subseteq\bigcup_{i=2}^m\bigcup_{j=1}^n H_ia_{ij}$, 
+	it follows that for each $k\in\{1,\dots,n\}$ 
+	\[
+		H_1a_{1k}\subseteq \bigcup_{i=2}^m\bigcup_{j=1}^n H_ia_{ij}b^{-1}a_{1k}.
+	\]
+	Hence $G$ can be covered by finitely many cosets of $H_2,\dots,H_m$. By the inductive hypothesis, 
+	some of these $H_j$ has finite index in $G$.
+\end{proof}
+
+We now consider a projection operator of group algebras. If $G$ 
+is a group and $H$ is a subgroup of $G$, let 
+\[
+	\pi_H\colon K[G]\to K[H],\quad
+	\pi_H\left(\sum_{g\in G}\lambda_gg\right)=\sum_{g\in H}\lambda_gg.
+\]
+
+If $R$ and $S$ are rings, a $(R,S)$-bimodule is an abelian group
+$M$ that is both a left $R$-module and a right $S$-module 
+and the compatibility condition 
+\[
+(rm)s = r(ms)
+\]
+holds for all $r\in R$, $s\in S$ and $m\in M$.
+
+\begin{exercise}
+	Let $G$ be a group and $H$ be a subgroup of $G$. Prove that
+	$\pi_H$ is a $(K[H],K[H])$-bimodule homomorphism
+	with usual left and right multiplications,
+	\[
+		\pi_H(\beta\alpha\gamma)=\beta\pi_H(\alpha)\gamma
+	\]
+	for all $\alpha\in K[G]$ and $\beta,\gamma\in K[H]$.
+\end{exercise}
+
+%\begin{proof}
+%	Supongamos que $\alpha=\sum_{g\in G}\lambda_gg=\alpha_1+\alpha_2$, donde
+%	$\alpha_1=\sum_{g\not\in H}\lambda_gg$ y $\alpha_2=\sum_{g\in
+%	H}\lambda_gg=\pi_H(\alpha)$. Entonces
+%	$\beta\alpha\gamma=\beta\alpha_1\gamma+\beta\alpha_2\gamma$, donde
+%	$\beta\alpha_1\gamma\not\in K[H]$ y $\beta\alpha_2\gamma\in K[H]$.
+%\end{proof}
+
+\begin{lemma}
+	\label{lem:escritura}
+	Let $X$ be a left transversal of $H$ in $G$. Every $\alpha\in K[G]$ can be written
+	uniquely as 
+	\[
+	\alpha=\sum_{x\in X}x\alpha_x,
+	\]
+	where $\alpha_x=\pi_H(x^{-1}\alpha)\in K[H]$.
+\end{lemma}
+
+\begin{proof}
+	Let $\alpha\in K[G]$. Since $\supp\alpha$ is finite, $\supp\alpha$ is contained 
+    in finitely many cosets of $H$, say $x_1H,\dots,x_nH$, where each 
+	$x_j$ belongs to $X$. Write $\alpha=\alpha_1+\cdots+\alpha_n$,
+	where $\alpha_i=\sum_{g\in x_iH}\lambda_gg$. If $g\in x_iH$, then 
+	$x_i^{-1}g\in H$ and hence 
+	\[
+		\alpha=\sum_{i=1}^n x_i(x_i^{-1}\alpha_i)=\sum_{x\in X}x\alpha_x
+	\]
+	with $\alpha_x\in K[H]$ for all $x\in X$. For the uniqueness, note that 
+	for each  $x\in X$ the previous exercise implies that  
+	\[
+		\pi_H(x^{-1}\alpha)
+		=\pi_H\left(\sum_{y\in X}x^{-1}y\alpha_y\right)
+		=\sum_{y\in X}\pi_H(x^{-1}y)\alpha_y=\alpha_x, 
+	\]
+	as  
+	\[
+		\pi_H(x^{-1}y)=\begin{cases}
+		1 & \text{if $x=y$},\\
+		0 & \text{if $x\ne y$}.
+	\end{cases}\qedhere 
+	\]
+\end{proof}
+
+\begin{lemma}
+	\label{lem:ideal_pi}
+	Let $G$ be a group and $H$ be a subgroup of $G$. If $I$ is a non-zero 
+	left ideal
+	of $K[G]$, then  $\pi_H(I)\ne\{0\}$.
+\end{lemma}
+
+\begin{proof}
+	Let $X$ be a left transversal of $H$ in $G$ and $\alpha\in I\setminus\{0\}$. By Lemma
+	\ref{lem:escritura} we can write $\alpha=\sum_{x\in
+	X}x\alpha_x$ with $\alpha_x=\pi_H(x^{-1}\alpha)\in K[H]$ for all $x\in X$.
+	Since $\alpha\ne0$, there exists $y\in X$ such that $0\ne
+	\alpha_y=\pi_H(y^{-1}\alpha)\in\pi_H(I)$ ($y^{-1}\alpha\in I$ since $I$ is 
+    a left ideal).
+\end{proof}
+
+Lemma \ref{lem:ideal_pi} 
+can also be proved directly, without using Lemma~\ref{lem:escritura}. The proof goes as follows: if $\alpha\ne 0$, then by taking $g$ in the
+support of $\alpha$, $\pi_H (g^{-1}\alpha)\ne0$. 
+
+\begin{exercise}
+	Let $G$ be a group, $H$ be a subgroup of $G$ and $\alpha\in K[H]$. The following statements hold:
+	\begin{enumerate}
+		\item $\alpha$ is invertible in $K[H]$ if and only if $\alpha$ is
+			invertible in $K[G]$.
+		\item $\alpha$ is a zero divisor of $K[H]$ if and only if $\alpha$ is  
+			a zero divisor of $K[G]$.
+	\end{enumerate}
+\end{exercise}
+
+% \begin{sol}
+% 	If $\alpha$ is invertible in $K[G]$, there exists $\beta\in K[G]$ such that 
+% 	$\alpha\beta=\beta\alpha=1$. Apply $\pi_H$ and use that $\pi_H$ 
+% 	is a $(K[H],K[H])$-bimodule homomorphism to obtain  
+% 	\[
+% 		\alpha\pi_H(\beta)=\pi_H(\alpha\beta)=\pi_H(1)=1=\pi_H(1)=\pi_H(\beta\alpha)=\pi_H(\beta)\alpha.
+% 	\]
+	
+% 	Assume now that $\alpha\beta=0$ for some $\beta\in K[G]\setminus\{0\}$. Let $g\in G$
+% 	be such that $1\in\supp(\beta g)$. Since $\alpha(\beta g)=0$, 
+% 	\[
+% 		0=\pi_H(0)=\pi_H(\alpha(\beta g))=\alpha\pi_H(\beta g),
+% 	\]
+% 	where $\pi_H(\beta g)\in K[H]\setminus\{0\}$, as $1\in\supp(\beta g)$. 
+% \end{sol}
+
+\begin{lemma}[Passman]
+	\index{Passman's!lemma}
+	\label{lem:Passman}
+	Let $G$ be a group and $\gamma_1,\gamma_2\in K[G]$ be such that 
+  \[ 
+    \gamma_1K[G]\gamma_2=\{0\}.
+  \]
+	Then $\pi_{\Delta(G)}(\gamma_1)\pi_{\Delta(G)}(\gamma_2)=0$.
+\end{lemma}
+
+\begin{proof}
+	It is enough to show that $\pi_{\Delta(G)}(\gamma_1)\gamma_2=0$, 
+	as in this case
+	\[
+		0=\pi_{\Delta(G)}(\pi_{\Delta(G)}(\gamma_1)\gamma_2)=\pi_{\Delta(G)}(\gamma_1)\pi_{\Delta(G)}(\gamma_2).
+	\]
+	Write $\gamma_1=\alpha_1+\beta_1$, where 
+	\begin{align*}
+		&\alpha_1=a_1u_1+\cdots+a_ru_r, && u_1,\dots,u_r\in\Delta(G),\\
+		&\beta_1=b_1v_1+\cdots+b_sv_s, && v_1,\dots,v_s\not\in\Delta(G),\\
+		&\gamma_2=c_1w_1+\cdots+c_tw_t,&& w_1,\dots,w_t\in G.
+	\end{align*}
+	The subgroup $C=\bigcap_{i=1}^rC_G(u_i)$ has finite index in $G$.
+	Assume that 
+	\[
+		0\ne \pi_{\Delta(G)}(\gamma_1)\gamma_2=\alpha_1\gamma_2. 
+	\]
+	Let $g\in\supp(\alpha_1\gamma_2)$. 
+	If $v_i$ is a conjugate in $G$ of some 
+	$gw_j^{-1}$, let $g_{ij}\in G$ be such that
+	$g_{ij}^{-1}v_ig_{ij}=gw_j^{-1}$. If $v_i$ and $gw_j^{-1}$ 
+	are not conjugate, 
+	we take $g_{ij}=1$. 
+
+	For every $x\in C$ it follows that
+	$\alpha_1\gamma_2=(x^{-1}\alpha_1x)\gamma_2$. Since  
+	\[
+		x^{-1}\gamma_1x\gamma_2\in x^{-1}\gamma_1K[G]\gamma_2=\{0\},
+	\]
+	it follows that
+	\begin{align*}
+		(a_1u_1+\cdots+a_ru_r)\gamma_2&=
+		\alpha_1\gamma_2=x^{-1}\alpha_1x\gamma_2=-x^{-1}\beta_1x\gamma_2\\
+		&=-x^{-1}(b_1v_1+\cdots+b_sv_s)x(c_1w_1+\cdots+c_tw_t).
+	\end{align*}
+	Now $g\in\supp(\alpha_1\gamma_2)$ implies that there exist $i,j$ such that
+	$g=x^{-1}v_ixw_j$.
+	Thus $v_i$ and $gw_j^{-1}$ are conjugate and hence
+	$x^{-1}v_ix=gw_j^{-1}=g_{ij}^{-1}v_ig_{ij}$, that is
+	$x\in C_G(v_i)g_{ij}$. This proves that 
+	\[
+		C\subseteq\bigcup_{i,j}C_G(v_i)g_{ij}. 
+	\]
+	Since $C$ has finite index in $G$, it follows that 
+	$G$ can be covered by finitely many cosets of 
+	the $C_G(v_i)$. Every $v_i\not\in\Delta(G)$, so 
+	each $C_G(v_i)$ has infinite index in $G$, a contradiction 
+	to Neumann's lemma.
+\end{proof}
+
+
+\begin{exercise}
+    Let $K$ be a field and $G$ be a torsion-free abelian group. Prove that 
+    $K[G]$ has no zero divisors. 
+\end{exercise}
+
+
+\begin{theorem}[Passman]
+\index{Passman's!theorem}
+\label{thm:Passman}
+	Let $K$ be a field and $G$ be a torsion-free group. If 
+	$K[G]$ is reduced, then $K[G]$ is a domain.
+\end{theorem}
+
+\begin{proof}
+	Assume that $K[G]$ is not a domain. Let $\gamma_1,\gamma_2\in K[G]\setminus\{0\}$
+	be such that $\gamma_2\gamma_1=0$. If $\alpha\in K[G]$, then
+	\[
+		(\gamma_1\alpha\gamma_2)^2=\gamma_1\alpha\gamma_2\gamma_1\alpha\gamma_2=0
+	\]
+	and thus $\gamma_1\alpha\gamma_2=0$, as $K[G]$ is reduced. In particular, 
+	$\gamma_1K[G]\gamma_2=\{0\}$. Let $I$ be the left ideal of $K[G]$ generated 
+	by $\gamma_2$. Since $I\ne\{0\}$, it follows
+	from Lemma~\ref{lem:ideal_pi} that 
+	$\pi_{\Delta(G)}(I)\ne\{0\}$. Hence 
+	$\pi_{\Delta(G)}(\beta\gamma_2)\ne 0$ for some $\beta\in K[G]$. 
+	Moreover, taking $g\in\supp(\gamma_1)$ and
+	$\alpha=g^{-1}$, it follows that
+	$\pi_{\Delta(G)}(\gamma_1\alpha)\ne0$.
+	% Similarly, 
+	% $\pi_{\Delta(G)}(\gamma_1\alpha)\ne\{ 0\}$ for some $\alpha\in K[G]$. 
+	Since 
+	\[
+		\gamma_1\alpha K[G]\beta\gamma_2\subseteq \gamma_1 K[G]\gamma_2=\{0\},
+	\]
+    it follows that $\pi_{\Delta(G)}(\gamma_1\alpha)\pi_{\Delta(G)}(\beta\gamma_2)=0$
+    by Passman's lemma. 
+	Hence $K[\Delta(G)]$ has zero divisors, a contradiction,
+	since $\Delta(G)$ is torsion-free and abelian by
+	Proposition~\ref{pro:FCabeliano} and the fact that
+	$\Delta(\Delta(G))=\Delta(G)$.
+\end{proof}
+
+
+\section{Two theorems of Connell} 
+\label{section:Connell}
+
+% Connell's theorem gives a full answer to the natural
+% question in the case where $K$ is of characteristic zero. 
+
+%\begin{lemma}
+%	\label{lemma:Dfg}
+%	Sea $H$ un subgrupo finitamente generado de $\Delta(G)$.
+%	\begin{enumerate}
+%		\item $(G:C_G(H))$ es finito.
+%		\item $(H:Z(H))$ es finito.
+%		\item $[H,H]$ es finito.
+%		\item Si $H_0$ es el conjunto de elementos de torsión de $H$, $H_0$ es
+%			un subgrupo normal finito de $H$ y $H/H_0$ es finitamente generado,
+%			abeliano y libre de torsión.
+%	\end{enumerate}
+%\end{lemma}
+%
+%\begin{proof}
+%	Veamos la primera afirmación: Si $H=\langle
+%	h_1,\dots,h_n\rangle\subseteq\Delta(G)$, entonces $(G:C_G(h_i))$ es finito
+%	para todo $i\in\{1,\dots,n\}$. Como $C_G(H)=\cap_{i=1}^nC_G(h_i)$, se
+%	concluye que $(G:C_G(H))$ es finito.
+%
+%	Para demostrar la segunda afirmación basta observar que $Z(H)=H\cap C_G(H)$
+%	y luego $(H:Z(H))\leq(G:C_G(H)<\infty$. % necesito dos lemas
+%
+%	La tercera afirmación es consecuencia de la segunda gracias a un teorema de
+%	Schur.
+%
+%	Por último, demostremos la cuarta afirmación.  El grupo $H/[H,H]$ es
+%	abeliano y finitamente generado y luego, sus elementos de torsión forman un
+%	grupo finito. Como $[H,H]$ es finito, $[H,H]$ es un subgrupo normal de
+%	$H_0$. Vamos a demostrar que la torsión de $H/[H,H]$ es igual a
+%	$H_0/[H,H]$. La inclusión $\supseteq$ es trivial. Veamos entonces que vale
+%	$\subseteq$: so $(x[H,H])^k=1$, entonces $x^k\in[H,H]$. Luego $(x^k)^m=1$ y
+%	luego $x\in H_0$. Tenemos entonces que 
+%	\[
+%		H/[H,H]\simeq\Z^r\times\operatorname{tor}(H/[H,H])\simeq\Z^r\times H_0/[H,H]
+%	\]
+%	y luego $H/H_0$ es finitamente generado, abeliano y libre de torsión.
+%
+%\end{proof}
+%
+%\begin{lemma}
+%	\label{lemma:K[abelian]}
+%	Si $G$ un grupo abeliano finitamente generado y sin torsión, entonces
+%	$K[G]$ es un dominio. 
+%\end{lemma}
+%
+%\begin{proof}
+%	Por el teorema
+%	de estructura de grupos abelianos finitamente generados podemos escribir
+%	$G=\langle x_1\rangle\times\cdots\langle x_n\rangle$, donde
+%	$\langle x_j\rangle\simeq\Z$ para todo $j\in\{1,\dots,n\}$. Todo elemento
+%	de $G$ se escribe unívocamente como $x_1^{m_1}\cdots x_n^{m_n}$ y
+%	luego la función 
+%	\[
+%		\iota\colon K[X_1,\dots,X_n]\to K[G],\quad
+%		X_j\mapsto x_j,
+%	\]
+%	es un
+%	morfismo de anillos inyectivo. Si $\alpha\in K[G]$, entonces existe
+%	$m\in\N$ suficientemente grande tal que $\iota((X_1\cdots X_n)^m)\alpha\in
+%	\iota(K[X_1,\dots,X_n])\simeq K[X_1,\dots,X_n]$. Luego $K[G]\subseteq
+%	K(X_1,\dots,X_n)$ y $K[G]$ es un dominio.
+%\end{proof}
+
+%\begin{lemma}
+%	Si $G$ es un grupo, entonces
+%	$\Delta(G)/\Delta^+(G)$ es abeliano y libre de torsión.
+%%	Valen las siguientes afirmaciones:
+%%	\begin{enumerate}
+%%		%\item $\Delta^+(G)$ está generado por los subgrupos normales finitos de $G$.
+%%		\item 
+%%		\item Si $\Delta^+(G)=1$, entonces $K[\Delta(G)]$ es un dominio.
+%%	\end{enumerate}
+%\end{lemma}
+%
+%\begin{proof}
+%%	Demostremos la primera afirmación. 
+%	Sean $y_1,\dots,y_n\in\Delta(G)$ y sea $L=\langle y_1,\dots,y_n\rangle$.
+%	Como $[L,L]$ es finito por el lema~\ref{lemma:Dfg}, $[L,L]\subseteq\Delta^+(G)$. Luego
+%	$\Delta(G)/\Delta^+(G)$ es abeliano y libre de torsión.
+%%
+%%	Para demostrar la segunda afirmación basta observar que si $\Delta^+(G)=1$
+%%	entonces, por el primer ítem, $\Delta(G)$ es abeliano, finitamente generado
+%%	y libre de torsión. Luego $K[\Delta(G)]$ es un dominio por el
+%%	lema~\ref{lemma:K[abelian]}. 
+%\end{proof}
+
+If $S$ is a finite subset of a group $G$, then we define 
+$\widehat{S}=\sum_{x\in S}x$. 
+
+\begin{lemma}
+	\label{lemma:sumN}
+	Let $N$ be a finite normal subgroup of $G$. Then $\widehat{N}=\sum_{x\in N}x$ is central
+	in $K[G]$ and $\widehat{N}(\widehat{N}-|N|1)=0$.
+\end{lemma}
+
+\begin{proof}
+	Assume that $N=\{n_1,\dots,n_k\}$. Let 
+	$g\in G$. Since $N\to N$, $n\mapsto gng^{-1}$, is bijective, 
+	\[
+		g\widehat{N}g^{-1}=g(n_1+\cdots+n_k)g^{-1}=gn_1g^{-1}+\cdots+gn_kg^{-1}=\widehat{N}.
+	\]
+	Since $nN=N$ if $n\in N$, it follows that $n\widehat{N}=\widehat{N}$. Thus 
+	$\widehat{N}\widehat{N}=\sum_{j=1}^k n_j\widehat{N}=|N|\widehat{N}$.
+\end{proof}
+
+If $G$ is a group, let 
+\begin{align*}
+	&\Delta^+(G)=\{x\in \Delta(G):\text{$x$ has finite order}\}.
+\end{align*}
+
+\begin{exercise}[Dietzmann's theorem]
+        \index{Dietzmann's theorem}
+        \label{xca:Dietzmann}
+        Let $G$ be a group and $X\subseteq G$ be a finite subset of $G$ closed  under
+        conjugation. If there exists $n\geq1$ such that $x^n=1$ for all $x\in X$, then
+        $\langle X\rangle$ is a finite subgroup of $G$.
+\end{exercise}
+
+\begin{proposition}
+	\label{lem:DcharG}
+	If $G$ is a group, then $\Delta^+(G)$ is a characteristic subgroup of $G$.
+\end{proposition}
+
+\begin{proof}
+	Clearly, $1\in\Delta^+(G)$. 
+	Let $x,y\in\Delta^+(G)$ and $H$ be the subgroup of $G$ generated by the set 
+	$C$ formed by all conjugates of $x$ and $y$. If $|x|=n$ and 
+	$|y|=m$, then $c^{nm}=1$ for all $c\in C$. 
+	Since $C$ is finite and closed under conjugation, Dietzmann's theorem (Exercise \ref{xca:Dietzmann})
+	implies that $H$ is finite and hence 
+	$H\subseteq\Delta^+(G)$. In particular, $xy^{-1}\in\Delta^+(G)$. It is now clear
+	that $\Delta^+(G)$ is a characteristic subgroup, as for 
+	every $f\in\Aut(G)$ and $x\in\Delta^+(G)$ it follows that $f(x)\in\Delta^+(G)$. 
+\end{proof}
+
+To prove Connell's theorem we need a lemma. 
+
+\begin{lemma}
+	\label{lem:Connell}
+	Let $G$ be a group and  $x\in\Delta^+(G)$. There exists a finite normal subgroup
+	$H$ of $G$ such that $x\in H$.
+\end{lemma}
+
+\begin{proof}
+	Let $H$ be the subgroup generated by the conjugates of $x$. Since $x$ has finitely many conjugates, 
+	$H$ is finitely generated. Moreover, $H$ is normal in $G$, and it is generated by torsion elements. 
+	All these generators of $H$ have the same order, say $n$. By Dietzmann's theorem (Exercise \ref{xca:Dietzmann}), 
+	$H$ is finite. 
+\end{proof}
+
+\index{Ring!prime}
+Recall that a non-zero ring $R$ is said to be \emph{prime} 
+if for $x,y\in R$ such that $xRy=\{0\}$ it follows that $x=0$ or $y=0$. Prime rings
+are non-commutative analogs of domains. 
+
+\begin{theorem}[Connell]
+	\label{thm:Connell}
+	\index{Connell's theorem!prime group algebras}
+	Let $K$ be a field. Let 
+	$G$ be a group. The following statements are equivalent: 
+	\begin{enumerate}
+		\item $K[G]$ is prime.
+		\item $Z(K[G])$ is prime.
+		\item $G$ does not contain non-trivial finite normal subgroups. 
+		\item $\Delta^+(G)=\{1\}$.
+	\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+	We first prove that $1)\implies2)$. Since $Z(K[G])$ is commutative, we need to prove that 
+	there are no non-trivial zero divisors. Let $\alpha,\beta\in Z(K[G])$ be such that 
+	$\alpha\beta=0$. Let $A=\alpha K[G]$ and $B=\beta K[G]$. Since both $\alpha$ and 
+	$\beta$ are central, both $A$ and $B$ are ideals of $K[G]$. Since $AB=\{0\}$,
+	it follows that either $A=\{0\}$ or $B=\{0\}$, as $K[G]$ is prime by assumption. 
+	Thus either $\alpha=0$ or 
+	$\beta=0$.
+
+	We now prove that $2)\implies3)$. Let $N$ be a normal finite subgroup of $G$. 
+	By Lemma~\ref{lemma:sumN}, $\widehat{N}=\sum_{x\in N}x$ is central in 
+	$K[G]$ and $\widehat{N}(\widehat{N}-|N|1)=0$. Since $\widehat{N}\ne 0$ and $Z(K[G])$ is a domain,
+	$\widehat{N}=|N|1$, that is $N=\{1\}$.
+
+	Let us prove that $3)\implies4)$. Let $x\in\Delta^+(G)$. By Lemma~\ref{lem:Connell},
+	there exists a finite normal subgroup $H$ of $G$ that contains $x$. By assumption, $H$ is trivial. 
+	Hence $x=1$.
+
+	Finally, let us prove that $4)\implies1)$. Let $A$ and $B$ be non-zero ideals of 
+	$K[G]$ such that $AB=\{0\}$. Let $0\ne\alpha\in A$ and 
+	$0\ne \beta\in
+	B$. Choose 
+	$g\in\supp(\alpha)$ and $h\in\supp(\beta)$. Replacing $\alpha$ by $\alpha g^{-1}$ and 
+	$\beta$ by $\beta h^{-1}$, we may assume that 
+	both have non-zero coefficients at the identity, so 
+	\[
+	\pi_{\Delta(G)}(\alpha)\ne 0,\quad \pi_{\Delta(G)}(\beta)\ne 0.
+	\]
+	Since 
+	\[
+	\alpha K[G]\beta\subseteq \alpha B\subseteq AB=\{0\},
+	\]
+	Passman's lemma (see Lemma~\ref{lem:Passman}) 
+	implies that $\pi_{\Delta(G)}(\alpha)\pi_{\Delta(G)}(\beta)=0$.
+	By assumption, $\Delta^+(G)$ is trivial. 
+	Thus $\Delta(G)$ is torsion-free. 
+	As $\Delta(\Delta(G))=\Delta(G)$, it follows from 
+	Proposition~\ref{pro:FCabeliano} that  
+	$\Delta(G)$ is abelian. Therefore 
+	$K[\Delta(G)]$ has no zero divisors, a contradiction.
+\end{proof}
+
+We now need to recall the Hopkins--Levitzky theorem. The theorem
+states that unitary left artinian rings are left noetherian.
+
+\begin{theorem}[Connell]
+\index{Connell's theorem!artinian group algebras}
+	Let $K$ be a field. If $G$ is a group, then 
+	$K[G]$ is left artinian if and only if $G$ is finite.
+\end{theorem}
+
+\begin{proof}
+	If $G$ is finite, $K[G]$ is left artinian, as it is a finite-dimensional algebra.
+	
+	Let us assume that $K[G]$ is left artinian. 
+	If $K[G]$ is prime, then $J(K[G])=\{0\}$, as
+	$J(K[G])$ is nilpotent. By the Artin--Wedderburn
+	theorem, $K[G]$ is simple and hence
+	$G$ is trivial (otherwise, the augmentation ideal
+	is a non-zero proper ideal of $K[G]$).
+
+	Since $K[G]$ is left artinian, it is left noetherian by the Hopkins--Levitzky theorem. Thus $K[G]$
+	admits a composition series. We proceed by induction on the length of this composition series of 
+	$K[G]$. 
+	
+	If the length is one, $\{0\}$ is the only proper left ideal of $K[G]$ and hence the result follows as 
+	$K[G]$ is prime. Assume now that the length is $n>1$, that the result
+	holds for lengths $<n$ and that $K[G]$ is not prime. Then 
+	Connell's theorem implies that $G$ contains a finite non-trivial normal subgroup $H$. 
+	The canonical map $K[G]\to K[G/H]$ is surjective
+and has a non-zero kernel, as $h-1$ belongs to the
+kernel for all $h\in H$. Thus $K[G/H]$ is left
+artinian and has length $<n$.
+	By using the inductive hypothesis, $G/H$
+	is a finite group. Since $H$ is also finite, it follows that $G$ is finite. 
+\end{proof}
+
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}
