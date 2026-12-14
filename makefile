@@ -20,6 +20,7 @@ $(PDFS): %.pdf: %.tex
 
 clean:
 	latexmk -c -bibtex-cond1 $(foreach src,$(SOURCES),"$(src)")
+	$(RM) *.synctex.gz
 
 distclean: clean
 	$(RM) $(foreach pdf,$(PDFS),"./$(pdf)")

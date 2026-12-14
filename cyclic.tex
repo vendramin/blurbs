@@ -1,26 +1,10 @@
 \documentclass[12pt]{amsproc}
 \usepackage{mynotes}
 
-% amsaddr's [foot] option always emits an address footnote, even when
-% there is no \address; the empty footnote pushes \thanks down a line.
-% Emit it only when at least one \address was given.
-\usepackage{etoolbox}
-\makeatletter
-\patchcmd{\@maketitle}
-  {\if@footaddr\@footnotetext{\@setfoot@addresses}\fi}
-  {\if@footaddr
-     \def\@tempa{\in@\address}\expandafter\@tempa\expandafter{\addresses}%
-     \ifin@\@footnotetext{\@setfoot@addresses}\fi
-   \fi}
-  {}{\PackageWarning{mynotes}{Could not patch \string\@maketitle}}
-\makeatother
-
 \renewcommand{\course}{Burnside's cyclic numbers theorem}
 
 \title{\course}
 \author{Leandro Vendramin -- Vrije Universiteit Brussel}
-% \address{Department of Mathematics and Data
-% Science, Vrije Universiteit Brussel, Pleinlaan 2, 1050 Brussel}
 \thanks{This version was compiled on \today\ at \currenttime.
 Please send comments and corrections to
 \href{mailto:Leandro.Vendramin@vub.be}{Leandro.Vendramin@vub.be}.
@@ -33,6 +17,7 @@ For which positive integers $n$ is every group of order
 $n$ cyclic? We present an elementary proof of a theorem
 usually attributed to Burnside that answers this question.
 \end{abstract}
+
 \maketitle 
 
 \section{Introduction}
@@ -48,10 +33,15 @@ We now mention some problems and results related to the number of isomorphism cl
 
 With the Sylow theorems, we can go a bit further. It is easy to prove, for example, that there exists a unique group of order 15, and it is cyclic. The same result can be shown for other orders, such as 255 and 455.
 
-
-A natural question arises. For which values of $n$ does a unique group (which will obviously be isomorphic to $C_n$) of order $n$ exist? The answer is usually attributed to Burnside.
-An explicit proof was given by Szele~\cite{MR21934}
-in 1947.
+A natural question arises. For which values of $n$ does a unique group (which will obviously be isomorphic to $C_n$) of order $n$ exist? 
+The answer is usually attributed to Burnside.
+The result follows from a formula obtained by
+H\"older in 1895 for the number of groups of
+square-free order. It also follows from a theorem
+of Dickson~\cite{MR1500706}, who determined in
+1905 those positive integers $n$ for which every
+group of order $n$ is abelian. An explicit proof
+was given by Szele~\cite{MR21934} in 1947.
 
 \begin{definition}
 \index{Cyclic number}
