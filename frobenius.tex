@@ -1,0 +1,208 @@
+\documentclass[12pt]{amsproc}
+\usepackage{mynotes}
+
+\renewcommand{\course}{Frobenius' theorem on real division algebras}
+
+\title{\course}
+\author{Leandro Vendramin -- Vrije Universiteit Brussel}
+\thanks{This version was compiled on \today\ at \currenttime.
+Please send comments and corrections to
+\href{mailto:Leandro.Vendramin@vub.be}{Leandro.Vendramin@vub.be}.
+}
+
+\begin{document}
+
+\begin{abstract}
+We present an elementary proof of Frobenius's theorem
+on finite-dimensional associative real division algebras.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+We know that $\R$, $\C$ and the algebra $\mathbb{H}$
+of real quaternions are finite-dimensional associative
+real division algebras. Are there others?
+In 1878, Frobenius proved that,
+up to isomorphism, these are the only ones.
+We present an elementary proof following~\cite{MR3308118}. A similar argument
+can be found in Dickson's book~\cite[\S11]{zbMATH02615516}.
+
+\section{Frobenius' theorem}
+
+\begin{theorem}[Frobenius]
+	\label{thm:Frobenius}
+	\index{Frobenius'!theorem}
+	Every finite-dimensional real division associative algebra is isomorphic to $\R$, $\C$
+	or $\mathbb{H}$.
+\end{theorem}
+
+We present an elementary proof. We shall need some lemmas. 
+
+\begin{lemma}
+	\label{lem:trick_frobenius1}
+	Let $D$ be a real division algebra such that $\dim D=n$. If $x\in D$, then
+	there exists $\lambda\in\R$ such that $x^2+\lambda x\in\R$.
+\end{lemma}
+
+\begin{proof}
+	Since $\dim D=n$, the elements $1,x,x^2,\dots,x^n$ are linearly dependent. So
+	there exists a non-zero polynomial $f(X)\in\R[X]$ of degree $\leq n$ such
+	that $f(x)=0$. Without loss of generality, we may assume that the leading
+	coefficient of $f(X)$ is one. Then we can write $f(X)$ as a product of
+	polynomials of degree $\leq2$, say 
+	\[
+		f(X)=(X-\alpha_1)\cdots (X-\alpha_r)(X^2+\lambda_1 X+\mu_1)\cdots (X^2+\lambda_s X+\mu_s).
+	\]
+	Since $D$ is a division algebra and $f(x)=0$, some factor of $f(X)$ is
+	zero at $x$. If $x-\alpha_j\ne 0$ for all $j$, then $x$ is a root of some
+	$X^2+\lambda_k X+\mu_k$. In any case, there exists $\lambda\in\R$ such that
+	$x^2+\lambda x\in\R$. 
+\end{proof}
+
+\begin{lemma}
+	\label{lem:trick_frobenius2}
+	Let $D$ be a real division algebra of dimension $n$. Then
+	\[
+		V=\{x\in D:x^2\in\R_{\leq0}\}
+		%,x^2\leq 0\}
+	\]
+	is a subspace of $D$ such that $D=\R\oplus V$.
+\end{lemma}
+
+\begin{proof}
+	If $x\in D\setminus V$ is such that $x^2\in\R$, 
+    then, since $x^2>0$, it follows
+	that $x^2=\alpha^2$ for some $\alpha\in\R$. Thus $x=\pm\alpha\in\R$, as $D$
+	is a division algebra and 
+ \[
+ (x-\alpha)(x+\alpha)=x^2-\alpha^2=0.
+ \]
+
+	We claim that $V$ is a subspace of $D$.  Note that $0\in V$ and 
+	that if $x\in V$, then $\lambda x\in V$ for all $\lambda\in\R$.  Let 
+	$x,y\in V$. If $x$ and $y$ are linearly dependent, then $x+y\in V$.
+	If not, we claim that 
+	$\{1,x,y\}$ is linearly independent. If there exist 
+	$\alpha,\beta,\gamma\in\R$ such that $\alpha x+\beta y+\gamma=0$, then 
+	\[
+	\alpha^2x^2=\beta^2y^2+2\beta\gamma y+\gamma^2=(-\beta y-\gamma)^2.
+	\]
+	This implies that $2\beta\gamma y\in\R$ and thus $\beta\gamma=0$, as
+        $0\leq 4\beta^2\gamma^2y^2\leq 0$. Hence 
+	$\alpha=\beta=\gamma=0$. (If $\beta=0$, then $0\leq\gamma^2=\alpha^2x^2\leq 0$. If $\gamma=0$, then $\alpha=\beta=0$ because $\{x,y\}$ is linearly independent.) The previous lemma implies that there exist 
+	$\lambda,\mu\in\R$ such that 
+	\[
+		(x+y)^2+\lambda(x+y)\in\R,\quad
+		(x-y)^2+\mu(x-y)\in\R.
+	\]
+	Since 
+	\[
+		(x+y)^2+(x-y)^2=2x^2+2y^2\in\R,
+	\]
+	it follows that $(\lambda+\mu)x+(\lambda-\mu)y\in\R$. Since  $\{1,x,y\}$ is linearly 
+	independent, 
+	$\lambda=\mu=0$. Thus $(x+y)^2\in\R$. If 
+	$x+y\not\in V$, then the first paragraph of the proof implies that 
+	$x+y\in\R$, a contradiction. 
+
+	Clearly, $\R\cap V=\{0\}$. If $x\in D\setminus\R$, then the previous lemma 
+	implies that $x^2+\lambda x\in\R$ for some 
+	$\lambda\in\R$. We claim that $x+\lambda/2\in V$. If not, since 
+	\[
+	(x+\lambda/2)^2=x^2+\lambda x+(\lambda/2)^2\in\R,
+	\]
+	it follows that $x+\lambda/2\in\R$ and thus $x\in\R$, a contradiction. Hence 
+	\[
+ x=-\lambda/2+(x+\lambda/2)\in\R\oplus V.\qedhere
+ \]
+\end{proof}
+
+\begin{lemma}
+	\label{lem:trick_frobenius3}
+	Let $D$ be a real division algebra of (real) dimension $n$. If $n>2$, then
+	there exist $i,j,k\in D$ such that $\{1,i,j,k\}$ is linearly independent and 
+	\begin{align}
+	\label{eq:H}
+	&i^2=j^2=k^2=-1, && ij=-ji=k, && ki=-ik=j, && jk=-kj=i.
+	\end{align}
+\end{lemma}
+
+\begin{proof}
+	Let $V=\{x\in D:x^2\in\R,x^2\leq 0\}$ be the subspace of Lemma~\ref{lem:trick_frobenius2}. 
+	For $x,y\in V$ let $x*
+	y=xy+yx=(x+y)^2-x^2-y^2\in\R$. If $x\ne0$, then $x*
+	x=2x^2\ne0$. Since $\dim V=n-1$, there exist $y,z\in V$ such that $\{y,z\}$ is 
+	linearly independent. Let 
+	\[
+		x=z-\frac{z* y}{y* y}y.
+	\]
+	Since $\{y,z\}$ is linearly independent, $x\ne0$. Moreover, since 
+	\[
+		x* y
+		=\left(z-\frac{z*y}{y*y}y\right)*y
+		=zy-\frac{z* y}{y* y}y^2+yz-\frac{z* y}{y* y}y^2
+		=z* y-\frac{z* y}{y* y}y* y=0,
+	\]
+	it follows that $xy=-yx$. 
+	Let  
+	\[
+		i=\frac{1}{\sqrt{-x^2}}x,
+		\quad
+		j=\frac{1}{\sqrt{-y^2}}y,
+		\quad
+		k=ij. 
+	\]
+	A direct calculation shows that the formulas of~\eqref{eq:H} hold. For example, 
+	\[
+		ji=\frac{1}{\sqrt{-y^2}}\frac{1}{\sqrt{-x^2}}yx=\frac{1}{\sqrt{-x^2}}\frac{1}{\sqrt{-y^2}}(-xy)=-k.
+	\]
+	Finally, if $\alpha i+\beta j+\gamma k=0$ for some
+	$\alpha,\beta,\gamma\in\R$, then
+	\[ 
+	0=i*(\alpha i+\beta j+\gamma k)=-2\alpha.
+	\]
+	Similarly, $\beta=\gamma=0$. Since $D=\R\oplus V$,
+	it follows that $\{1,i,j,k\}$ is linearly independent.
+\end{proof}
+
+Now we are finally 
+ready to prove the theorem: 
+
+\begin{proof}[Proof of Theorem~\ref{thm:Frobenius}]
+	Let $D$ be a real division algebra and let $n=\dim D$. If $n=1$, then 
+	$D\simeq\R$. If $n=2$, the subspace $V$ of Lemma~\ref{lem:trick_frobenius2} 
+	is non-zero and thus there exists $i\in D$ such that 
+	$i^2=-1$. Hence $D\simeq\C$. Lemma~\ref{lem:trick_frobenius3}
+	implies that $n\ne3$. If $n=4$, then $D\simeq\mathbb{H}$. Suppose that 
+	$n>4$.  By Lemma~\ref{lem:trick_frobenius3} there exist
+	$i,j,k\in D$ such that $\{1,i,j,k\}$ is linearly independent 
+	and that the formulas of~\eqref{eq:H} hold. Let 
+	\[
+		V=\{x\in D:x^2\in\R_{\leq0}\}.
+	\]
+	By Lemma~\ref{lem:trick_frobenius2}, $\dim V=n-1$. Thus there exists 
+	$x\in V\setminus\langle i,j,k\rangle$. Let 
+	\[
+		e=x+\frac{i* x}{2}i+\frac{j* x}{2}j+\frac{k* x}{2}k\in V\setminus\{0\}.
+	\]
+	A direct calculation shows that $i* e=j* e=k* e=0$. Then 
+	\[
+		ek=e(ij)=(ei)j=-(ie)j=-i(ej)=i(je)=(ij)e=ke,
+	\]
+	a contradiction, since $ke=-ek$ and $ke\ne0$. 
+\end{proof}
+
+\begin{exercise}
+Let $G$ be a finite group and $V$ be an irreducible
+real representation of $G$. Prove that
+$\operatorname{End}_{\R[G]}(V)$ is isomorphic to
+$\R$, $\C$ or $\mathbb{H}$. Give an example of each
+case.
+\end{exercise}
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}
