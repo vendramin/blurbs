@@ -1,0 +1,319 @@
+\documentclass[12pt]{amsproc}
+\usepackage{mynotes}
+
+\renewcommand{\course}{Gustafson's theorem and Schur's theorem}
+
+\title{\course}
+\author{Leandro Vendramin -- Vrije Universiteit Brussel}
+\thanks{This version was compiled on \today\ at \currenttime.
+Please send comments and corrections to
+\href{mailto:Leandro.Vendramin@vub.be}{Leandro.Vendramin@vub.be}.
+}
+
+\begin{document}
+
+\begin{abstract}
+We use the theory of modules over commutative artinian
+rings to determine the maximum number of linearly
+independent pairwise commuting $n\times n$ complex
+matrices.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+How many linearly independent $n\times n$ complex
+matrices can we find that commute pairwise?
+
+Let $r=\lfloor n/2\rfloor$. The matrix units $E_{ij}$
+with $1\leq i\leq r<j\leq n$ have pairwise zero
+products. Together with the identity matrix, they
+form a set of $r(n-r)+1=\lfloor n^2/4\rfloor+1$
+linearly independent pairwise commuting matrices.
+Can we do better?
+
+In 1905, Schur proved that the answer
+is no. In 1944, Jacobson~\cite{MR10540} extended
+Schur's theorem to arbitrary fields.
+We will prove Schur's theorem by representation-theoretic
+methods, following an argument of
+Gustafson~\cite{MR422341}.
+
+\section{Gustafson's theorem}
+
+\begin{theorem}[Gustafson]
+\index{Gustafson's theorem}
+\label{thm:Gustafson}
+    Let $R$ be a complex commutative finite-dimensional algebra 
+    and $M$ be a faithful $n$-dimensional $R$-module. Then
+    \[
+    \dim_{\C}R\leq\left\lfloor\frac{n^2}{4}\right\rfloor+1.
+    \]
+\end{theorem}
+
+Recall that the \emph{floor function} is the function that takes an element $x\in\R$ 
+and returns 
+\[
+    \lfloor x\rfloor = \max\{m\in\Z:m\leq x\}.
+\]
+Thus $x-1<\lfloor x\rfloor\leq x$. 
+
+\begin{exercise}
+    \label{xca:floor}
+    For $n\geq1$, let $a_n=\lfloor n^2/4\rfloor+1$. Prove that for all positive integers $n_1,\dots,n_k$,
+    \[
+    a_{n_1+\cdots+n_k}\geq a_{n_1}+\cdots+a_{n_k}.
+    \]
+\end{exercise}
+
+% We proceed by induction on $n$. 
+% Let us show that $a_{n+m}\geq a_n+a_m$ for all $n,m\geq1$. 
+% Assume first that $n=2k$ and $m=2l+1$. On the one hand, $a_{n+m}=(k+l)^2+(k+l)+1$. On the other hand, 
+% $a_n+a_m=k^2+l^2+l+2$. Then the inequality clearly holds. The other cases are similar. 
+
+We now need some exercises on commutative artinian 
+unitary rings.
+
+\begin{exercise}
+    Let $R$ be a commutative artinian unitary ring. 
+    Prove that $R$ has finitely many maximal ideals. 
+\end{exercise}
+
+% Let $\mathcal{S}$ be the set of all finite intersections of maximal ideals of $R$. 
+% Since $R$ is artinian, $\mathcal{S}$ admits a minimal element, say 
+% I=M_1\cap\cdots\cap M_k$, for maximal ideals $M_1,\dots,M_k$. Let $M$ be a maximal ideal of $R$.
+% Since $I\cap M\in\mathcal{S}$, $I\subseteq I\cap M\subseteq M$ by the minimality of $I$. 
+% We claim that $M_i\subseteq M$ for some $i\in\{1,\dots,k\}$. If 
+% $M_i\not\subseteq M$ for all $i\in\{1,\dots,k\}$, then 
+% $M_1\cap\cdots M_k$
+
+\begin{lemma}
+\label{lem:artinian_local}
+    Let $R$ be a commutative artinian unitary ring. Then 
+    $R\simeq R_1\times\cdots\times R_k$ for local rings $R_1,\dots,R_k$. 
+\end{lemma}
+
+
+\begin{proof}
+    % By Lemma~\ref{lem:Rartinian_finite_primitives}, $R$ has finitely many primitive ideals, say 
+    % $I_1,\dots,I_k$. 
+    % Each $I_j$ is a maximal ideal by 
+    % Lemma~\ref{lem:primitive=>maximal}. 
+    % Moreover, $J(R)=I_1\cap\cdots\cap I_k$. 
+    % Since $R$ is artinian, $J(R)$ is nilpotent by Theorem~\ref{thm:Jnilpotente}. 
+    By the previous exercise, $R$ has finitely many
+    maximal ideals, say $I_1,\dots,I_k$. Moreover,
+    $J(R)=I_1\cap\cdots\cap I_k$.
+    Since $R$ is artinian, $J(R)$ is nilpotent. Thus
+    \[
+    \{0\}=J(R)^m=(I_1\cap\cdots\cap I_k)^m=I_1^m\cap\cdots\cap I_k^m
+    \]
+    for some $m\geq1$. By the Chinese remainder theorem, 
+    \[
+    R\simeq R/(I_1^m\cdots I_k^m)\simeq \prod_{j=1}^k R/I_j^m.
+    \]
+    For $j\in\{1,\dots,k\}$, let $R_j=R/I_j^m$ and 
+    $\pi_j\colon R\to R_j$ be the canonical map. 
+    We claim that each $R_j$ is a local ring 
+    with maximal ideal $\pi_j(I_j)$. 
+    By the correspondence theorem, the maximal ideals of $R_j$ are in bijective 
+    correspondence with
+    the maximal ideals of $R$ containing $I_j^m$. 
+    Let $M$ be a maximal ideal of $R_j$. We want to prove that $M=\pi_j(I_j)$. 
+    If $x\in I_j$, then $x^m\in I_j^m\subseteq\pi_j^{-1}(M)$. Since $\pi_j^{-1}(M)$ is a maximal ideal, 
+    it is a prime ideal of $R$. Thus $x\in\pi_j^{-1}(M)$, that is $\pi_j(x)\in M$. 
+    Since $\pi_j(I_j)\subseteq M$ and $\pi_j(I_j)$ is a maximal ideal of $R_j$, it follows
+    that $\pi_j(I_j)=M$. 
+\end{proof}
+
+
+Recall that an idempotent of a ring $R$ is an element $e\in R$ such that $e^2=e$. Two idempotents 
+$e$ and $f$ are said to be \emph{orthogonal} if $ef=fe=0$. 
+
+\begin{exercise}
+    \label{xca:idempotents_decomposition}
+Let $R$ be a unitary ring and $I_1,\dots,I_n$ be
+left ideals of $R$. Prove that the following
+statements are equivalent:
+\begin{enumerate}
+    \item $R=I_1\oplus\cdots\oplus I_n$.
+    \item $1=e_1+\cdots+e_n$ for some pairwise
+    orthogonal idempotents $e_1,\dots,e_n$
+    such that $I_i=Re_i$ for all $i$.
+\end{enumerate}
+\end{exercise}
+
+
+We are ready to prove Gustafson's theorem. 
+
+\begin{proof}[Proof of Theorem~\ref{thm:Gustafson}]
+    Assume first that $R$ is a local ring and let $I$ be its maximal ideal. Then 
+    $F=R/I$ is a field. Note that $F$ is a finite extension of $\C$, so it is an algebraic extension. 
+    Since $\C$ is algebraically closed, $F\simeq\C$. Moreover, 
+    $M/(I\cdot M)$ is a vector space over $\C$. 
+    % (the 
+    % operation $(R/I)\times M\to M$, $(r+I,m)\mapsto 
+    % (r+I)\cdot m=r\cdot m$, is well-defined because $I\cdot M=\{0\}$). 
+    Let $k\in\Z$ be such that 
+    $k=\dim (I\cdot M)$. Then 
+    $\dim M/(I\cdot M)=n-k$. Let  
+    \[
+        \{m_1+I\cdot M,\dots,m_{n-k} +I\cdot M\}
+    \]
+    be a basis of $M/(I\cdot M)$. 
+    Since $I=J(R)$, it follows from Nakayama's lemma that $M$ is generated by 
+    $\{m_1,\dots,m_{n-k}\}$. Let $V$ be the complex vector space 
+    generated by $m_1,\dots,m_{n-k}$ and $W$ be the set of complex linear maps 
+    $V\to I\cdot M$. Then 
+    \[
+    \dim_{\C}W=\dim_{\C}(I\cdot M)\dim_{\C}V\leq k(n-k).
+    \]
+    Let $f\colon I\to W$, $r\mapsto (v\mapsto r\cdot v)$. Then $f$ is a well-defined complex linear map. 
+    
+    We claim that 
+    $f$ is injective: if $r\in\ker f$, then $f(r)=0$. Thus $r\cdot v=0$ for all $v\in V$. In particular, since 
+    $r\cdot m_i=0$ for all $i\in\{1,\dots,n-k\}$, it follows from the commutativity of $R$ that $r\cdot m=0$ for all $m\in M$. 
+    Since $M$ is faithful, $r=0$. 
+
+    Since $f$ is injective, 
+    \[
+    \dim_{\C} I\leq\dim_{\C}W\leq k(n-k)=\frac{n^2}{4}-\left(\frac{n}{2}-k\right)^2\leq\frac{n^2}{4}.
+    \]
+    Hence $\dim_{\C}I\leq\lfloor n^2/4\rfloor$. Now 
+    \[
+    \dim_{\C}R=\dim_{\C}I+\dim_{\C}(R/I)\leq \left\lfloor n^2/4\right\rfloor+1. 
+    \]
+
+    We now consider the general case. Since $R$ is
+    finite-dimensional, it is artinian.
+    By Lemma~\ref{lem:artinian_local}, we may assume
+    that $R=\bigoplus_{i=1}^k R_i$, where $R_1,\dots,R_k$ are local artinian rings and ideals of $R$. Since $R$ is unitary, $1=e_1+\cdots+e_k$ 
+    for orthogonal idempotents $e_1\in R_1,\dots,e_k\in R_k$ 
+    (see Exercise~\ref{xca:idempotents_decomposition}). 
+    In particular,  
+    $M=\sum_{j=1}^k e_j\cdot M$. 
+
+    We claim that $M=\bigoplus_{j=1}^k e_j\cdot M$. For example, let $x\in e_1\cdot M\cap (e_2\cdot M+\cdots+e_k\cdot M)$. Then 
+    $x=e_1\cdot m_1=e_2\cdot m_2+\cdots+e_k\cdot m_k$ 
+    for some $m_1,\dots,m_k\in M$. Since $e_1^2=e_1$ and 
+    $e_1e_j=0$ for all $j\in\{2,\dots,k\}$, we obtain that 
+    \begin{align*}
+        &e_1\cdot x=e_1^2\cdot m_1=e_1\cdot m_1=x,\\
+        &e_1\cdot x=(e_1e_2)\cdot m_2+\cdots+(e_1e_k)\cdot m_k=0.
+    \end{align*}
+    Then $x=0$. In this way we prove that $M=\bigoplus_{j=1}^k e_j\cdot M$. 
+    
+    Each $e_j\cdot M$ is a faithful $R_j$-module. It is trivial to see that each 
+    $e_j\cdot M$ is an $R_j$-module. 
+    Let us show that, for example, $e_1\cdot M$ is faithful. Let $r\in\Ann_{R_1}(e_1\cdot M)$. Then
+    \[
+    (re_1)\cdot m=r\cdot (e_1\cdot m)=0
+    \]
+    for all $m\in M$. Thus $re_1=0$, as $re_1\in\Ann_R(M)=\{0\}$ since $M$ is faithful. Moreover, 
+    \[
+    r=r1=r(e_1+\cdots+e_k)=re_1+re_2+\cdots+re_k=re_2+\cdots+re_k.
+    \]
+    Thus $r\in R_1\cap (R_2+\cdots+R_k)=\{0\}$. Similarly one proves that each $e_j\cdot M$ is a faithful $R_j$-module. 
+    For $j\in\{1,\dots,k\}$, let $n_j=\dim_{\C}e_j\cdot M$. Then 
+    \[
+    n=\dim_{\C}M=\sum_{j=1}^k\dim_{\C}(e_j\cdot M)=\sum_{j=1}^kn_j.
+    \]
+    Using Exercise~\ref{xca:floor} and the previous case, 
+    \begin{align*}
+    \dim_{\C}R&=\sum_{j=1}^k\dim_{\C}R_j
+    \leq\sum_{j=1}^k \left(\left\lfloor \frac{n_j^2}{4}\right\rfloor+1\right)\\
+    &\leq\left\lfloor\frac{(n_1+\cdots+n_k)^2}{4}\right\rfloor+1
+    =\left\lfloor\frac{n^2}{4}\right\rfloor+1.\qedhere     
+    \end{align*}
+\end{proof}
+
+The proof of Gustafson's theorem we presented 
+can be easily adapted for arbitrary algebraically closed fields. Using the technique of \emph{extension of scalars}, 
+we can get the result for other fields. Let $K$ be a field and $\overline{K}$ be its algebraic closure. 
+If $R$ is a finite-dimensional commutative 
+$K$-algebra and $M$ is a faithful $R$-module with $\dim_KM=n<\infty$, then 
+$\overline{R}=R\otimes_K\overline{K}$ is a commutative $\overline{K}$-algebra and
+$\dim_{\overline{K}}\overline{R}=\dim_KR$. Moreover, $\overline{M}=M\otimes_K\overline{K}$ is a faithful
+$\overline{R}$-module with 
+$\dim_{\overline{K}}\overline{M}=\dim_KM$. Indeed, extending scalars in the injective map
+$R\to\operatorname{End}_K(M)$ yields an injective map
+$\overline{R}\to\operatorname{End}_{\overline{K}}(\overline{M})$.
+By Gustafson's theorem, 
+\[
+\dim_KR=\dim_{\overline{K}}\overline{R}\leq\left\lfloor\frac{n^2}{4}\right\rfloor+1.
+\]
+
+\section{Schur's theorem}
+
+We now present an application. For that purpose, we need a lemma.
+
+\begin{lemma}
+\label{lem:Gustafson}
+    Let $\{A_1,\dots,A_m\}\subseteq M_n(\C)$ be a maximal linearly independent set of
+    commuting matrices. If $R$ is the complex vector space
+    generated by $\{A_1,\dots,A_m\}$, then $R$ 
+    is a commutative finite-dimensional complex 
+    algebra and $\C^n$ is a faithful module. 
+\end{lemma}
+
+\begin{proof}
+    Let $B\in M_n(\C)$ be such that $BA_i=A_iB$ for all $i\in\{1,\dots,m\}$. 
+    The matrices $A_1,\dots,A_m,B$ are linearly dependent, by the 
+    maximality of $\{A_1,\dots,A_m\}$. There exist $\mu,\lambda_1,\dots,\lambda_{m}\in\C$ not all zero
+    such that 
+    \[
+    \lambda_1A_1+\cdots+\lambda_mA_m+\mu B=0.
+    \]
+    Since $A_1,\dots,A_m$ are linearly independent,
+    $\mu\neq0$. Thus $B\in R$. 
+    Taking $B=A_iA_j$ for $i,j\in\{1,\dots,m\}$ we see that 
+    all products of the form $A_iA_j$ belong to $R$. Moreover, taking $B=I$ (the $n\times n$ 
+    identity matrix), we see that $I\in R$. A direct calculation now shows that 
+    $R$ is a commutative finite-dimensional complex algebra.
+
+    To see that $\C^n$ is a faithful $R$-module, let 
+    \[
+    A=\begin{pmatrix}
+      a_{11} & a_{12} & \cdots & a_{1n}\\
+      a_{21} & a_{22} & \cdots & a_{2n}\\
+      \vdots & \vdots & \ddots & \vdots\\
+      a_{n1} & a_{n2} & \cdots & a_{nn}
+    \end{pmatrix}\in\Ann_R(\C^n).
+    \]
+    Then $Av=0$ for all $v\in\C^n$.  In particular, 
+    \[
+    \colvec{4}{a_{11}}{a_{21}}{\vdots}{a_{n1}}=A\colvec{4}{1}{0}{\vdots}{0}=\colvec{4}{0}{0}{\vdots}{0}.
+    \]
+    Thus the first column of $A$ is zero. Similarly one proves that 
+    all the other columns of $A$ need to be zero. 
+\end{proof}
+
+
+\begin{theorem}[Schur]
+\label{thm:Schur_matrices}
+\index{Schur's theorem}
+    Let $S$ be a linearly independent set of commuting matrices of $M_n(\C)$. Then
+    \[
+    |S|\leq \left\lfloor\frac{n^2}{4}\right\rfloor+1.
+    \]
+\end{theorem}
+
+\begin{proof}
+    Let $T=\{A_1,\dots,A_m\}$ be a maximal set of linearly independent commuting $n\times n$ complex matrices such that $S\subseteq T$. Let $R$ 
+    be the complex vector space generated by $A_1,\dots,A_m$. By Lemma~\ref{lem:Gustafson}, 
+    $R$ is a finite-dimensional commutative
+    complex algebra and $M=\C^n$ is a faithful $R$-module. Then
+    \[
+    |S|\leq |T|=m=\dim_{\C}R\leq\left\lfloor\frac{n^2}{4}\right\rfloor+1,
+    \]
+    by Gustafson's theorem. 
+\end{proof}
+
+There are other proofs of Schur's inequality. For example, Mirzakhani~\cite{zbMATH01234865} found a short and 
+elementary proof.
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}
