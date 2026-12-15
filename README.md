@@ -31,12 +31,6 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [up.pdf](https://github.com/vendramin/blurbs/blob/main/up.pdf) | Groups with the unique product property |
 | [wedderburn.pdf](https://github.com/vendramin/blurbs/blob/main/wedderburn.pdf) | A short proof of Wedderburn's theorem |
 
-## Some mathematical notes
-
-Short notes on topics I have enjoyed learning about.  The LaTeX sources are
-available on [GitHub](https://github.com/vendramin/blurbs).  Comments and
-corrections are welcome, by email or as a GitHub issue.
-
 ## License
 
 The notes (`.tex` and `.pdf` files) are licensed under a
