@@ -3,11 +3,45 @@
 Short notes on topics in algebra I have enjoyed learning about.
 Browse them [here](https://leandrovendramin.org/blurbs.html).
 
+## Contents
+
+| File  | Topic |
+|-------|-------|
+| [akizuki.pdf](https://github.com/vendramin/blurbs/blob/main/akizuki.pdf) | Akizuki's theorem on commutative artinian rings |
+| [andrunakevic_rjabuhin.pdf](https://github.com/vendramin/blurbs/blob/main/andrunakevic_rjabuhin.pdf) | The Andrunakievič–Rjabuhin theorem on reduced rings |
+| [biorderable.pdf](https://github.com/vendramin/blurbs/blob/main/biorderable.pdf) | Bi-orderable groups |
+| [convex.pdf](https://github.com/vendramin/blurbs/blob/main/convex.pdf) | Convex sets and sum of squares |
+| [cyclic.pdf](https://github.com/vendramin/blurbs/blob/main/cyclic.pdf) | Burnside's theorem on cyclic numbers |
+| [dedekind.pdf](https://github.com/vendramin/blurbs/blob/main/dedekind.pdf) | Dedekind-finite rings |
+| [dihedral.pdf](https://github.com/vendramin/blurbs/blob/main/dihedral.pdf) | Irreducible characters of dihedral groups |
+| [fourier.pdf](https://github.com/vendramin/blurbs/blob/main/fourier.pdf) | Fourier analysis on finite groups |
+| [frobenius.pdf](https://github.com/vendramin/blurbs/blob/main/frobenius.pdf) | Frobenius' theorem on real division algebras |
+| [gardam.pdf](https://github.com/vendramin/blurbs/blob/main/gardam.pdf) | Gardam's theorem on units |
+| [herstein.pdf](https://github.com/vendramin/blurbs/blob/main/herstein.pdf) | Herstein's theorem on maximal subgroups |
+| [hilbert.pdf](https://github.com/vendramin/blurbs/blob/main/hilbert.pdf) | Hilbert's weak Nullstellensatz |
+| [hurwitz.pdf](https://github.com/vendramin/blurbs/blob/main/hurwitz.pdf) | Hurwitz's theorem on sum of squares |
+| [jacobson.pdf](https://github.com/vendramin/blurbs/blob/main/jacobson.pdf) | Jacobson's commutativity theorem |
+| [kolchin.pdf](https://github.com/vendramin/blurbs/blob/main/kolchin.pdf) | Kolchin's theorem on the group of unipotent matrices |
+| [landau.pdf](https://github.com/vendramin/blurbs/blob/main/landau.pdf) | Landau's theorem on conjugacy classes |
+| [left.pdf](https://github.com/vendramin/blurbs/blob/main/left.pdf) | Left-orderable groups |
+| [passman.pdf](https://github.com/vendramin/blurbs/blob/main/passman.pdf) | Passman's and Connell's theorems on group algebras | 
+| [rickart.pdf](https://github.com/vendramin/blurbs/blob/main/rickart.pdf) | Rickart's theorem: analytic proof |
+| [schur.pdf](https://github.com/vendramin/blurbs/blob/main/schur.pdf) | Gustafson's theorem and Schur's theorem |
+| [skolem_noether.pdf](https://github.com/vendramin/blurbs/blob/main/skolem_noether.pdf) | The Skolem-Noether theorem |
+| [up.pdf](https://github.com/vendramin/blurbs/blob/main/up.pdf) | Groups with the unique product property |
+| [wedderburn.pdf](https://github.com/vendramin/blurbs/blob/main/wedderburn.pdf) | A short proof of Wedderburn's theorem |
+
+## Some mathematical notes
+
+Short notes on topics I have enjoyed learning about.  The LaTeX sources are
+available on [GitHub](https://github.com/vendramin/blurbs).  Comments and
+corrections are welcome, by email or as a GitHub issue.
+
 ## License
 
 The notes (`.tex` and `.pdf` files) are licensed under a
 [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
-The style file and makefile are under the MIT License.
+The style file is under the MIT License.
 
 Comments and corrections are welcome: open an issue or email
 Leandro.Vendramin@vub.be.
