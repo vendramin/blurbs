@@ -10,6 +10,7 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [akizuki.pdf](https://github.com/vendramin/blurbs/blob/main/akizuki.pdf) | Akizuki's theorem on commutative artinian rings |
 | [andrunakievic_rjabuhin.pdf](https://github.com/vendramin/blurbs/blob/main/andrunakievic_rjabuhin.pdf) | The Andrunakievič–Rjabuhin theorem on reduced rings |
 | [biorderable.pdf](https://github.com/vendramin/blurbs/blob/main/biorderable.pdf) | Bi-orderable groups |
+| [chermak_delgado.pdf](https://github.com/vendramin/blurbs/blob/main/chermak_delgado.pdf) | The Chermak–Delgado subgroup |
 | [convex.pdf](https://github.com/vendramin/blurbs/blob/main/convex.pdf) | Convex sets and sum of squares |
 | [cyclic.pdf](https://github.com/vendramin/blurbs/blob/main/cyclic.pdf) | Burnside's theorem on cyclic numbers |
 | [dedekind.pdf](https://github.com/vendramin/blurbs/blob/main/dedekind.pdf) | Dedekind-finite rings |
