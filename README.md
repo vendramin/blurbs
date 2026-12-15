@@ -8,7 +8,7 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | File  | Topic |
 |-------|-------|
 | [akizuki.pdf](https://github.com/vendramin/blurbs/blob/main/akizuki.pdf) | Akizuki's theorem on commutative artinian rings |
-| [andrunakevic_rjabuhin.pdf](https://github.com/vendramin/blurbs/blob/main/andrunakevic_rjabuhin.pdf) | The Andrunakievič–Rjabuhin theorem on reduced rings |
+| [andrunakievic_rjabuhin.pdf](https://github.com/vendramin/blurbs/blob/main/andrunakievic_rjabuhin.pdf) | The Andrunakievič–Rjabuhin theorem on reduced rings |
 | [biorderable.pdf](https://github.com/vendramin/blurbs/blob/main/biorderable.pdf) | Bi-orderable groups |
 | [convex.pdf](https://github.com/vendramin/blurbs/blob/main/convex.pdf) | Convex sets and sum of squares |
 | [cyclic.pdf](https://github.com/vendramin/blurbs/blob/main/cyclic.pdf) | Burnside's theorem on cyclic numbers |
