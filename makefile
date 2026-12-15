@@ -16,11 +16,10 @@ ifneq ($(SOURCES),)
 $(NOTES): %: %.pdf
 
 $(PDFS): %.pdf: %.tex
-	latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error "$<"
+	latexmk -pdf -synctex=1 -interaction=nonstopmode -halt-on-error -file-line-error "$<"
 
 clean:
 	latexmk -c -bibtex-cond1 $(foreach src,$(SOURCES),"$(src)")
-	$(RM) *.synctex.gz
 
 distclean: clean
 	$(RM) $(foreach pdf,$(PDFS),"./$(pdf)")
