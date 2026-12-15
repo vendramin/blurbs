@@ -1,0 +1,189 @@
+\documentclass[12pt]{amsproc}
+\usepackage{mynotes}
+
+\renewcommand{\course}{Scorza's theorem on coset representatives}
+
+\title{\course}
+\author{Leandro Vendramin -- Vrije Universiteit Brussel}
+\thanks{This version was compiled on \today\ at \currenttime.
+This work is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Please send comments and corrections to
+\href{mailto:Leandro.Vendramin@vub.be}{Leandro.Vendramin@vub.be}.}
+
+\begin{document}
+
+\begin{abstract}
+We use double cosets to prove that if $H$ and $K$ are
+subgroups of the same index in a finite group $G$, then
+there exists a common complete set of representatives for
+the right cosets of $H$ and the left cosets of $K$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $H$ be a subgroup of a finite group $G$. Can we choose
+a complete set of representatives for the right cosets of
+$H$ that is also a complete set of representatives for the
+left cosets of $H$?
+This is clear if $H$ is normal in $G$. What happens in
+general? In 1910 Miller~\cite{zbMATH02632830} proved that the
+answer is always affirmative.
+In 1927 Scorza~\cite{zbMATH02581104} proved a more general
+result. We may take the right cosets of $H$ and the left
+cosets of another subgroup $K$, provided that $H$ and $K$
+have the same index in $G$.
+
+What happens if $G$ is infinite? The result still holds
+if $H$ and $K$ have the same finite index in $G$.
+See Ore~\cite[Theorem~4.3]{zbMATH03150029}. For another proof and historical information, see~\cite{zbMATH06428011}.
+
+\section{Double cosets}
+\index{Double cosets}
+
+Let $G$ be a group and $H$ and $K$ be subgroups of $G$. 
+The group $L=H\times K$ acts on $G$ by
+\[
+(h,k)\cdot g=hgk^{-1},\quad h\in H,k\in K,g\in G.
+\]
+The orbits of this action are the sets of the form 
+\[
+HgK=\{hgk:h\in H,\,k\in K\}.
+\]
+A set of the form $HgK$ for some $g\in G$ is called a \emph{double coset} modulo $(H,K)$ 
+with representative $g$. In particular, 
+any two double cosets are either disjoint or equal, and $G$ decomposes
+as a disjoint union 
+\[
+G=\bigcup_{i\in I}Hg_iK,
+\]
+for some set $I$. Let 
+\[
+L_g=\{(h,k)\in H\times K:hgk^{-1}=g\}=\{(h,g^{-1}hg)\in H\times K\}.
+\]
+Then
+$|L_g|=|H\cap gKg^{-1}|$, 
+because there is a bijection $L_g\to H\cap gKg^{-1}$.  
+If $G$ is finite, by the fundamental counting principle, 
+\[
+|HgK|=(L:L_g)=\frac{|H\times K|}{|H\cap gKg^{-1}|}=\frac{|H||K|}{|H\cap gKg^{-1}|}.
+\]
+
+We need a lemma. 
+
+\begin{lemma}
+\label{lem:Miller}
+    Let $G$ be a finite group, $x\in G$, and $H$ and $K$ be subgroups of $G$. Then
+    \[
+    \#\{zK:zK\subseteq HxK\}=(H:xKx^{-1}\cap H).
+    \]
+\end{lemma}
+
+\begin{proof}
+    Let $L=xKx^{-1}\cap H$ and 
+    \[
+    \varphi\colon H/L\to\{yK:yK\subseteq HxK\},\quad 
+    hL\mapsto hxK.
+    \]
+
+    The map $\varphi$ is well-defined. If $hL=h_1L$, then $h^{-1}h_1\in L$. Thus 
+    $h^{-1}h_1=xkx^{-1}$ for some $k\in K$. This means that
+    \[
+    (h_1x)^{-1}(hx)=x^{-1}h_1^{-1}hx=k^{-1}\in K,
+    \]
+    that is $\varphi(hL)=hxK=h_1xK=\varphi(h_1L)$. 
+
+    The map $\varphi$ is surjective: If $zK$ is such that $zK\subseteq HxK$, then 
+    $z=hxk$ for some $h\in H$ and $k\in K$. In particular, 
+    $zK=hxK$. Now $\varphi(hL)=hxK=zK$.
+
+    The map $\varphi$ is injective: If $hxK=h_1xK$, then 
+    $x^{-1}h_1^{-1}hx\in K$. Moreover, 
+    $h_1^{-1}h\in xKx^{-1}\cap H=L$. Thus $h_1L=hL$. 
+\end{proof}
+
+\begin{exercise}
+\label{xca:Miller}
+    Let $G$ be a finite group, $H$ and $K$ be subgroups of $G$, and $x\in G$. Prove 
+    that 
+    \[
+    \#\{Hy:Hy\subseteq HxK\}=(K:x^{-1}Hx\cap K).
+    \]
+\end{exercise}
+
+\begin{theorem}[Scorza]
+\index{Scorza's theorem}
+    Let $G$ be a finite group and $H$ and $K$ be subgroups of $G$ 
+    of the same index. Then there exists a common complete set
+    of representatives for the right cosets of $H$ in $G$ and the 
+    left cosets of $K$ in $G$. 
+\end{theorem}
+
+\begin{proof}
+    Let $Hy$ be a right coset and $zK$ be a left coset. Note that 
+    $Hy$ and $zK$ have a common representative
+    if and only if $Hy\cap zK\ne\emptyset$, as 
+    \[
+    Hy=Hx\text{ and }zK=xK
+    \Longleftrightarrow 
+    xy^{-1}\in H\text{ and }z^{-1}x\in K
+    \Longleftrightarrow x\in Hy\cap zK.
+    \]
+
+    The group $G$ decomposes as a  
+    disjoint union of finitely many double cosets. Each double coset
+    $HxK$ is a disjoint union of finitely many right cosets of $H$ 
+    and a disjoint union of finitely many left cosets of $K$. Thus 
+    \[
+    HxK=\bigcup_{i=1}^kHy_i=\bigcup_{j=1}^lz_jK, 
+    \]
+    where the unions are disjoint. 
+    Since $|H|=|K|$, by applying cardinality, it follows that $k=l$. To prove the theorem
+    it is enough to show that each $Hy_i$ intersects every $z_jK$. 
+    
+    Note that for each $i\in\{1,\dots,k\}$ there exists $j\in\{1,\dots,k\}$ such that
+    $Hy_i\cap z_jK\ne\emptyset$. 
+    Without loss of generality, we may assume (reordering if needed) that 
+    $Hy_1\cap z_jK\ne\emptyset$ if and only if $1\leq j\leq m$, where $1\leq m\leq k$. Then
+    \[
+    Hy_1\subseteq\bigcup_{j=1}^mz_jK. 
+    \]
+    Then
+    \[
+    Hy_1K\subseteq\bigcup_{j=1}^mz_jK\subseteq \bigcup_{j=1}^kz_jK=HxK.
+    \]
+    Since $Hy_1K$ and $HxK$ are double cosets with non-empty intersection, 
+    they are equal. Thus 
+    \[
+    |HxK|=|Hy_1K|\leq \sum_{j=1}^m|z_jK|=m|K|.
+    \]
+    By Lemma~\ref{lem:Miller}, 
+    \[
+    k=\#\{z_jK:z_jK\subseteq HxK\}=(H:xKx^{-1}\cap H). 
+    \]
+    Therefore
+    \[
+    k|K|=\frac{|H||K|}{|H\cap xKx^{-1}|}=|HxK|\leq m|K|
+    \]
+    and hence $k=m$. Since $Hy_1$ was arbitrary, we may choose
+	$w_i\in Hy_i\cap z_iK$ for each $i$. Doing this for
+	each double coset gives the desired representatives.
+\end{proof}
+
+\begin{exercise}[Miller]
+\label{xca:Hall:cosets}
+  Let $G$ be a finite group and $H$ be a subgroup of $G$
+  of index $n$. Use Hall's marriage theorem to prove
+  that there exist $x_1,\dots,x_n\in G$ such that
+  \[
+    G=\bigcup_{i=1}^n Hx_i=\bigcup_{i=1}^n x_iH\qquad\text{(disjoint unions)}.
+  \]
+\end{exercise}
+
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}

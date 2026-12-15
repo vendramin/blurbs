@@ -27,6 +27,7 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [left.pdf](https://github.com/vendramin/blurbs/blob/main/left.pdf) | Left-orderable groups |
 | [passman.pdf](https://github.com/vendramin/blurbs/blob/main/passman.pdf) | Passman's and Connell's theorems on group algebras | 
 | [rickart.pdf](https://github.com/vendramin/blurbs/blob/main/rickart.pdf) | Rickart's theorem: analytic proof |
+| [scorza.pdf](https://github.com/vendramin/blurbs/blob/main/scorza.pdf) | Scorza's theorem on coset representatives |
 | [schur.pdf](https://github.com/vendramin/blurbs/blob/main/schur.pdf) | Gustafson's theorem and Schur's theorem |
 | [skolem_noether.pdf](https://github.com/vendramin/blurbs/blob/main/skolem_noether.pdf) | The Skolem-Noether theorem |
 | [up.pdf](https://github.com/vendramin/blurbs/blob/main/up.pdf) | Groups with the unique product property |
