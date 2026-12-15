@@ -114,7 +114,9 @@ Some examples of cyclic numbers are: $2$, $3$, $15$, and $255=3\cdot5\cdot17$.
     \label{eq:particion}
     n=1+\sum_{j=1}^l \frac{n}{m_j}(m_j-1).
     \end{equation}
-    If $l=1$ then $n=m_1$, a contradiction. If $l>1$, then, since for each $j$, Equation~\eqref{eq:particion} implies that 
+    If $l=1$ then $n=m_1$, a contradiction. If $l>1$, then, since 
+    $m_j\geq2$ for all $j$,
+    Equation~\eqref{eq:particion} implies that 
     \begin{align*}
     \frac{1}{n}+l-1=\sum_{j=1}^l\frac{1}{m_j}\leq\frac{l}{2}.
     \end{align*}
