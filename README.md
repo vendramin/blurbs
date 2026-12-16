@@ -36,6 +36,7 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [up.pdf](https://github.com/vendramin/blurbs/blob/main/up.pdf) | Groups with the unique product property |
 | [wall.pdf](https://github.com/vendramin/blurbs/blob/main/wall.pdf) | Wall's theorem on maximal subgroups |
 | [wedderburn.pdf](https://github.com/vendramin/blurbs/blob/main/wedderburn.pdf) | A short proof of Wedderburn's theorem |
+| [zipper.pdf](https://github.com/vendramin/blurbs/blob/main/zipper.pdf) | Subnormality and Wielandt's zipper theorem |
 
 ## License
 
