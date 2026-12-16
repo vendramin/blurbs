@@ -16,6 +16,7 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [cyclic.pdf](https://github.com/vendramin/blurbs/blob/main/cyclic.pdf) | Burnside's theorem on cyclic numbers |
 | [dedekind.pdf](https://github.com/vendramin/blurbs/blob/main/dedekind.pdf) | Dedekind-finite rings |
 | [dihedral.pdf](https://github.com/vendramin/blurbs/blob/main/dihedral.pdf) | Irreducible characters of dihedral groups |
+| [fitting.pdf](https://github.com/vendramin/blurbs/blob/main/fitting.pdf) | The Fitting subgroup and Baer's theorem |
 | [fourier.pdf](https://github.com/vendramin/blurbs/blob/main/fourier.pdf) | Fourier analysis on finite groups |
 | [frobenius.pdf](https://github.com/vendramin/blurbs/blob/main/frobenius.pdf) | Frobenius' theorem on real division algebras |
 | [gardam.pdf](https://github.com/vendramin/blurbs/blob/main/gardam.pdf) | Gardam's theorem on units |

@@ -1,10 +1,6 @@
 \documentclass[12pt]{amsproc}
 \usepackage{mynotes}
 
-\usepackage{xr-hyper}
-\externaldocument[zipper:]{zipper}
-
-
 \renewcommand{\course}{The Chermak--Delgado subgroup}
 
 \title{\course}
@@ -30,17 +26,18 @@ of the Chermak--Delgado lattice of $G$ is subnormal in $G$.\end{abstract}
 Let $G$ be a finite group with an abelian subgroup of index
 $n$. Does $G$ have a characteristic abelian subgroup of
 index at most $n$?
+
 The quaternion group $Q_8$ has exactly three subgroups of
 index two, all cyclic. The automorphism that sends $i$ to
 $j$, $j$ to $k$ and $k$ to $i$ permutes them cyclically.
 Thus none of them is characteristic. The center of $Q_8$,
 however, is characteristic and has index four.
-In 1989 Chermak and Delgado~\cite{MR994774} proved that $G$
-always has a characteristic abelian subgroup of index at
-most $n^2$. The example of $Q_8$ shows that this bound
-is attained for $n=2$. The idea is to look at the subgroups
-$H$ of $G$ for which the product $|H||C_G(H)|$ is as large
-as possible.
+
+In 1989 Chermak and Delgado~\cite{MR994774}
+introduced a measuring argument which implies
+that $G$ always has a characteristic abelian
+subgroup of index at most $n^2$
+(see~\cite[Theorem~1.41]{MR2426855}).
 
 \section{The Chermak--Delgado subgroup}
 
@@ -149,7 +146,7 @@ the \emph{Chermak--Delgado lattice} of $G$.
 % 	Sabemos que existe algún subgrupo $K$ de $H$ tal que $M_H=m_H(K)$. Como
 % 	$C_H(K)\subseteq C_G(K)$, 
 % 	\[
-% 		M_H=m_H(K)=|H||C_H(K)|\leq |H||C_G(K)|\leq m_G(H)\leq M_G.
+%M_H=m_H(K)=|K||C_H(K)|\leq |K||C_G(K)|=m_G(K)\leq M_G.
 % 	\]
 % \end{svgraybox}
 
@@ -189,13 +186,13 @@ the \emph{Chermak--Delgado lattice} of $G$.
 \end{example}
 
 \begin{theorem}
+	\label{thm:lattice}
 	Let $G$ be a finite group. The following statements hold: 
 	\begin{enumerate}
 		\item $\mathcal{L}(G)$ is a lattice. 
 		\item If $H,K\in\mathcal{L}(G)$, then $\langle H,K\rangle=HK$.
 		\item If $H\in\mathcal{L}(G)$, then $C_G(H)\in\mathcal{L}(G)$ and $C_G(C_G(H))=H$.
 	\end{enumerate}
-	\label{thm:lattice}
 \end{theorem}
 
 \begin{proof}
@@ -273,9 +270,7 @@ of the \emph{Chermak--Delgado subgroup}.
 
 \begin{corollary}
 	Let $G$ be a non-abelian finite group and $H$ be a subgroup of $G$ such that 
-	\[
-	|H||C_G(H)|>|G|.
-	\]
+	$|H||C_G(H)|>|G|$. 
 	Then $G$ is not simple. 
 \end{corollary}
 
@@ -302,7 +297,7 @@ of the \emph{Chermak--Delgado subgroup}.
     $M\ne\{1\}$. If $G$ is simple, then $G=M$ is abelian. 
 \end{proof}
 
-We now use Wielandt's zipper lemma to prove a result of
+We now use Wielandt's zipper theorem to prove a result of
 Brewster and Wilcox~\cite[Theorem~2.6]{MR2960225}.
 
 % \begin{theorem}[Wielandt]
@@ -317,13 +312,13 @@ Brewster and Wilcox~\cite[Theorem~2.6]{MR2960225}.
 
 \begin{theorem}[Wielandt]
 	\index{Wielandt's!zipper theorem}
+	\label{thm:zipper}
 	Let $G$ be a finite group and $S$ be a subgroup of $G$ subnormal in every 
     proper subgroup of $G$ containing $S$. If $S$ is not subnormal in $G$, 
     then there exists a unique maximal subgroup of $G$ containing $S$. 
 \end{theorem}
 
-For a proof, see Theorem~\ref{zipper:thm:zipper} of the \href{https://github.com/vendramin/blurbs/blob/main/zipper.pdf}{note}
-on Wielandt's zipper theorem. 
+For a proof, see~\cite[Theorem~2.9]{MR2426855} or my \href{https://github.com/vendramin/blurbs/blob/main/zipper.pdf}{note on the zipper theorem}.
 
 \begin{lemma}
 	\label{lem:L(G)L(S)}
@@ -352,7 +347,9 @@ on Wielandt's zipper theorem.
 
 	If $K\subseteq S<G$, then $H\in\mathcal{L}(S)$ by
 	Lemma~\ref{lem:L(G)L(S)}. Hence
-	$K=HC_S(H)\in\mathcal{L}(S)$ by Theorem~\ref{thm:lattice}.
+	$K=HC_S(H)\in\mathcal{L}(S)$ by Theorem~\ref{thm:lattice}. Thus $K$ is subnormal in $S$ by the inductive
+hypothesis. 
+
 	Assume that $K$ is not subnormal in $G$. By the inductive hypothesis and 
     Wielandt's zipper theorem, there exists a unique 
     maximal subgroup $M$ containing $K$. By Theorem~\ref{thm:lattice},
@@ -371,6 +368,18 @@ on Wielandt's zipper theorem.
 	it follows that $K$ is subnormal in $G$, a contradiction. 
 \end{proof}
 
+    % Here is an alternative proof of 
+    % Theorem~\ref{thm:L(G)subnormal}.
+    % Let $H\in\mathcal{L}(G)$ and $x\in G$. Since
+    % $m_G(xHx^{-1})=m_G(H)$, $xHx^{-1}\in\mathcal{L}(G)$.
+    % By Theorem~\ref{thm:lattice},
+    % \[
+    %     H(xHx^{-1})=\langle H,xHx^{-1}\rangle=(xHx^{-1})H.
+    % \]
+    % Thus $H$ is permutable with each of its conjugates
+    % and hence is subnormal in $G$ by the last theorem
+    % of my \href{https://github.com/vendramin/blurbs/blob/main/zipper.pdf}{note on the zipper theorem}.
+
 \begin{corollary}
 	Let $G$ be a non-abelian finite simple group. Then $\mathcal{L}(G)=\{1,G\}$. 
 \end{corollary}
@@ -382,19 +391,6 @@ on Wielandt's zipper theorem.
 \begin{exercise}
 	Let $n\geq5$. Prove that $\mathcal{L}(\Sym_n)=\{1,\Sym_n\}$. 
 \end{exercise}
-
-% \begin{proof}
-% 	Let $G=\Sym_n$ y sea $K\in\mathcal{L}(G)$. Por el
-% 	teorema~\ref{thm:L(G)subnormal}, $K$ es subnormal en $G$. Si $K\ne G$
-% 	entonces se tiene una sucesión estrictamente creciente de subgrupos 
-% 	\[
-% 	K=K_1\triangleleft
-% 	K_2\triangleleft\cdots\triangleleft K_{n-1}\triangleleft K_n=G.
-% 	\]
-% 	Como $K_{n-1}$ es normal en $G$, $K_{n-1}\in\{1,\Alt_n\}$ y luego $K=1$. 
-% 	El corolario queda demostrado al observar que $m_G(1)=m_G(G)$. 
-% \end{proof}
-
 
 \bibliographystyle{abbrv}
 \bibliography{refs}
