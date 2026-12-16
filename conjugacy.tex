@@ -1,0 +1,287 @@
+\documentclass[12pt]{amsproc}
+\usepackage{mynotes}
+
+\renewcommand{\course}{Bounds for the number of conjugacy classes}
+
+\title{\course}
+\author{Leandro Vendramin -- Vrije Universiteit Brussel}
+\thanks{This version was compiled on \today\ at \currenttime.
+This work is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Please send comments and corrections to
+\href{mailto:Leandro.Vendramin@vub.be}{Leandro.Vendramin@vub.be}.}
+
+\begin{document}
+
+\begin{abstract}
+We give elementary proofs of several bounds for the number
+of conjugacy classes of a finite group. As an application,
+we prove that a solvable group $G$ of derived length $d\geq2$
+has more than $|G|^{1/(2^d-1)}$ conjugacy classes.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In this note, all groups are finite. For a group $G$, let
+$k(G)$ denote the number of conjugacy classes of $G$.
+By a \href{https://raw.githubusercontent.com/vendramin/blurbs/main/landau.pdf}{theorem of Landau}, the order of $G$ is bounded in
+terms of $k(G)$. Can we give a polynomial bound for $|G|$
+if we fix the derived length of $G$?
+
+For a solvable group $G$ of derived length $d\geq2$,
+a theorem of Bertram gives
+$$
+|G|<k(G)^{2^d-1}.
+$$
+We prove this result using an inequality of Gallagher.
+
+\section{Gallagher's upper bounds}
+
+The following results go back to 
+Ernest \cite{MR125162} and 
+Gallagher~\cite{MR276318}. Ernest's proofs of the first two claims 
+are based on character-theoretic methods. 
+
+\begin{theorem}[Gallagher]
+Let $G$ be a group and $H$ be a subgroup of $G$. 
+\begin{enumerate}
+    \item $k(H)<(G:H)k(G)$ if $H\ne G$. 
+    \item $k(G)\leq (G:H)k(H)$. The equality holds if and only if $C_G(g)H=G$ for all $g\in G$. 
+    \item $k(G)\leq k(G/N)k(N)$ whenever $N$ is normal in $G$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    Let us first prove 1). 
+    Cauchy--Frobenius--Burnside's formula implies that 
+    \[
+    k(G)=\frac{1}{|G|}\sum_{g\in G}|C_G(g)|.
+    \]
+ Since $H\ne G$,
+\[
+k(G)>\frac{1}{|G|}\sum_{h\in H}|C_G(h)|
+\geq\frac{1}{|G|}\sum_{h\in H}|C_H(h)|
+=\frac{1}{(G:H)}k(H),
+\]   
+	which implies the claim. 
+    
+    We now prove 2). We first note that 
+    \[
+    \{xgx^{-1}:x\in H\}\subseteq\{xgx^{-1}:x\in G\}
+    \]
+    and then $\frac{|H|}{|C_H(g)|}\leq \frac{|G|}{|C_G(g)|}$. Thus  
+    \[
+    |C_G(g)|\leq (G:H)|C_H(g)|.
+    \]
+    Note that $\sum_{g\in G}|C_H(g)|=\sum_{h\in H}|C_G(h)|$, as
+    the map
+    \[
+        \bigcup_{g\in G}(C_H(g)\times\{g\})\to\bigcup_{h\in H}(C_G(h)\times\{h\}),
+        \quad
+        (h,g)\mapsto (g,h),
+    \]
+    is a well-defined bijection.  
+    Then 
+    \[
+    \sum_{g\in G}|C_G(g)|\leq (G:H)\sum_{g\in G}|C_H(g)|=(G:H)\sum_{h\in H}|C_G(h)|
+    \leq (G:H)^2\sum_{h\in H}|C_H(h)|.
+    \]
+    By Cauchy--Frobenius--Burnside's formula, 
+    \[
+    k(G)=\frac{1}{|G|}\sum_{g\in G}|C_G(g)|
+    \leq (G:H)\frac{1}{|H|}\sum_{h\in H}|C_H(h)|
+    =(G:H)k(H).
+   	\]
+    Since
+    \[
+    |C_G(g)H|=\frac{|C_G(g)||H|}{|C_G(g)\cap H|}=\frac{|C_G(g)||H|}{|C_H(g)|},
+    \]
+  it follows that
+\[
+C_G(g)H=G
+\Longleftrightarrow
+|C_G(g)|=(G:H)|C_H(g)|.
+\]
+
+If $C_G(g)H=G$ for all $g\in G$, then both inequalities
+in the computation of the sums are equalities and hence
+$k(G)=(G:H)k(H)$. 
+If $C_G(g)H\ne G$ for some $g\in G$,
+then the first inequality is strict and hence
+$k(G)<(G:H)k(H)$.
+
+    % First assume that $|C_G(g)|=(G:H)|C_H(g)|$. Then
+    % \begin{align*}
+    % k(G)&=\frac{1}{|G}\sum_{g\in G}|C_G(g)|
+    % =\frac{1}{|G|}\sum_{g\in G}(G:H)|C_H(g)|\\
+    % &=\frac{1}{|H|}\sum_{g\in G}|C_H(g)|
+    % =\frac{1}{|H|}\sum_{h\in H}|C_G(h)|
+    % =(G:H)k(H).
+    % \end{align*}
+    % Similarly, 
+    % if $|C_G(g)|<(G:H)|C_H(g)|$, then $k(G)<(G:H)k(H)$. 
+    
+    Finally we prove 3). 
+    Let $\pi\colon G\to G/N$ be the canonical map. 
+    We first note that by the second isomorphism theorem, 
+    \[
+    C_G(g)/C_N(g)=C_G(g)/(C_G(g)\cap N)\simeq 
+    \pi(C_G(g))
+    \leq C_{G/N}(gN)
+    \]
+    for all $g\in G$. In particular, 
+    \[
+    |C_G(g)|\leq |C_{G/N}(gN)||C_N(g)|
+    \]
+    for all $g\in G$. Since 
+    $G$ is a disjoint union of cosets of $N$ in $G$, it follows that 
+    \begin{align*}
+        \sum_{g\in G}|C_G(g)| 
+        &\leq \sum_{g\in G}|C_{G/N}(gN)||C_N(g)|
+        =\sum_{X\in G/N}|C_{G/N}(X)|\sum_{x\in X}|C_N(x)|.
+    \end{align*}
+	For $X\in G/N$ and $n\in N$, let
+	$C_X(n)=X\cap C_G(n)$. 
+    Since the map 
+    \[
+    \bigcup_{x\in X}(C_N(x)\times\{x\})\to\bigcup_{n\in N}(C_X(n)\times\{n\}),
+    \quad
+    (n,x)\mapsto (x,n),
+    \]
+    is bijective, $\sum_{x\in X}|C_N(x)|=\sum_{n\in N}|C_X(n)|$. Then
+    \[
+    \sum_{g\in G}|C_G(g)|\leq\sum_{X\in G/N}|C_{G/N}(X)|\sum_{n\in N}|C_X(n)|.
+    \]
+    We need to show that $|C_X(n)|\leq |C_N(n)|$. If $|C_X(n)|=0$, there is nothing
+    to prove. If not, we prove that $|C_X(n)|=|C_N(n)|$. Indeed, let $X=gN$ and $n_1\in N$ be such that 
+    $gn_1\in C_X(n)$. Then $g^{-1}ng=n_1nn_1^{-1}$. This means 
+    that if $gn_1\in C_X(n)$ and 
+    $gn_2\in C_X(n)$, then 
+    $gn_1C_N(n)=gn_2C_N(n)$, as
+    \begin{align*}
+    %gn_1C_N(n)=gn_2C_N(n)
+    %&\Longleftrightarrow
+    n_1C_N(n)=n_2C_N(n)
+    \Longleftrightarrow
+    n_2^{-1}n_1\in C_N(n)
+    \Longleftrightarrow
+    n_2nn_2^{-1}=n_1nn_1^{-1}=g^{-1}ng.
+    \end{align*}
+   Thus $C_X(n)\subseteq gn_1C_N(n)$.
+    Conversely, $gn_1C_N(n)\subseteq C_X(n)$. Hence
+    \[
+    |C_X(n)|=|gn_1C_N(n)|=|C_N(n)|.
+    \]
+    It follows that 
+    \[
+    \sum_{g\in G}|C_G(g)|\leq\sum_{X\in G/N}|C_{G/N}(X)|\sum_{n\in N}|C_N(n)|
+    \]
+    and the third claim follows. 
+\end{proof}
+
+\section{Bertram's theorem}
+
+The following result appears in \cite[Lemma 2.3]{MR1182481} and \cite[Theorem 1]{MR1164592}. 
+
+\begin{theorem}[Bertram]
+Let $G$ be a solvable group of derived length $d\geq2$. Then $k(G)>|G|^{1/(2^d-1)}$.  
+\end{theorem}
+
+
+\begin{proof}
+    Let 
+    $G=G^{(0)}\supseteq G^{(1)}\supseteq G^{(2)}\supseteq\cdots\supseteq G^{(d)}=\{1\}$ be
+    the derived series of $G$. 
+    By Gallagher's theorem, since each $G^{(i-1)}/G^{(i)}$ is abelian, 
+    \[
+    k(G)\geq \frac{k(G^{(i-1)})}{(G:G^{(i-1)})}
+    \geq\frac{k(G^{(i-1)}/G^{(i)})}{(G:G^{(i-1)})}
+    =\frac{(G^{(i-1)}:G^{(i)})}{(G:G^{(i-1)})}
+    \]
+    for all $i\in\{1,\dots,d\}$. Thus
+    \begin{equation}
+        \label{eq:Bertram}
+        (G:G^{(i-1)})^2k(G)\geq (G:G^{(i)}).
+    \end{equation}
+    The claim follows if we prove
+    that \[
+    k(G)^{2^i-1}>(G:G^{(i)})
+    \]
+    for all $i\in\{1,\dots,d\}$.
+    We proceed by induction on $i$. The case $i=1$ is trivial, as 
+    \[ 
+    k(G)>(G:G^{(1)}).
+    \]
+    Now
+    if the claim holds for some $1\leq i<d$, then $k(G)^{2^i}>(G:G^{(i)})k(G)$. Squaring
+    this inequality and using
+    that 
+    \[
+    (G:G^{(i)})^2k(G)>(G:G^{(i+1)}),
+    \]
+    it follows that 
+    \[
+    k(G)^{2^{i+1}}>(G:G^{(i)})^2k(G)^2>(G:G^{(i+1)})k(G).\qedhere
+    \]
+\end{proof}
+
+Here is another inequality from Bertram. It is possible to prove
+that if $N$ is proper and non-trivial, equality holds if and only if $G$ is a Frobenius group
+with kernel $N$. See~\cite[Lemma~1]{MR1164592}.
+
+\begin{proposition}[Bertram]
+    Let $N$ be a normal subgroup of $G$. Then 
+    \[
+    k(G)\geq k(G/N)+\frac{k(N)-1}{(G:N)}.
+    \]
+\end{proposition}
+
+\begin{proof}
+    Since $N$ is normal in $G$, $k(G)=k_G(N)+k_G(G\setminus N)$, where 
+    $k_G(X)$ denotes the number of $G$-conjugacy classes in the normal subset $X$. If $g_1,g_2\in G\setminus N$
+    are conjugate in $G$, then $g_1N$ and $g_2N$ are conjugate in $G/N$. Thus
+    \[
+    k_G(G\setminus N)\geq k(G/N)-1.
+    \]
+    Let $n\in N$. The $G$-conjugacy class of $n$ splits into exactly
+    $(G:NC_G(n))$ $N$-classes, as
+    $n$ and $gng^{-1}$ are conjugate in $N$ if and only if
+    $g\in NC_G(n)$. Indeed, if $g=xg_1$ for some $x\in N$ and $g_1\in C_G(n)$, then $gng^{-1}=xnx^{-1}$ and hence
+    $n$ and $gng^{-1}$ are conjugate in $N$. Conversely, if there exists $x\in N$ such that
+    $xnx^{-1}=gng^{-1}$, then $x^{-1}g\in C_G(n)$ and therefore $g\in xC_G(n)\subseteq NC_G(n)$. 
+    
+    Let $n_1,\dots,n_k$ be representatives of $G$-classes in $N$ different from $\{1\}$. Then
+    using that $N\subseteq NC_G(n_i)$ for all $i$, it follows that 
+    \[
+    k(N)-1=k_N(N\setminus\{1\})=\sum_{i=1}^k (G:NC_G(n_i))\leq \sum_{i=1}^k (G:N)=k(G:N),
+    \]
+    where $k=k_G(N)-1$. Thus
+    \[
+    k_G(N)\geq1+\frac{k(N)-1}{(G:N)}. 
+    \]
+    From this the claim follows.
+\end{proof}
+
+\begin{exercise}
+    \label{xca:Bertram}
+    Let $p$ be an odd prime and
+    $G=\F_p^2\rtimes\F_p^\times$,
+    where $\F_p^\times$ acts by scalar
+    multiplication. Prove that $G$ is metabelian and
+    $$
+    |G|=p^2(p-1),\qquad k(G)=2p.
+    $$
+    Deduce that the exponent $1/3$ in Bertram's
+    theorem for metabelian groups is best possible.
+\end{exercise}
+
+For Exercise~\ref{xca:Bertram}, 
+determine the conjugacy classes contained
+in $\F_p^2$. What happens in each of the other cosets?
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}
