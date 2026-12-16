@@ -1,0 +1,522 @@
+\documentclass[12pt]{amsproc}
+\usepackage{mynotes}
+
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\Sets}{\mathsf{Sets}}
+\newcommand{\Groups}{\mathsf{Groups}}
+\newcommand{\AbelianGroups}{\mathsf{AbelianGroups}}
+\newcommand{\Rings}{\mathsf{Rings}}
+\newcommand{\Vect}{\mathsf{Vec}}
+\newcommand{\lMod}[1]{#1\textnormal{-}\mathsf{Mod}}
+\newcommand{\rMod}[1]{\mathsf{Mod}\textnormal{-}#1}
+
+\renewcommand{\course}{Modules over a matrix algebra}
+
+\title{\course}
+\author{Leandro Vendramin -- Vrije Universiteit Brussel}
+\thanks{This version was compiled on \today\ at \currenttime.
+This work is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Please send comments and corrections to
+\href{mailto:Leandro.Vendramin@vub.be}{Leandro.Vendramin@vub.be}.}
+
+\begin{document}
+
+\begin{abstract}
+Let $K$ be a field. We prove that the categories of
+$M_n(K)$-modules and $K$-vector spaces are equivalent.
+As an application, we obtain a short proof of a special
+case of the Skolem--Noether theorem: 
+every $K$-algebra
+automorphism of $M_n(K)$ is inner. We close with exercises
+containing further applications.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Can two non-isomorphic rings have equivalent categories
+of modules? The answer is yes. A classical example is
+given by a field $K$ and the matrix algebra $M_n(K)$,
+where $n\geq2$.
+
+In this note, we study this example in detail and use
+it to prove that every $K$-algebra automorphism of
+$M_n(K)$ is inner. The exercises
+at the end contain further applications: the automorphism
+group of $M_n(K)$, anti-automorphisms and involutions,
+ring automorphisms, homomorphisms between matrix algebras
+and pairs of anticommuting matrices.
+
+For the proof of the theorem, we closely follow Brou\'e~\cite[Section~4.11]{MR4738493}. Some applications come from 
+Yaghoub Sharifi's 
+\href{https://ysharifi.wordpress.com}{blog}.
+
+
+\section{Categories}
+
+\begin{definition}
+    \index{Category}    
+    \label{defn:category}
+    A \emph{category} $\cC$ is a class of elements, called 
+	\textbf{objects}, together with a set
+    $\cC(A,B)$ of \textbf{morphisms} 
+    for every pair of objects $A$ and $B$, 
+    such that
+    the following properties hold:
+    \begin{enumerate}
+		\item If $f\in\cC(A,B)$ and 
+			$g\in\cC(B,C)$, the composition $g\circ f\in\cC(A,C)$ is defined. 
+		\item The composition of morphisms is associative: if 
+			$f\in\cC(A,B)$, $g\in\cC(B,C)$ and $h\in\cC(C,D)$, then 
+			$h\circ(g\circ f)=(h\circ g)\circ f$.
+		\item For each object $A$ of $\cC$ there exists an \textbf{identity morphism}    $\id_A\in\cC(A,A)$ satisfying $f\circ \id_A=f$ and 
+			$\id_A\circ g=g$ for all $f\in\cC(A,B)$ and 
+			$g\in\cC(B,A)$.
+	\end{enumerate}
+\end{definition}
+
+Usually we write $X\in\cC$ to mean that
+$X$ is an object of the category $\cC$. 
+
+Definition~\ref{defn:category}, where the morphisms 
+between two objects form a set, is the definition 
+of a \emph{locally small category}. In this note, 
+our categories 
+will always be locally small. 
+
+Note that we needed to use
+the word \textit{class} and we cannot simply use 
+sets. This is because there is no set of all sets (assuming this exists will produce a contradiction). We use, however, sets of morphisms between two given objects.
+
+The associative law used in Definition~\ref{defn:category} implies the \emph{general 
+associative law}. For example, the associativity 
+condition implies 
+\[
+    (x_1((x_2x_3)x_4))x_5=(x_1x_2)((x_3x_4)x_5).
+\]
+
+\begin{bonus}
+\label{xca:Catalan}
+\index{Catalan number}
+    For $n+1$ letters, prove that the number of different possible bracketings is equal to the \emph{Catalan number}
+    \[
+    C_n=\frac{1}{n+1}\binom{2n}{n}.
+    \]
+\end{bonus}
+
+\begin{example}
+    The category $\Sets$ of sets; the morphisms are
+    arbitrary maps. 
+\end{example}
+
+\begin{example}
+    The categories $\Groups$ and 
+    $\Rings$; the morphisms are the homomorphisms. 
+\end{example}
+
+\begin{example}
+    Let $K$ be a field. The category $\Vect_K$ 
+    of $K$-vector spaces; the morphisms are 
+    the $K$-linear transformations. 
+\end{example}
+
+\begin{example}
+    Let $A$ be an algebra. The category 
+    $\mathrm{Rep}(A)$ of representations of $A$. 
+\end{example}
+
+\begin{example}
+\index{Category!opposite}
+\index{Category!dual}
+    Let $\cC$ be a category. The \emph{opposite category} $\cC^{\op}$ is the category 
+    $\cC$ after reversing the arrows. This means
+    that the morphisms $A\to B$ in $\cC$ correspond
+    to the morphisms $B\to A$ in $\cC^{\op}$. 
+\end{example}
+
+\begin{definition}
+\index{Isomorphism}
+    Let $\cC$ be a category. A morphism $f\in\cC(A,B)$ 
+    is an \emph{isomorphism} if there exists 
+    $g\in\cC(B,A)$ such that $gf=\id_A$ and 
+    $fg=\id_B$. 
+\end{definition}
+
+A straightforward computation shows that 
+isomorphisms in $\Sets$ are bijections. Similarly, 
+isomorphisms in $\Groups$ are group isomorphisms. 
+
+\begin{example}
+\index{Product of categories}
+    Let $\cC$ and $\cD$ be categories. 
+    The \emph{product category} $\cC\times\cD$ 
+    is the category whose objects
+    are pairs $(X,Y)$, where $X\in\cC$ and $Y\in\cD$, 
+and whose morphisms $(X,Y)\to(X',Y')$ are pairs $(f,g)$,
+where $f\in\cC(X,X')$ and $g\in\cD(Y,Y')$.
+Composition is defined componentwise.
+\end{example}
+
+Objects of a category need not be sets with some additional
+structure, and morphisms need not be functions!
+
+\begin{example}
+    A group is a category $\cC$ with only one object, say $X$, 
+    and in which all morphisms are isomorphisms. In this category, 
+    the morphisms are the elements of the group,  the composition
+    of morphisms is the group operation and the identity map
+    $\id_X$ is the neutral element of the group. 
+\end{example}
+
+\begin{example}
+The picture 
+\[\begin{tikzcd}
+	X & Y
+	\arrow[from=1-1, to=1-2]
+\end{tikzcd}\]
+represents a category with only two objects, say $X$ and $Y$, 
+and only one
+non-identity morphism $X\to Y$. Here the letters $X$ and $Y$ 
+used for
+our objects play no role whatsoever. We could then 
+draw the category as follows:
+\[\begin{tikzcd}
+	\bullet & \bullet
+	\arrow[from=1-1, to=1-2]
+\end{tikzcd}\]
+\end{example}
+
+\section{Functors}
+
+\begin{definition}
+    Let $\cC$ and $\cD$ be categories. A functor $F\colon\cC\to\cD$ 
+    consists of a map 
+    $\operatorname{ob}(\cC)\to\operatorname{ob}(\cD)$, $X\mapsto F(X)$, and 
+    a map \[
+\cC(X,Y)\to\cD(F(X),F(Y)),\quad f\mapsto F(f),
+\]
+for each pair of objects $X,Y\in\cC$, such that
+$F(\id_X)=\id_{F(X)}$ for all $X$ and
+$F(g\circ f)=F(g)\circ F(f)$ whenever $g\circ f$
+is defined.
+\end{definition}
+
+\begin{example}
+    The following are examples of \emph{forgetful functors}:
+    \begin{enumerate}
+        \item $\Groups\to\Sets$.
+        \item $\Rings\to\Sets$.
+        \item $\Rings\to\AbelianGroups$.
+        \item $\AbelianGroups\to\Groups$. 
+    \end{enumerate}
+\end{example}
+
+\begin{definition}
+    A \emph{contravariant functor} between 
+    the categories $\cC$ and $\cD$ is 
+    a functor $\cC^{\op}\to\cD$. 
+\end{definition}
+
+\begin{definition}
+    Let $F,H\colon\cC\to\cD$ be functors. A \emph{natural
+    isomorphism} from $F$ to $H$ is a family of isomorphisms
+    $\eta_X\colon F(X)\to H(X)$, one for each $X\in\cC$,
+    such that
+    $$
+    H(f)\circ\eta_X=\eta_Y\circ F(f)
+    $$
+    for all $f\in\cC(X,Y)$. In this case we write $F\simeq H$.
+\end{definition}
+
+\begin{definition}
+    Two categories $\cC$ and $\cD$ are \emph{equivalent} if
+    there exist functors $F\colon\cC\to\cD$ and
+    $H\colon\cD\to\cC$ such that
+    $$
+    H\circ F\simeq\id_{\cC},\qquad F\circ H\simeq\id_{\cD},
+    $$
+    where $\id_{\cC}$ and $\id_{\cD}$ are the identity functors.
+\end{definition}
+
+\section{Modules over a matrix algebra}
+
+For a unitary ring $A$, let $\lMod{A}$ 
+denote the category of unitary left $A$-modules.
+The morphisms are the $A$-linear maps.
+
+\begin{proposition}
+\label{pro:equivalence}
+    Let $K$ be a field. Then 
+    $\lMod{M_n(K)}\simeq\Vect_K$.
+\end{proposition}
+
+\begin{proof}
+    Let $E_{ij}$ be the matrix units of $M_n(K)$. Consider
+    the functors
+    $$
+    F\colon \lMod{M_n(K)}\to\Vect_K,
+    \quad X\mapsto E_{11}X,
+    $$
+    and
+    $$
+    H\colon\Vect_K\to \lMod{M_n(K)},
+    \quad V\mapsto V^{n\times 1}.
+    $$
+    On morphisms, $F$ is given by restriction and $H$
+    acts componentwise.
+
+    Clearly, $F(H(V))\simeq V$. Moreover, the map
+    $$
+    H(F(X))\to X,\quad
+    (x_1,\dots,x_n)^T\mapsto\sum_{i=1}^n E_{i1}x_i,
+    $$
+    is an isomorphism of $M_n(K)$-modules with inverse
+    $$
+    X\to H(F(X)),\quad
+    x\mapsto(E_{11}x,\dots,E_{1n}x)^T.
+    $$
+    Both isomorphisms are natural.
+\end{proof}
+
+
+\begin{definition}
+    Let $R$ be a commutative ring. A category $\cC$
+    is said to be \emph{$R$-linear} if each $\cC(X,Y)$
+    is an $R$-module and the composition of morphisms
+    is $R$-bilinear.
+\end{definition}
+
+\begin{definition}
+\index{Initial object}
+    Let $\cC$ be a category. An object $I\in\cC$ is said to be
+    an \emph{initial object} if for every $X\in\cC$ 
+    there exists a unique morphism $I\to X$. 
+\end{definition}
+
+\index{Terminal object}
+Similarly, one defines a \emph{terminal object} as 
+an initial object of the opposite category. 
+An object is called a \emph{zero object} if it is both
+initial and terminal.
+
+
+
+
+Let $\cC$ be a $\Z$-linear category and $X_1,X_2\in\cC$.
+An object $X$ is a \emph{direct sum} of $X_1$ and $X_2$
+if there exist morphisms $i_j\colon X_j\to X$ and
+$p_j\colon X\to X_j$ for $j\in\{1,2\}$ such that
+$$
+p_ji_j=\id_{X_j},\qquad p_1i_2=0,\qquad p_2i_1=0,\qquad
+i_1p_1+i_2p_2=\id_X.
+$$
+We write $X\simeq X_1\oplus X_2$.
+
+A $\Z$-linear category is called \emph{additive} if it has
+a zero object and any two objects admit a direct sum.
+
+\section{The Skolem--Noether theorem}
+
+\begin{definition}
+    Let $\cC$ be an additive category. An object $X\in\cC$
+is said to be \emph{indecomposable} if $X\not\simeq 0$ and
+$X$ is not isomorphic to a direct sum of two non-zero objects.
+\end{definition}
+
+\begin{theorem}[Skolem--Noether]
+\index{Skolem--Noether theorem}
+    Let $K$ be a field. Any $K$-algebra automorphism 
+    of $M_n(K)$ is inner.
+\end{theorem}
+
+\begin{proof}
+    Up to isomorphism, the category $\Vect_K$ has a unique indecomposable object, namely a one-dimensional $K$-vector space. By Proposition~\ref{pro:equivalence}, 
+    $\lMod{M_n(K)}$ also has only one
+    indecomposable object up to isomorphism, namely 
+    $K^{n\times 1}$. 
+    Let $\alpha$ be a $K$-algebra automorphism 
+    of $M_n(K)$. If $X$ is any $M_n(K)$-module, 
+    then $X^{\alpha}$, defined as 
+    the $K$-vector space $X$ 
+    with 
+    \[
+a\cdot_\alpha m=\alpha(a)\cdot m,\quad
+a\in M_n(K),\quad m\in X,
+    \]
+    is also an $M_n(K)$-module. Since $\alpha$ is surjective, the submodules of
+$X^\alpha$ are precisely the submodules of $X$. In particular, 
+    $(K^{n\times 1})^\alpha$ is an indecomposable 
+    $M_n(K)$-module. Thus $(K^{n\times 1})^\alpha\simeq K^{n\times1}$. Let $g\colon K^{n\times 1}\to (K^{n\times 1})^\alpha$ be an 
+    isomorphism of $M_n(K)$-modules. Then 
+    \[
+    g(a\cdot v)=\alpha(a)\cdot g(v)
+    \]
+    for all $a\in M_n(K)$ and $v\in K^{n\times 1}$. Hence 
+    $\alpha(a)=gag^{-1}$ for all $a\in M_n(K)$. 
+\end{proof}
+
+
+
+\begin{exercise}
+\label{xca:PGL}
+    Let $K$ be a field. Prove that the map
+    $$
+    \mathrm{GL}_n(K)\to\operatorname{Aut}_K(M_n(K)),
+    \quad g\mapsto\left(a\mapsto gag^{-1}\right),
+    $$
+    induces a group isomorphism
+    $\mathrm{PGL}_n(K)\simeq\operatorname{Aut}_K(M_n(K))$,
+    where $\mathrm{PGL}_n(K)$ is the quotient of
+    $\mathrm{GL}_n(K)$ by the subgroup of non-zero
+    scalar matrices.
+\end{exercise}
+
+\begin{exercise}
+\label{xca:characteristic}
+    Let $K$ be a field, $A$ be a $K$-algebra and $L$ be
+    a field extension of $K$. Let
+    $\varphi,\psi\colon A\otimes_K L\to M_n(L)$ be
+    $L$-algebra isomorphisms. Prove that $\varphi(x)$
+    and $\psi(x)$ have the same characteristic polynomial
+    for all $x\in A\otimes_K L$.
+\end{exercise}
+
+\begin{exercise}
+\label{xca:multiplicative}
+    Let $K$ be a field and
+    $f\colon M_n(K)\to M_n(K)$ be a non-zero $K$-linear
+    map such that $f(ab)=f(a)f(b)$ for all
+    $a,b\in M_n(K)$. Prove that there exists
+    $g\in\mathrm{GL}_n(K)$ such that $f(a)=gag^{-1}$
+    for all $a\in M_n(K)$. Note that we do not assume
+    that $f(I)=I$.
+\end{exercise}
+
+\begin{exercise}
+\label{xca:involutions}
+\index{Involution}
+    Let $K$ be a field. A $K$-linear bijection
+    $\varphi\colon M_n(K)\to M_n(K)$ is an
+    \emph{anti-automorphism} if
+    $\varphi(ab)=\varphi(b)\varphi(a)$ for all
+    $a,b\in M_n(K)$. Prove that $\varphi$ is an
+    anti-automorphism if and only if there exists
+    $h\in\mathrm{GL}_n(K)$ such that
+    $$
+    \varphi(a)=ha^Th^{-1}
+    $$
+    for all $a\in M_n(K)$. Moreover, prove that
+    $\varphi^2=\id$ if and only if $h^T=h$ or $h^T=-h$.
+\end{exercise}
+
+For Exercise~\ref{xca:involutions}, compose $\varphi$
+with the transpose map and use Exercise~\ref{xca:PGL}.
+
+\begin{exercise}
+\label{xca:semilinear}
+    Let $K$ be a field and $\alpha$ be a ring automorphism
+    of $M_n(K)$. Prove that there exist a field
+    automorphism $\sigma$ of $K$ and
+    $g\in\mathrm{GL}_n(K)$ such that
+    $$
+    \alpha(a)=g\sigma(a)g^{-1}
+    $$
+    for all $a\in M_n(K)$, where $\sigma(a)$ denotes
+    the matrix obtained by applying $\sigma$ to each
+    entry of $a$. Deduce that every ring automorphism
+    of $M_n(\mathbb{R})$ is inner.
+\end{exercise}
+
+For Exercise~\ref{xca:semilinear} one should understand what
+$\alpha$ does to the center
+of $M_n(K)$. Why does every field automorphism of
+$\R$ preserve the order?
+
+\begin{exercise}
+\label{xca:homs}
+    Let $K$ be a field and $m,n$ be positive integers.
+    Prove that there exists a unitary $K$-algebra
+    homomorphism
+    $$
+        M_n(K)\to M_m(K)
+    $$
+    if and only if $n$ divides $m$. Moreover, prove
+    that any two such homomorphisms are conjugate.
+\end{exercise}
+
+For Exercise~\ref{xca:homs}, 
+use Proposition~\ref{pro:equivalence}
+to determine the $M_n(K)$-module structures on
+$K^{m\times 1}$.
+
+\begin{exercise}
+\label{xca:anticommuting}
+    Let $K$ be a field of characteristic different from two
+    and $X,Y\in M_n(K)$ be such that
+    $$
+    X^2=Y^2=I,\qquad XY=-YX.
+    $$
+    Prove that $n=2m$ for some $m$ and that there exists
+    $g\in\mathrm{GL}_n(K)$ such that
+    $$
+    gXg^{-1}=\begin{pmatrix}I_m&0\\0&-I_m\end{pmatrix},
+    \qquad
+    gYg^{-1}=\begin{pmatrix}0&I_m\\I_m&0\end{pmatrix}.
+    $$
+\end{exercise}
+
+For Exercise~\ref{xca:anticommuting}, let $P=(I+X)/2$
+and $Q=(I-X)/2$. Prove that $P,PY,YP,Q$ form a system
+of matrix units and use Exercise~\ref{xca:homs}.
+
+\begin{exercise}
+\label{xca:derivations}
+\index{Derivation}
+    Let $K$ be a field. A $K$-linear map
+    $\delta\colon M_n(K)\to M_n(K)$ is a \emph{derivation} if
+    $\delta(ab)=\delta(a)b+a\delta(b)$ for all
+    $a,b\in M_n(K)$. Prove that for every derivation
+    $\delta$ there exists $c\in M_n(K)$ such that
+    $$
+    \delta(a)=ca-ac
+    $$
+    for all $a\in M_n(K)$.
+\end{exercise}
+
+For Exercise~\ref{xca:derivations}, use Exercise~\ref{xca:homs} and consider
+the homomorphism
+\[
+M_n(K)\to M_{2n}(K),\quad
+a\mapsto
+\begin{pmatrix}
+a&\delta(a)\\
+0&a
+\end{pmatrix}.
+\]
+Find a submodule complementary to $K^n\oplus 0$
+and write it as the graph of a linear map.
+
+\begin{bonus}
+	\label{xca:simple}
+    Let $A$ be a finite-dimensional simple $K$-algebra
+    and $V$ be a simple $A$-module.
+    Let $m$ be a positive integer.
+    Prove that there exists a unitary $K$-algebra
+    homomorphism
+    $$
+        A\to M_m(K)
+    $$
+    if and only if $\dim_K V$ divides $m$. Moreover,
+    prove that any two such homomorphisms are conjugate.
+\end{bonus}
+
+For Exercise~\ref{xca:simple}, use the Artin--Wedderburn theorem
+and adapt the argument of Exercise~\ref{xca:homs}.
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}
