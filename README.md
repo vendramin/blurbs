@@ -25,6 +25,7 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [kolchin.pdf](https://github.com/vendramin/blurbs/blob/main/kolchin.pdf) | Kolchin's theorem on the group of unipotent matrices |
 | [landau.pdf](https://github.com/vendramin/blurbs/blob/main/landau.pdf) | Landau's theorem on conjugacy classes |
 | [left.pdf](https://github.com/vendramin/blurbs/blob/main/left.pdf) | Left-orderable groups |
+| [modules.pdf](https://github.com/vendramin/blurbs/blob/main/modules.pdf) | Modules over a matrix algebra |
 | [passman.pdf](https://github.com/vendramin/blurbs/blob/main/passman.pdf) | Passman's and Connell's theorems on group algebras | 
 | [rickart.pdf](https://github.com/vendramin/blurbs/blob/main/rickart.pdf) | Rickart's theorem: analytic proof |
 | [scorza.pdf](https://github.com/vendramin/blurbs/blob/main/scorza.pdf) | Scorza's theorem on coset representatives |
