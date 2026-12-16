@@ -48,7 +48,7 @@ are based on character-theoretic methods.
 Let $G$ be a group and $H$ be a subgroup of $G$. 
 \begin{enumerate}
     \item $k(H)<(G:H)k(G)$ if $H\ne G$. 
-    \item $k(G)\leq (G:H)k(H)$. The equality holds if and only if $C_G(g)H=G$ for all $g\in G$. 
+    \item $k(G)\leq (G:H)k(H)$. Equality holds if and only if $C_G(g)H=G$ for all $g\in G$. 
     \item $k(G)\leq k(G/N)k(N)$ whenever $N$ is normal in $G$.
 \end{enumerate}
 \end{theorem}
@@ -210,10 +210,11 @@ Let $G$ be a solvable group of derived length $d\geq2$. Then $k(G)>|G|^{1/(2^d-1
     k(G)^{2^i-1}>(G:G^{(i)})
     \]
     for all $i\in\{1,\dots,d\}$.
-    We proceed by induction on $i$. The case $i=1$ is trivial, as 
-    \[ 
-    k(G)>(G:G^{(1)}).
-    \]
+    We proceed by induction on $i$. The case $i=1$ is trivial. Indeed, since $d\geq2$, the subgroup $G^{(1)}$ contains
+at least two conjugacy classes of $G$. Thus
+\[  
+k(G)>k(G/G^{(1)})=(G:G^{(1)}).
+\]
     Now
     if the claim holds for some $1\leq i<d$, then $k(G)^{2^i}>(G:G^{(i)})k(G)$. Squaring
     this inequality and using
