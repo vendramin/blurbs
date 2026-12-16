@@ -1,6 +1,10 @@
 \documentclass[12pt]{amsproc}
 \usepackage{mynotes}
 
+\usepackage{xr-hyper}
+\externaldocument[zipper:]{zipper}
+
+
 \renewcommand{\course}{The Chermak--Delgado subgroup}
 
 \title{\course}
@@ -162,26 +166,26 @@ the \emph{Chermak--Delgado lattice} of $G$.
 		C=\{1,sr,sr^3,r^2\},
 	\]
 	the Chermak--Delgado measure is $16$ and this is the largest possible value. Thus $M_G=16$ and $\mathcal{L}(G)=\{G,Z(G),A,B,C\}$. 
-	\begin{lstlisting}
-gap> ChermakDelgado := function(group, subgroup)
-> return Size(subgroup)\
-> *Size(Centralizer(group, subgroup));
-> end;
-function( group, subgroup ) ... end
-gap> gr := DihedralGroup(IsPermGroup, 8);;
-gap> r := gr.1;;
-gap> s := gr.2;;
-gap> ChermakDelgado(gr, Subgroup(gr, [r]));
-16
-gap> ChermakDelgado(gr, Subgroup(gr, [s*r,s*r^3]));
-16
-gap> ChermakDelgado(gr, Subgroup(gr, [s,s*r^2]));
-16
-gap> ChermakDelgado(gr, Subgroup(gr, [r^2]));
-16
-gap> List(AllSubgroups(gr), x->ChermakDelgado(gr, x));
-[ 8, 16, 8, 8, 8, 8, 16, 16, 16, 16 ]
-	\end{lstlisting}
+% 	\begin{lstlisting}
+% gap> ChermakDelgado := function(group, subgroup)
+% > return Size(subgroup)\
+% > *Size(Centralizer(group, subgroup));
+% > end;
+% function( group, subgroup ) ... end
+% gap> gr := DihedralGroup(IsPermGroup, 8);;
+% gap> r := gr.1;;
+% gap> s := gr.2;;
+% gap> ChermakDelgado(gr, Subgroup(gr, [r]));
+% 16
+% gap> ChermakDelgado(gr, Subgroup(gr, [s*r,s*r^3]));
+% 16
+% gap> ChermakDelgado(gr, Subgroup(gr, [s,s*r^2]));
+% 16
+% gap> ChermakDelgado(gr, Subgroup(gr, [r^2]));
+% 16
+% gap> List(AllSubgroups(gr), x->ChermakDelgado(gr, x));
+% [ 8, 16, 8, 8, 8, 8, 16, 16, 16, 16 ]
+% 	\end{lstlisting}
 \end{example}
 
 \begin{theorem}
@@ -301,16 +305,25 @@ of the \emph{Chermak--Delgado subgroup}.
 We now use Wielandt's zipper lemma to prove a result of
 Brewster and Wilcox~\cite[Theorem~2.6]{MR2960225}.
 
+% \begin{theorem}[Wielandt]
+%   \label{thm:zipper}
+%   Let $G$ be a finite group and $K$ a subgroup of $G$.
+%   Assume that $K$ is subnormal in every proper subgroup
+%   of $G$ containing $K$. If $K$ is not subnormal in $G$,
+%   then there exists a unique maximal subgroup of $G$
+%   containing $K$.
+% \end{theorem}
+%For a proof, see~\cite[Theorem~2.9]{MR2426855}.
+
 \begin{theorem}[Wielandt]
-  \label{thm:zipper}
-  Let $G$ be a finite group and $K$ a subgroup of $G$.
-  Assume that $K$ is subnormal in every proper subgroup
-  of $G$ containing $K$. If $K$ is not subnormal in $G$,
-  then there exists a unique maximal subgroup of $G$
-  containing $K$.
+	\index{Wielandt's!zipper theorem}
+	Let $G$ be a finite group and $S$ be a subgroup of $G$ subnormal in every 
+    proper subgroup of $G$ containing $S$. If $S$ is not subnormal in $G$, 
+    then there exists a unique maximal subgroup of $G$ containing $S$. 
 \end{theorem}
 
-For a proof, see~\cite[Theorem~2.9]{MR2426855}.
+For a proof, see Theorem~\ref{zipper:thm:zipper} of the \href{https://github.com/vendramin/blurbs/blob/main/zipper.pdf}{note}
+on Wielandt's zipper theorem. 
 
 \begin{lemma}
 	\label{lem:L(G)L(S)}
@@ -341,7 +354,7 @@ For a proof, see~\cite[Theorem~2.9]{MR2426855}.
 	Lemma~\ref{lem:L(G)L(S)}. Hence
 	$K=HC_S(H)\in\mathcal{L}(S)$ by Theorem~\ref{thm:lattice}.
 	Assume that $K$ is not subnormal in $G$. By the inductive hypothesis and 
-    Wielandt's zipper theorem (Theorem~\ref{thm:zipper}), there exists a unique 
+    Wielandt's zipper theorem, there exists a unique 
     maximal subgroup $M$ containing $K$. By Theorem~\ref{thm:lattice},
 	$C_G(H)\in\mathcal{L}(G)$ and $K=HC_G(H)\in\mathcal{L}(G)$. By Lemma~\ref{lem:L(G)L(S)},
 	$H\in\mathcal{L}(M)$. Hence $K\in\mathcal{L}(M)$. By the inductive hypothesis, $K$ is subnormal in $M$. We claim that $M$ is normal in $G$. Let $x\in G$. Since 

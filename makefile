@@ -18,6 +18,12 @@ $(NOTES): %: %.pdf
 $(PDFS): %.pdf: %.tex
 	latexmk -pdf -synctex=1 -interaction=nonstopmode -halt-on-error -file-line-error "$<"
 
+# Cross-references between notes: if a note says
+#   \externaldocument[zipper:]{zipper}
+# then it needs zipper.aux, so zipper.pdf must be built first.
+xrdeps = $(patsubst %,%.pdf,$(shell sed -nE 's/^[^%]*\\externaldocument(\[[^]]*\])?\{([^}]*)\}.*/\2/p' "$(1)"))
+$(foreach src,$(SOURCES),$(eval $(src:.tex=.pdf): $(call xrdeps,$(src))))
+
 clean:
 	latexmk -c -bibtex-cond1 $(foreach src,$(SOURCES),"$(src)")
 
