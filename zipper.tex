@@ -1,0 +1,851 @@
+\documentclass[12pt]{amsproc}
+\usepackage{mynotes}
+
+\renewcommand{\course}{Subnormality and Wielandt's zipper theorem}
+
+\title{\course}
+\author{Leandro Vendramin -- Vrije Universiteit Brussel}
+\thanks{This version was compiled on \today\ at \currenttime.
+This work is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Please send comments and corrections to
+\href{mailto:Leandro.Vendramin@vub.be}{Leandro.Vendramin@vub.be}.}
+
+\begin{document}
+
+\begin{abstract}
+We prove Wielandt's zipper theorem and use it to
+show that a subgroup of a finite group is subnormal
+if it is permutable with each of its conjugates.
+\end{abstract}
+
+\maketitle
+
+
+\section{Introduction}
+
+Let $S$ be a subgroup of a finite group $G$.
+Assume that $S$ is subnormal in every proper
+subgroup of $G$ containing $S$. Is $S$ subnormal
+in $G$?
+
+The answer is no. Take for example $G=\Sym_3$
+and $S=\langle(12)\rangle$. Note that in this
+example $S$ is a maximal subgroup of $G$.
+
+A remarkable theorem of Wielandt states that
+if the answer is no, then there exists a unique
+maximal subgroup of $G$ containing $S$.
+
+\section{Nilpotent groups}
+
+% Let us start with 
+% the \emph{Hall--Witt identity}. 
+
+% \begin{exercise}
+% 	\label{exercise:HallWitt}
+% 	\index{Hall--Witt identity}
+% 	Let $G$ be a group and $x,y,z\in G$. Prove that 
+% 	\begin{equation}
+% 		\label{eq:HallWitt}
+% 	\left(\prescript{y}{}[x,y^{-1},z]\right)\left(\prescript{z}{}[y,z^{-1},x]\right)\left(\prescript{x}{}[z,x^{-1},y]\right)=1.
+% 	\end{equation}
+% \end{exercise}
+
+% % \index{Jacobi, G.}
+% % \index{Jacobi identity}
+% % If $G$ is a group and $[G,G]$ is central in $G$,
+% % then the Hall-Witt identity becomes Jacobi's identity.
+
+% %\begin{proof}
+% %	Como la demostración es simplemente un cálculo de rutina, la dejamos como ejercicio.
+% %	Calculamos 
+% %	\begin{align*}
+% %	&\prescript{y}{}[x,y^{-1},z]=yxy^{-1}zyz^{-1}x^{-1}zy^{-1}z^{-1},\\
+% %	&\prescript{z}{}[y,z^{-1},x]=zyz^{-1}xzx^{-1}y^{-1}xz^{-1}x^{-1},\\
+% %	&\prescript{x}{}[z,x^{-1},y]=xzx^{-1}yxy^{-1}z^{-1}yx^{-1}y^{-1}.
+% %	\end{align*}
+% %\end{proof}
+
+% The following result is called 
+% \emph{Hall's three subgroups lemma}. 
+
+% \begin{lemma}
+% 	\label{lemma:3subgrupos}
+% 	\index{Lema!de los tres subgrupos}
+% 	Let $X$, $Y$ and $Z$ be subgroups of $G$ 
+%  such that $[X,Y,Z]=[Y,Z,X]=\{1\}$.
+% 	Then $[Z,X,Y]=\{1\}$.
+% \end{lemma}
+
+% \begin{proof}
+% To prove that $[X,Y]\subseteq C_G(Z)$, 
+% it is enough to prove that $[z,x^{-1},y]=1$ for all $x\in X$, $y\in Y$ and $z\in Z$. Since $[y^{-1},z]\in [Y,Z]$, $[x,y^{-1},z]\in [X,Y,Z]=\{1\}$. Thus $\prescript{y}{}[x,y^{-1},z]=1$. Similarly, $\prescript{z}{}[y,z^{-1},x]=1$. Using the Hall--Witt identity, we conclude that $[z,x^{-1},y]=1$.
+% \end{proof}
+
+% \begin{exercise}
+% \label{xca:3subgroups}
+% Let $N$ be a normal subgroup of $G$ and 
+% $X$, $Y$ and $Z$ be subgroups of $G$. If $[X,Y,Z]\subseteq N$ and $[Y,Z,X]\subseteq N$, then 
+% $[Z,X,Y]\subseteq N$.
+% \end{exercise}
+
+% %\begin{sol}{xca:3subgroups}
+% %	Sea $\pi\colon G\to G/N$ el morfismo canónico. Como $[X,Y,Z]\subseteq N$, 
+% %	\begin{align*}
+% %		\{1\}&=\pi([X,Y,Z])=\pi([ X,[Y,Z]])\\
+% %		&=[\pi(X),\pi([Y,Z])]=[ \pi(X),[\pi(Y),\pi(Z)]]=[\pi(X),\pi(Y),\pi(Z)]. 
+% %	\end{align*}
+% %	Similarmente $[\pi(Y),\pi(Z),\pi(X)]=\{1\}$. Entonces, gracias al lema de los
+% %	tres subgrupos, $[\pi(Z),\pi(X),\pi(Y)]=\{1\}$, es decir
+% %	$[Z,X,Y]\subseteq N$.
+% %\end{sol}
+
+% % \begin{svgraybox}
+% % 	Sean $h\in H$ y $g\in G$. $hKgK=gKhK$ si y sólo si $[h,g]\in K$.
+% % \end{svgraybox}
+
+\begin{definition}
+\index{Lower central series}
+Let $G$ be a group. The \emph{lower central series} 
+is the sequence $\gamma_k(G)$ of subgroups defined inductively 
+as 
+\[
+\gamma_1(G)=G,\quad
+\gamma_{i+1}(G)=[G,\gamma_i(G)]\quad i\geq 1.
+\]
+\end{definition}
+
+\begin{definition}
+\index{Group!nilpotent}
+\index{Nilpotency index}
+A group $G$ is said to be \emph{nilpotent} if there exists a positive integer $c$ such that 
+$\gamma_{c+1}(G)=\{1\}$. The smallest $c$ with $\gamma_{c+1}(G)=\{1\}$ is 
+the \emph{nilpotency class} of $G$.
+\end{definition}
+
+% \begin{exercise}
+% \label{xca:nilpotent=>solvable}
+% Prove that every nilpotent group is solvable. 
+% \end{exercise}
+
+A group is nilpotent of nilpotency class one if and only if it is abelian. 
+
+\begin{example}
+The group $\Sym_3$ is solvable, as 
+$\Sym_3\supseteq \Alt_3\supseteq\{1\}$ is a composition series 
+with abelian factors. However, $\Sym_3$ is not nilpotent, as 
+\[
+\gamma_1(\Sym_3)=\Sym_3,\quad
+\gamma_i(\Sym_3)=\Alt_3,\quad i\geq2,
+\]
+and therefore $\gamma_i(\Sym_3)\ne\{1\}$ for all $i\geq1$. 
+\end{example}
+
+% \begin{example}
+% The group $G=\Alt_4$ is not nilpotent, as 
+% \[
+% \gamma_1(G)=G,\quad
+% \gamma_j(G)=\{\id,(12)(34),(13)(24),(14)(23)\}\simeq C_2\times C_2
+% \]
+% for all $j\geq2$.
+% \end{example}
+
+\begin{exercise}
+\label{xca:gamma}
+Let $G$ be a group. Prove the following statements: 
+\begin{enumerate}
+\item Each $\gamma_i(G)$ is a characteristic subgroup of $G$. 
+\item $\gamma_i(G)\supseteq\gamma_{i+1}(G)$ for all $i\geq1$.
+\item If $f\colon G\to H$ is a surjective group homomorphism, then  
+$f(\gamma_i(G))=\gamma_i(H)$ for all $i\geq1$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{xca:HxK_nilpotente}
+Prove that if $H$ and $K$ are nilpotent groups, then 
+$H\times K$ is nilpotent. 
+\end{exercise}
+
+\begin{bonus}
+\label{xca:nilpotente}
+Let $G$ be a nilpotent group. Prove the following statements: 
+\begin{enumerate}
+\item Subgroups of $G$ are nilpotent. 
+\item If $f\colon G\to H$ is a surjective homomorphism, then $H$ is nilpotent.  
+\end{enumerate}
+\end{bonus}
+
+%\begin{sol}{xca:nilpotent}
+%	La primera afirmación es cierta pues $\gamma_i(H)\subseteq\gamma_i(G)$ para
+%	todo $i\geq1$. La segunda afirmación: si existe $c$ tal que $\gamma_{c+1}(G)=\{1\}$
+%	entonces \[
+%	\gamma_{c+1}(H)=f(\gamma_{c+1}(G))=f(\{1\})=\{1\}.\qedhere
+%	\]
+%\end{sol}
+
+\begin{bonus}
+True or false? Let $N$ be a normal subgroup of $G$.
+If $N$ and $G/N$ are nilpotent, then $G$ is nilpotent.
+\end{bonus}
+
+%\begin{sol}{xca:nilpotent_notexact}
+%    The claim is false. Take $G=\Sym_3$
+%    and $N=\langle(123)\rangle$. Then both $N\simeq C_3$ and $G/N\simeq C_2$ are nilpotent, but $G$ is not nilpotent. 
+%\end{sol}
+
+\begin{proposition}
+\label{pro:nilpotent_pgroups}
+Finite $p$-groups are nilpotent.
+\end{proposition}
+
+\begin{proof}
+We proceed by induction on $|G|$. The case $G=\{1\}$ is trivial. 
+Assume the result holds for $p$-groups of order $<|G|$. Since 
+$G$ is a $p$-group, $Z(G)\ne\{1\}$. By the inductive hypothesis, 
+$G/Z(G)$ is nilpotent. There exists $c$ such that 
+$\gamma_{c+1}(G/Z(G))=\{1\}$. 
+	
+Let $\pi\colon G\to G/Z(G)$ be the canonical map.  
+By Exercise~\ref{xca:gamma},
+\[
+\pi(\gamma_{c+1}(G))=\gamma_{c+1}(G/Z(G))=\{1\}. 
+\]
+Then $\gamma_{c+1}(G)\subseteq \ker\pi=Z(G)$. Hence
+$G$ is nilpotent, as 
+\[	
+\gamma_{c+2}(G)=[G,\gamma_{c+1}(G)]\subseteq [G,Z(G)]=\{1\}.\qedhere
+\]
+\end{proof}
+
+% \begin{theorem}
+% \label{thm:gamma}
+% If $G$ is a group, then $[\gamma_i(G),\gamma_j(G)]\subseteq
+% \gamma_{i+j}(G)$ for all $i,j\geq1$.	
+% \end{theorem}
+
+% \begin{proof}
+% We proceed by induction on $i$. The case $i=1$ is trivial, as
+% $[G,\gamma_j(G)]=\gamma_{j+1}(G)$ by definition. Assume that
+% the result holds for some $i\geq1$ and all $j\geq 1$. 
+	
+% First note that 
+% \begin{equation*}
+% [G,\gamma_i(G),\gamma_j(G)]\subseteq [G,\gamma_{i+j}(G)]=\gamma_{i+j+1}(G)
+% \end{equation*}
+% by the inductive hypothesis. Moreover, by the inductive hypothesis, 
+% \begin{equation*}
+% [\gamma_i(G),\gamma_j(G),G]=[\gamma_i(G),G,\gamma_j(G)]=[\gamma_{i}(G),\gamma_{j+1}(G)]\subseteq \gamma_{i+j+1}(G)
+% \end{equation*}
+% By using Exercise~\ref{xca:3subgroups} with $X=G$, $Y=\gamma_i(G)$ and $Z=\gamma_j(G)$,
+% we get that 
+% \[
+% [\gamma_j(G),G,\gamma_i(G)]\subseteq \gamma_{i+j+1}(G).
+% \]
+% Hence  
+% \[
+% [\gamma_{i+1}(G),\gamma_{j}(G)]=[\gamma_{j}(G),\gamma_{i+1}(G)]=[\gamma_j(G),G,\gamma_i(G)]\subseteq \gamma_{i+j+1}(G).\qedhere
+% \]
+% \end{proof}
+
+% \index{Weight of a commutator}
+% We may have to consider commutators with $n$ copies of the group that are not necessarily associated on the right. For example, if $n=3$, we might have something like 
+% \[ 
+% [G,G,G]=[G,[G,G]]
+% \]
+% or $[[G,G],G]$. These expressions will be called commutators of \emph{weight} three. 
+
+% \begin{corollary}
+% In a group $G$, every weight $n$ commutator is contained in 
+% $\gamma_n(G)$.
+% \end{corollary}
+
+% \begin{proof}
+% We proceed by induction on $n$. The case $n=1$ is trivial. Assume that $n\geq1$ and 
+% the result holds for all $j\leq n$. An arbitrary commutator of weight $n+1$ 
+% is of the form $[A,B]$, where $A$ is a commutator of weight $k$,
+% $B$ is a commutator of weight $l$ and $n+1=k+l$. Since $k\leq n$ and $l\leq n$, 
+% the inductive hypothesis implies that  $A\subseteq \gamma_k(G)$ and $B\subseteq
+% \gamma_l(G)$. Hence $[A,B]\subseteq [\gamma_k(G),\gamma_l(G)]\subseteq
+% \gamma_{k+l}(G)$ by the previous theorem.
+% \end{proof}
+
+% \begin{exercise}
+% \label{xca:inclusion}
+%     Let $G$ be a group. Prove that $G^{(k)}\subseteq \gamma_{2^k}(G)$ for all $k\geq1$. 
+% \end{exercise}
+
+% \begin{exercise}
+% \label{xca:derived_length}
+%     Let $G$ be a nilpotent group of class $m$. Prove that
+%     the derived length (i.e. 
+%     the length of the derived series) of $G$ is $\leq 1+\log_2m$.
+% \end{exercise}
+
+
+
+
+The following lemma is important. It states that nilpotent groups satisfy 
+the \emph{normalizer condition}. 
+
+\begin{lemma}
+\label{lem:normalizadora}
+\index{Normalizer condition}
+Let $G$ be a nilpotent group and let $H$ be a proper subgroup of $G$. Then 
+$H\subsetneq N_G(H)$.
+\end{lemma}
+
+\begin{proof}
+There exists $c$ such that 
+\[ 
+G=\gamma_1(G)\supseteq\cdots\supseteq\gamma_{c+1}(G)=\{1\}.
+\]
+Since 
+$\{1\}=\gamma_{c+1}(G)\subseteq H$ and $\gamma_1(G)\not\subseteq H$, 
+let $k$ be the smallest positive integer such that  $\gamma_k(G)\subseteq H$. 
+Since
+\[
+[H,\gamma_{k-1}(G)]\subseteq [G,\gamma_{k-1}(G)]=\gamma_k(G)\subseteq H,
+\]
+we obtain that  
+$xHx^{-1}\subseteq H$ for all $x\in\gamma_{k-1}(G)$,
+that is $\gamma_{k-1}(G)\subseteq N_G(H)$. If $N_G(H)=H$, then
+$\gamma_{k-1}(G)\subseteq H$, a contradiction to the minimality of $k$. 
+\end{proof}
+
+
+
+
+
+\begin{lemma}
+\label{lem:normalizador}
+Let $G$ be a finite group and $p$ a prime number dividing $|G|$. 
+If 
+$P\in\Syl_p(G)$, then 
+\[
+N_G(N_G(P))=N_G(P). 
+\]
+\end{lemma}
+
+\begin{proof}
+Let $H=N_G(P)$. Since $P$ is normal in $H$, $P$ is the only Sylow $p$-subgroup of $H$. 
+To prove that $N_G(H)=H$, it is enough to see that $N_G(H)\subseteq
+H$. Let $g\in N_G(H)$. Since  
+\[
+gPg^{-1}\subseteq gHg^{-1}=H,
+\]
+$gPg^{-1}\in\Syl_p(H)$ and $H$ has only one Sylow $p$-subgroup, 
+$P=gPg^{-1}$.  Hence $g\in N_G(P)=H$. 
+\end{proof}
+
+
+
+\begin{theorem}
+\label{thm:nilpotent:eq}
+Let $G$ be a finite group. The following statements are equivalent:
+\begin{enumerate}
+	\item $G$ is nilpotent. 
+	\item Every Sylow subgroup of $G$ is normal in $G$. 
+	\item $G$ is a direct product of its Sylow subgroups. 
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first prove that $(1)\implies(2)$. Let $P\in\Syl_p(G)$. We aim to prove that $P$ 
+is normal in $G$, that is $N_G(P)=G$. By Lemma \ref{lem:normalizador}, 
+$N_G(N_G(P))=N_G(P)$. Now the normalizer condition (Lemma \ref{lem:normalizadora}) implies that 
+$N_G(P)=G$.
+
+We now prove that $(2)\implies(3)$. Let $p_1,\cdots,p_k$ be the distinct prime factors of 
+$|G|$. For each $i\in\{1,\dots,k\}$, let  $P_i\in\Syl_{p_i}(G)$.
+By assumption, each $P_j$ is normal in $G$.
+
+We claim that $P_1\cdots P_j\simeq P_1\times\cdots\times P_j$ for all $j$.
+The case $j=1$ is trivial. So assume the result holds for some 
+$j\geq 1$. Since 
+\[
+N=P_1\cdots P_j\simeq P_1\times\cdots\times P_j
+\]
+is normal in $G$ and it has order coprime with $|P_{j+1}|$, 
+\[
+N\cap P_{j+1}=\{1\}.
+\]
+Hence 
+\[
+	NP_{j+1}\simeq N\times P_{j+1}\simeq P_1\times\cdots\times P_j\times P_{j+1}, 
+\]
+as $P_{j+1}$ is normal in $G$. 
+Since now $P_1\cdots P_k\simeq P_1\times\cdots\times P_k$ is a subgroup of 
+$G$ of order $|G|$, we conclude that $G=P_1\times\cdots\times P_k$.
+
+Finally, we prove that $(3)\implies(1)$. We just need to note that 
+every finite 
+$p$-group is nilpotent (Proposition~\ref{pro:nilpotent_pgroups}) and that a finite direct product
+of nilpotent groups is nilpotent. 
+%(ejercicio~\ref{exercise:HxK_nilpotent}).
+\end{proof}
+
+\begin{exercise}
+\label{xca:normalizadora}
+Let $G$ be a finite group. Prove that the following statements are equivalent:
+\begin{enumerate}
+	\item $G$ is nilpotent.
+	\item If $H\subsetneq G$ is a subgroup of $G$, then $H\subsetneq N_G(H)$.
+	\item Every maximal subgroup of $G$ is normal in $G$.
+\end{enumerate}
+\end{exercise}
+
+% \section{The Fitting subgroup}
+
+% \begin{definition}
+% \index{$p$-radical}
+% Let $G$ be a finite group and $p$ be a prime number. 
+% The \emph{$p$-radical} of $G$ is the subgroup 
+% \[
+% O_p(G)=\bigcap_{P\in\Syl_p(G)}P.
+% \]
+% \end{definition}
+
+% \begin{lemma}
+% \label{lem:core:Op(G)}
+% Let $G$ be a finite group and $p$ be a prime number. The following statements hold: 
+% \begin{enumerate}
+%     \item $O_p(G)$ is normal in $G$.
+%     \item If $N$ is a normal subgroup of $G$ contained in some 
+%     $P\in\Syl_p(G)$, then $N\subseteq O_p(G)$.
+% \end{enumerate}
+% \end{lemma}
+
+% \begin{proof}
+% Let $P\in\Syl_p(G)$. Let $G$ act on $G/P$ by left multiplication. There is a group homomorphism 
+% $\rho\colon G\to\Sym_{G/P}$ with kernel 
+% \begin{align*}
+% 		\ker\rho&=\{x\in G:\rho_x=\id\}\\
+% 		&=\{x\in G:xgP=gP\;\forall g\in G\}\\
+% 		&=\{x\in G:x\in gPg^{-1}\;\forall g\in G\}\\
+%     &=\bigcap_{g\in G}gPg^{-1}\\
+%     &=O_p(G).
+% \end{align*}
+% Then $O_p(G)$ is normal in $G$.
+
+% Let $N$ be a normal subgroup of $G$ such that $N\subseteq P$. Since 
+% $N=gNg^{-1}\subseteq gPg^{-1}$ for all $g\in G$, we conclude that 
+% $N\subseteq O_p(G)$.
+% \end{proof}
+
+% \begin{definition}
+% \index{Fitting!subgroup}
+% Let $G$ be a finite group and $p_1,\dots,p_k$ be the prime divisors of 
+% $|G|$. The \emph{Fitting subgroup} of $G$ is the subgroup 
+% \[
+% F(G)=O_{p_1}(G)\cdots O_{p_k}(G)
+% \]
+% \end{definition}
+
+% \begin{exercise}
+% \label{xca:Fitting_char}
+% Prove that $F(G)$ is characteristic in $G$.
+% \end{exercise}
+
+% % \begin{svgraybox}
+% % 	Let $f\in\Aut(G)$ y Let $p$ un primo. Como $f$ 
+% % 	permuta los $p$-subgrupos de Sylow de $G$, $f(O_p(G))=O_p(G)$. Luego
+% % 	$f(F(G))=F(G)$.
+% % \end{svgraybox}
+
+% \begin{example}
+% Let $G=\Sym_3$. Then $O_2(G)=\{1\}$ and $O_3(G)=\langle
+% (123)\rangle$. Hence $F(G)=\langle (123)\rangle$.
+% \end{example}
+
+% \begin{theorem}[Fitting]
+% \label{thm:Fitting}
+% \index{Fitting's theorem}
+% Let $G$ be a finite group. Then $F(G)$ is nilpotent and normal in $G$.
+% Moreover, $F(G)$ contains every nilpotent normal subgroup of $G$.
+% \end{theorem}
+
+% \begin{proof}
+% By definition, $|F(G)|=\prod_p|O_p(G)|$.
+% Since $O_p(G)\in\Syl_p(F(G))$, we conclude that $F(G)$ is nilpotent, as it contains 
+% a normal Sylow $p$-subgroup for every prime $p$. 
+% Hence $F(G)$ is nilpotent by Theorem~\ref{thm:nilpotent:eq}.
+
+% Let $N$ be a nilpotent normal subgroup of $G$ and $P\in\Syl_p(N)$. Since 
+% $N$ is nilpotent, $P$ is normal in $N$ and hence $P$ is the only 
+% Sylow $p$-subgroup of $N$. Thus $P$ is characteristic in $N$ and 
+% $P$ is normal in $G$. Thus $P\subseteq O_p(G)$ by Lemma~\ref{lem:core:Op(G)}.
+% Since $N$ is a direct product of its Sylow subgroups,
+% $N\subseteq F(G)$.
+% Therefore $N\subseteq O_p(G)$ by Lemma~\ref{lem:core:Op(G)}.
+% \end{proof}
+
+% \begin{corollary}
+% \label{cor:Z(G)subsetF(G)}
+% If $G$ is a finite group, then $Z(G)\subseteq F(G)$.
+% \end{corollary}
+
+% \begin{proof}
+% Since $Z(G)$ is nilpotent (in fact, it is abelian) and 
+% normal in $G$, by Fitting's theorem~\ref{thm:Fitting} we conclude that 
+% $Z(G)\subseteq F(G)$ 
+% \end{proof}
+
+% \begin{corollary}[Fitting]
+% \label{cor:Fitting}
+% Let $K$ and $L$ be nilpotent normal subgroups of a finite group $G$. 
+% Then $KL$ is nilpotent. 
+% \end{corollary}
+
+% \begin{proof}
+% By Fitting's theorem \ref{thm:Fitting}, $K\subseteq F(G)$ and 
+% $L\subseteq F(G)$. Then $KL\subseteq F(G)$ and $KL$ is nilpotent, as 
+% $F(G)$ is nilpotent. 
+% \end{proof}
+
+% \begin{corollary}
+% \label{cor:McapF(G)}
+% Let $N$ be a normal subgroup of a finite group $G$. Then 
+% $N\cap F(G)=F(N)$.
+% \end{corollary}
+
+% \begin{proof}
+% Since $F(N)$ is characteristic in $N$, $F(N)$ is normal in $G$. Then 
+% $F(N)\subseteq N\cap F(G)$ because $F(N)$ is nilpotent.  
+% Conversely, since $F(G)$ is normal in $G$, the subgroup $F(G)\cap N$ is normal in $N$. Since $F(G)\cap N$
+% is nilpotent, $F(G)\cap N\subseteq F(N)$. 
+% \end{proof}
+
+
+
+\section{Subnormality}
+
+\begin{definition}
+	\index{Subgroup!subnormal}
+	Let $G$ be a group. A subgroup $H$ of $G$ is said to be \emph{subnormal} in $G$ if there is a sequence 
+    of subgroups 
+	\[
+		H=H_0\subsetneq H_1\subsetneq\cdots\subsetneq H_k=G		
+	\]
+	with $H_i$ normal in $H_{i+1}$ for all $i\in\{0,\dots,k-1\}$. We allow $k=0$.
+\end{definition}
+
+\begin{example}
+	Let $G=\Sym_4$. Then $K=\{\id,(12)(34),(13)(24),(14)(23)\}$ is normal in $G$. 
+	The subgroup $L=\{\id,(12)(34)\}$ is subnormal in $G$ (and not normal). 
+\end{example}
+
+\begin{exercise}
+\label{xca:correspondence_subnormality}
+Let $f\colon G\to H$ be a surjective homomorphism.
+Prove that images and inverse images of subnormal
+subgroups are subnormal.
+\end{exercise}
+
+\begin{exercise}
+\label{xca:subnormal_intersection}
+    Let $S$ be a subnormal subgroup of $G$ and $K$ be an arbitrary subgroup of $G$. 
+    Prove that $S\cap K$ is subnormal in $K$. 
+\end{exercise}
+
+\begin{theorem}
+	\label{thm:subnormal}
+	Let $G$ be a finite group. Then $G$ is nilpotent if and only if every subgroup of $G$ is subnormal in $G$. 
+\end{theorem}
+
+\begin{proof}
+	Assume first that every subgroup of $G$ is subnormal in $G$. Let $H$ be a proper subgroup of $G$, where 
+	\[
+		H=H_0\subsetneq H_1\subsetneq\cdots\subsetneq H_k=G
+	\]
+	with $H_i$ normal in $H_{i+1}$. Since $H\subsetneq H_1\subseteq N_G(H)$, 
+	$G$ is nilpotent by Exercise~\ref{xca:normalizadora}.
+
+	Assume now that $G$ is nilpotent. Let $H$ be a subgroup of $G$.
+	We proceed by induction on $(G:H)$. If $(G:H)=1$, then $H=G$ and the theorem holds. If 
+	$H\ne G$, since $H\subsetneq N_G(H)$ by Lemma~\ref{lem:normalizadora}, 
+	\[
+		(G:N_G(H))<(G:H).
+	\]
+	By the inductive hypothesis, $N_G(H)$ is subnormal in $G$. Since $H$ is 
+	normal in $N_G(H)$, we conclude that $H$ is subnormal in $G$.
+\end{proof}
+
+%\index{Subgroup!central}
+
+\begin{bonus}
+	Let $G$ be a finite group and $K$ be a central subgroup of $G$ (that is, $K\subseteq Z(G)$).
+	Then $G$ is nilpotent if and only if $G/K$ is nilpotent. 
+\end{bonus}
+
+% \begin{proof}
+% 	If $G$ is nilpotent, then so is $G/K$. Conversely, let 
+% 	$\pi\colon G\to G/K$ be the canonical map and $U$ be a subgroup of $G$. Since 
+% 	$G/K$ is nilpotent, Theorem~\ref{thm:subnormal} implies that 
+% 	$\pi(U)$ is a subnormal subgroup of $G/K$. By the correspondence theorem, 
+%  	$UK$ is a subnormal subgroup of $G$. Since $K$ is central, $U$ is normal in 
+% 	$UK$. Hence $U$ is subnormal in $G$ and therefore $G$ is nilpotent by Theorem~\ref{thm:subnormal}.
+% \end{proof}
+
+% \begin{theorem}
+% 	\label{thm:F(G)subnormalidad}
+% 	Let $G$ be a finite group and $H$ be a subgroup of $G$. Then $H$ is nilpotent and subnormal in $G$ if and only if 
+%     $H\subseteq F(G)$.
+% \end{theorem}
+
+% \begin{proof}
+% 	Assume first that $H\subseteq F(G)$. Since $F(G)$ is nilpotent by Theorem~\ref{thm:Fitting}, 
+%     so is $H$. Moreover, since $H$ is subnormal in $F(G)$ (Theorem~\ref{thm:subnormal}) 
+%     and $F(G)$ is normal in $G$, $H$ is
+% 	subnormal in $G$.
+
+% 	Assume now that $H$ is nilpotent and subnormal in $G$. We proceed by induction on $|G|$. 
+%     If $H=G$, then the result holds. Assume then that $H\ne G$. Since $H$ is subnormal in $G$, there is a sequence 
+% 	\[
+% 		H=H_0\subsetneq H_1\subsetneq\cdots\subsetneq H_k=G
+% 	\]
+%     of subgroups of $G$ with $H_i$ normal in $H_{i+1}$ for all $i$. 
+% 	Let $M=H_{k-1}$. Since $M\ne G$ and $M$ is normal in $G$, 
+% 	$H\subseteq F(M)$ by the inductive hypothesis. Thus $H\subseteq F(M)=M\cap
+% 	F(G)\subseteq F(G)$ by Corollary~\ref{cor:McapF(G)}.
+% \end{proof}
+
+\section{Wielandt's lattice theorem}
+
+Before proving an important theorem of Wielandt, we need a lemma. 
+
+\begin{lemma}
+	\label{lem:McapN=1}
+	Let $M$ and $N$ be normal subgroups of $G$ such that $M\cap N=\{1\}$.
+	Then $M\subseteq C_G(N)$.
+\end{lemma}
+
+\begin{proof}
+	Then $[n,m]=(nmn^{-1})m^{-1}\in M$, since $M$ is
+normal in $G$. Moreover, 
+\[
+[n,m]=n(mn^{-1}m^{-1})\in N,
+\]
+ since $N$ is normal in 
+	$G$. Thus $[n,m]\in M\cap N=\{1\}$.
+\end{proof}
+
+% \begin{exercise}
+% \label{xca:characteristically_simple}
+% \index{Group!characteristically simple}
+%     A group $G$ is said to be \emph{characteristically simple} if $G$ is non-trivial 
+%     and has no proper non-trivial characteristic subgroups. 
+%     Prove that any minimal normal subgroup of $G$ is characteristically simple. 
+% \end{exercise}
+
+\begin{definition}
+    \index{Socle}
+    Let $G$ be a group. If $G$ admits minimal normal subgroups, the \emph{socle} of $G$ 
+    is defined as the subgroup $\Soc(G)$ of $G$ generated by all minimal normal subgroups of $G$. If $G$ admits no minimal normal subgroups, 
+    then $\Soc(G)=\{1\}$. 
+\end{definition}
+
+For example, $\Soc(\Z)=\{0\}$ and $\Soc(\SL_2(3))\simeq C_2$. 
+
+\begin{exercise}
+    \label{xca:socle_characteristic}
+    Prove that the socle of a group is a characteristic subgroup. 
+\end{exercise}
+
+Let $G$ be a finite group and $N$ be a non-trivial normal subgroup of $G$. Then 
+$N$ contains a minimal normal subgroup of $G$. Since 
+$\Soc(G)$ is generated by the minimal normal subgroups of $G$, 
+$N\cap\Soc(G)\ne\{1\}$. In particular, the socle of a non-trivial finite group is always non-trivial. 
+
+
+
+% \begin{exercise}
+% \label{xca:Soc_direct_product}
+% % Robinson 3.3.11 with $\Omega=Inn(G)$
+%     Prove that the socle of a group is a direct product of minimal normal subgroups. 
+% \end{exercise}
+
+% \begin{exercise}
+% \label{xca:caracteristically_simple}
+% % Robinson 3.3.15, page 87
+% Prove the following statements:
+%     \begin{enumerate}
+%         \item A direct product of isomorphic simple groups is characteristically simple.
+%         \item A characteristically simple group with at least one minimal normal subgroup is a direct product of isomorphic simple groups. 
+%     \end{enumerate}
+% \end{exercise}
+
+\begin{theorem}[Wielandt]
+	\label{thm:MsubsetNG(S)}
+    \index{Wielandt's!theorem}
+	Let $G$ be a finite group. If $S$ is a subnormal subgroup of $G$ and 
+	$M$ is a minimal normal subgroup of $G$, then $M\subseteq N_G(S)$.
+\end{theorem}
+
+\begin{proof}
+	We proceed by induction on $|G|$. If $S=G$ the result holds. So assume that 
+	$S\ne G$.  Since $S$ is subnormal in $G$, there exists a sequence 
+	\[
+		S=S_0\subsetneq S_1\subsetneq\cdots\subsetneq S_{k-1}\subsetneq S_k=G
+	\]
+    of subgroups of $G$ such that $S_i$ is normal in $S_{i+1}$ for all $i$. 
+	Let $N=S_{k-1}$. 
+
+	If $M\cap N\ne\{1\}$, then $M\subseteq N$ (since $M$ and $N$ are both normal in $G$, 
+	$M\cap N=M$ by the minimality of $M$). We claim that 
+	$M\subseteq\Soc(N)$.  Since $M\ne\{1\}$ and $M$ is normal in $N$,
+	$M\cap\Soc(N)\ne\{1\}$. Moreover, since $\Soc(N)$ is characteristic in $N$ and $N$ is 
+	normal in $G$, it follows that $\Soc(N)$ is normal in $G$. Hence $M\cap\Soc(N)$ is a normal subgroup of $G$. 
+	Since $\{1\}\ne M\cap\Soc(N)\subseteq M$, we conclude that 
+	$M\cap\Soc(N)=M$ by the minimality of $M$. By the inductive hypothesis, 
+	every minimal normal subgroup of $N$ normalizes $S$. Thus 
+	$\Soc(N)\subseteq N_N(S)\subseteq N_G(S)$ and therefore 
+	\[
+	M\subseteq\Soc(N)\subseteq N_G(S).
+	\]
+	If $M\cap N=1$, Lemma~\ref{lem:McapN=1} implies that 
+	\[
+	M\subseteq C_G(N)\subseteq C_G(S)\subseteq N_G(S). \qedhere
+	\]
+\end{proof}
+
+\begin{corollary}
+    Let $G$ be a finite group and $S$ be a subnormal subgroup of $G$. Then 
+    \[
+    \Soc(G)\subseteq N_G(S).
+    \]
+\end{corollary}
+
+% \begin{proof}
+% 	By Theorem~\ref{thm:MsubsetNG(S)}, every minimal normal subgroup of $G$ is contained in $N_G(S)$. Then 
+% 	$\Soc(G)=\langle M:M\text{ minimal normal subgroup of $G$}\rangle\subseteq N_G(S)$.
+% \end{proof}
+
+\begin{theorem}[Wielandt]
+	\label{thm:STsubnormal}
+    \index{Wielandt's lattice theorem}
+	Let $G$ be a finite group and $S$ and $T$ be subnormal subgroups of $G$. Then $S\cap T$ and 
+	$\langle S,T\rangle$ are subnormal in $G$.
+\end{theorem}
+
+\begin{proof}
+	% We first prove that $S\cap T$ is subnormal in $G$. Since subnormality is a transitive relation, it is enough to see that 
+	% $S\cap T$ is subnormal in $T$.
+	% Since $S$ is subnormal in $G$, there exists a sequence 
+	% \[
+	% 	S=S_0\subsetneq S_1\subsetneq \cdots\subsetneq S_k=G
+	% \]
+    % of subgroups of $G$ such that $S_i$ is normal in $S_{i+1}$ for all $i$. 
+	% Each $S_{j-1}\cap T$ is normal in $S_j\cap T$. Then $S\cap T$ is 
+	% subnormal in $T$.
+	By Exercise~\ref{xca:subnormal_intersection},
+	$S\cap T$ is subnormal in $T$. Since $T$ is
+	subnormal in $G$, so is $S\cap T$.
+	
+	We now prove that $\langle S,T\rangle$ is subnormal in $G$.  
+	We proceed by induction on $|G|$. Assume that $G\ne\{1\}$. Let $M$ be a minimal normal subgroup of $G$ and 
+    $\pi\colon G\to G/M$ be the canonical map. Since 
+	both $\pi(S)$ and $\pi(T)$ are subnormal in $G/M$ and $|G/M|<|G|$,
+	the inductive hypothesis implies that 
+	\[
+	\pi(\langle S,T\rangle M)=\pi(\langle S,T\rangle)=\langle \pi(S),\pi(T)\rangle
+	\]
+	is subnormal in $G/M$. By the correspondence theorem, $\langle S,T\rangle M$ is 
+	subnormal in $G$. Theorem~\ref{thm:MsubsetNG(S)}
+	implies that $M\subseteq N_G(S)$ and $M\subseteq N_G(T)$. Hence $M\subseteq
+	N_G(\langle S,T\rangle)$. Since $\langle S,T\rangle$ is normal in
+	$\langle S,T\rangle M$ and $\langle S,T\rangle M$ is subnormal in $G$, we conclude that 
+	$\langle S,T\rangle$ is subnormal in $G$.
+\end{proof}
+
+
+\section{Wielandt's zipper theorem}
+
+\begin{theorem}[Wielandt]
+	\index{Wielandt's!zipper theorem}
+	\label{thm:zipper}
+	Let $G$ be a finite group and $S$ be a subgroup of $G$ subnormal in every 
+    proper subgroup of $G$ containing $S$. If $S$ is not subnormal in $G$, 
+    then there exists a unique maximal subgroup of $G$ containing $S$. 
+\end{theorem}
+
+\begin{proof}
+	We proceed by induction on $(G:S)$. The case $(G:S)=1$ is trivial.
+
+	Since $S$ is not subnormal in $G$, $N_G(S)\ne G$. Then $S\subseteq
+	N_G(S)\subseteq M$ for some maximal subgroup $M$ of $G$. Assume that 
+	$S\subseteq K$ for some maximal subgroup $K$ of $G$. We claim that 
+	$K=M$. Since $S\subseteq K\ne G$, $S$ is subnormal in $K$ by assumption. If $S$ is 
+	normal in $K$, then $K\subseteq N_G(S)\subseteq M$. Hence $K=M$, by the maximality of $K$. 
+	If $S$ is not normal in $K$, choose a shortest sequence 
+	$S_0,\dots,S_m$ of subgroups of $K$ such that 
+	\[
+		S=S_0\subsetneq S_1\subsetneq\cdots\subsetneq S_m=K,
+	\]
+    where $S_i$ is normal in $S_{i+1}$ for all $i$. By the minimality of $m$,  
+	$S$ is not normal in $S_2$. Let $x\in S_2$ be such that $xSx^{-1}\ne S$ and 
+	$T=\langle S,xSx^{-1}\rangle\subseteq K$. 
+
+    Note that $xSx^{-1}$ satisfies the assumptions on $S$. In fact, let $H$ be a proper subgroup of $G$
+	containing $xSx^{-1}$.
+    Then $S$ is subnormal in $x^{-1}Hx$ and therefore 
+    $xSx^{-1}$ is subnormal in $H$. 
+    
+	Since $xSx^{-1}\subseteq xS_1x^{-1}=S_1\subseteq N_G(S)$, we obtain that 
+	$T\subseteq N_G(S)\subseteq M$. Moreover, $S$ is normal in $T$. Thus $T\ne G$. 
+
+	We claim that $T$ satisfies the assumptions on $S$. If $T$ is subnormal in $G$, then, since 
+	$S$ is normal in $T$, $S$ is subnormal in $G$, a contradiction. If $H$ is a proper subgroup of $G$ 
+    containing $T$, then, since 
+	$S\subseteq H$, $S$ is subnormal in $H$. Moreover, $xSx^{-1}$ is subnormal in $H$. Hence 
+	$T$ is subnormal in $H$ by Theorem~\ref{thm:STsubnormal}.
+
+	Since $S\subsetneq T$, $(G:T)<(G:S)$. By the inductive hypothesis, $T$ is contained in a unique maximal subgroup of $G$. Therefore
+	$K=M$, since $T\subseteq M$ and 
+	$T\subseteq K$.
+\end{proof}
+
+Before giving an application, we need a lemma. 
+
+\begin{lemma}
+	\label{lem:H=G}
+	Let $G$ be a group and $H$ be a subgroup of $G$. If $(xHx^{-1})H=G$ for some 
+	$x\in G$, then $H=G$.
+\end{lemma}
+
+\begin{proof}
+	Write $x=uv$ for some $u\in xHx^{-1}$ and $v\in H$. Since $u\in xHx^{-1}$ and
+	$u^{-1}x=v\in H$, we obtain that $H=vHv^{-1}=u^{-1}(xHx^{-1})u=xHx^{-1}$. Thus
+	$G=H$. 
+\end{proof}
+
+Recall that two subgroups $S$ and $T$ of a group $G$ are said to be
+\emph{permutable} if $ST=TS$. 
+
+\begin{theorem}
+	Let $G$ be a finite group and $S$ be a subgroup of $G$ permutable with any of
+	its conjugates. Then $S$ is subnormal in $G$. 
+\end{theorem}
+
+\begin{proof}
+	We proceed by induction on $|G|$. Assume that $S$ is subnormal in 
+	every subgroup $H$ such that $S\subseteq H\subsetneq G$.  If $S$ is not subnormal in $G$, 
+	then, by Theorem~\ref{thm:zipper}, there exists a unique maximal subgroup $M$ of $G$ 
+	such that $S\subseteq M$. Let $x\in G$ and 
+	$T=xSx^{-1}$. Since $TS=ST$, $ST$ is a subgroup of $G$. By Lemma~\ref{lem:H=G}, $ST\ne G$ (because $S\ne G$). Thus 
+	$ST$ is contained in some maximal subgroup of $G$. Since 
+	$S\subseteq ST$ and $S$ is contained in a unique maximal subgroup of $G$, we conclude that 
+	$T\subseteq ST\subseteq M$.  Since \[ 
+	S^G=\langle xSx^{-1}:x\in
+	G\rangle\subseteq M\ne G,
+	\]
+	the inductive hypothesis implies that $S$ is subnormal in
+	$S^G$. Hence $S$ is subnormal in $G$ since $S^G$ is normal in $G$, a contradiction. 
+\end{proof}
+
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}
