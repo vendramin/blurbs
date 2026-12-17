@@ -12,6 +12,7 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [baumslag_wiegold.pdf](https://github.com/vendramin/blurbs/blob/main/baumslag_wiegold.pdf) | The Baumslag–Wiegold theorem on finite nilpotent groups |
 | [berkovich.pdf](https://github.com/vendramin/blurbs/blob/main/berkovich.pdf) | Berkovich's theorem on subgroups of minimal index |
 | [biorderable.pdf](https://github.com/vendramin/blurbs/blob/main/biorderable.pdf) | Bi-orderable groups |
+| [burnside.pdf](https://github.com/vendramin/blurbs/blob/main/burnside.pdf) | Burnside's normal $p$-complement theorem |
 | [chermak_delgado.pdf](https://github.com/vendramin/blurbs/blob/main/chermak_delgado.pdf) | The Chermak–Delgado subgroup |
 | [conjugacy.pdf](https://github.com/vendramin/blurbs/blob/main/conjugacy.pdf) | Bounds for the number of conjugacy classes |
 | [convex.pdf](https://github.com/vendramin/blurbs/blob/main/convex.pdf) | Convex sets and sum of squares |
