@@ -1,7 +1,7 @@
 \documentclass[12pt]{amsproc}
 \usepackage{mynotes}
 
-\renewcommand{\course}{}
+\renewcommand{\course}{The transfer map and Schur's commutator theorem}
 
 \title{\course}
 \author{Leandro Vendramin -- Vrije Universiteit Brussel}
@@ -14,18 +14,39 @@ Please send comments and corrections to
 \begin{document}
 
 \begin{abstract}
-	...
+We introduce the transfer homomorphism and discuss
+several applications to finite and infinite groups.
+In particular, we prove Schur's theorem on the
+finiteness of the commutator subgroup of a group
+whose center has finite index.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
+Let $G$ be a group and $H$ be a subgroup of $G$
+of finite index. Is there a natural way to construct
+a group homomorphism from $G$ to the abelianization
+of $H$?
+
+The answer is yes. The construction is known as
+the transfer homomorphism and has several interesting
+applications. For example, Gauss's lemma on quadratic
+residues can be interpreted as a computation of
+the transfer homomorphism.
+
+We will also use the transfer to prove a theorem
+of Schur: If the center of a group $G$ has finite
+index, then $[G,G]$ is finite. We conclude with
+some results related to the converse of Schur's
+theorem.
+
 \section{The transfer map}
 
 If $H$ is a subgroup of $G$, recall that 
-a \textbf{transversal} of $H$ in $G$ is a complete
-set of coset representatives of $G/H$. 
+a \emph{left transversal} of $H$ in $G$ is a complete
+set of representatives of the left cosets $xH$ of $H$ in $G$.
 
 \begin{lemma}
 	\label{lem:d:transfer}
@@ -33,29 +54,34 @@ set of coset representatives of $G/H$.
 	and $S$ be transversals of $H$ in $G$ and let $\alpha\colon H\to H/[H,H]$
 	be the canonical map. Then 
 	\[
-		d(R,S)=\prod \alpha(rs^{-1}),
+		d(R,S)=\prod\alpha(r^{-1}s),
 	\]
 	where the product is taken over all pairs 
-	$(r,s)\in R\times S$ such that $Hr=Hs$,
+	$(r,s)\in R\times S$ such that $rH=sH$,
 	is well-defined and satisfies the following properties:
 	\begin{enumerate}
 		\item $d(R,S)^{-1}=d(S,R)$.
-		\item $d(R,S)d(S,T)=d(R,T)$ for all transversal $T$ of $H$ in $G$.
-		\item $d(Rg,Sg)=d(R,S)$ for all $g\in G$.
-		\item $d(Rg,R)=d(Sg,S)$ for all $g\in G$.
+		\item $d(R,S)d(S,T)=d(R,T)$ for every transversal $T$ of $H$ in $G$.
+		%\item $d(Rg,Sg)=d(R,S)$ for all $g\in G$.
+		%\item $d(Rg,R)=d(Sg,S)$ for all $g\in G$.
+		\item $d(gR,gS)=d(R,S)$ for all $g\in G$.
+		\item $d(R,gR)=d(S,gS)$ for all $g\in G$.
 	\end{enumerate}
 \end{lemma}
 
 \begin{proof}
 	The product that defines $d(R,S)$ is well-defined since $H/[H,H]$ is 
-	an abelian group. The first three claim are trivial. Let us prove
+	an abelian group. The first three claims are trivial. Let us prove
 	4). By 2), 
 	\[
-		d(Rg,Sg)d(Sg,S)d(S,R)=d(Rg,S)d(S,R)=d(Rg,R).
+d(R,S)d(S,gS)d(gS,gR)
+=d(R,gS)d(gS,gR)=d(R,gR).
 	\]
 	Since $H/[H,H]$ is abelian, 1) and 3) imply that 	
 	\[
-		d(Rg,Sg)d(Sg,S)d(S,R)=d(R,S)d(S,R)d(Sg,S)=d(Sg,S).\qedhere
+		%d(Rg,Sg)d(Sg,S)d(S,R)=d(R,S)d(S,R)d(Sg,S)=d(Sg,S).\qedhere
+		d(R,S)d(S,gS)d(gS,gR)
+=d(R,S)d(S,R)d(S,gS)=d(S,gS).\qedhere
 	\]
 \end{proof}
 
@@ -64,7 +90,7 @@ set of coset representatives of $G/H$.
 	Let $G$ be a group and $H$ be a finite-index subgroup of $G$. The map 	
 	\[
 		\nu\colon G\to H/[H,H],\quad
-		g\mapsto d(Rg,R),
+		g\mapsto d(R,gR),
 	\]
 	does not depend on the transversal $R$ of $H$ in $G$ and is a group
 	homomorphism. 
@@ -74,9 +100,11 @@ set of coset representatives of $G/H$.
 	The previous lemma implies that the map does not depend on the transversal used. 
 	Moreover, $\nu$ is a group homomorphism, as 
 	\begin{align*}
-		\nu(gh)&=d(R(gh),R)
-		=d(R(gh),Rh)d(Rh,R)
-		=d(Rg,R)d(Rh,R)=\nu(g)\nu(h).\qedhere
+		\nu(gh)&=d(R,ghR)
+=d(R,gR)d(gR,ghR)\\
+&=d(R,gR)d(R,hR)=\nu(g)\nu(h).\qedhere
+		% =d(R(gh),Rh)d(Rh,R)
+		% =d(Rg,R)d(Rh,R)=\nu(g)\nu(h).\qedhere
 	\end{align*}
 \end{proof}
 
@@ -85,34 +113,46 @@ The theorem justifies the following definition:
 \begin{definition}
 \index{Transfer homomorphism}
 	Let $G$ be a group and $H$ be a finite-index subgroup of $G$. The
-	\textbf{transfer map} of $G$ in $H$ is the group homomorphism 
+	\emph{transfer map} of $G$ in $H$ is the group homomorphism 
 	\[
 		\nu\colon G\to H/[H,H],
 		\quad
-		g\mapsto d(Rg,R),
+		g\mapsto d(R,gR),
 	\]
 	of Theorem~\ref{thm:transfer}, where $R$ is some transversal of $H$ in $G$.
 \end{definition}
 
 We need methods for computing the transfer map. If $H$ is a subgroup of 
-$G$
-and $(G:H)=n$, let $T=\{x_1,\dots,x_n\}$ be a transversal of $H$. For $g\in G$ let  
+$G$ of index $n$, let $T=\{x_1,\dots,x_n\}$ be a transversal of $H$. For $g\in G$ let  
 \[
-	\nu(g)=\prod \alpha(xy^{-1}),
+	%\nu(g)=\prod \alpha(xy^{-1}),
+\nu(g)=\prod\alpha(x^{-1}y),	
 \]
-where the product is taken over all pairs $(x,y)\in (Tg)\times T$ such that $Hx=Hy$
-and $\alpha\colon H\to H/[H,H]$ is the canonical map. 
-If we write 
-$x=x_ig$ for some $i\in\{1,\dots,n\}$, then  
-$Hx_ig=Hx_{\sigma(i)}$ for some permutation $\sigma\in\Sym_n$. Thus 
+where the product is taken over all pairs
+$(x,y)\in T\times(gT)$ such that $xH=yH$
+%where the product is taken over all pairs $(x,y)\in (Tg)\times T$ such that $Hx=Hy$
+and 
 \[
-	\nu(g)=\prod_{i=1}^n\alpha(x_igx_{\sigma(i)}^{-1}).
+\alpha\colon H\to H/[H,H]
+\]
+is the canonical map. 
+If we write 
+%$x=x_ig$ for some $i\in\{1,\dots,n\}$, then  
+$y=gx_i$ for some $i\in\{1,\dots,n\}$, then
+$gx_iH=x_{\sigma(i)}H$ for some permutation
+$\sigma\in\Sym_n$. Thus
+%$Hx_ig=Hx_{\sigma(i)}$ for some permutation $\sigma\in\Sym_n$. Thus 
+\[
+	%\nu(g)=\prod_{i=1}^n\alpha(x_igx_{\sigma(i)}^{-1}).
+\nu(g)=\prod_{i=1}^n\alpha(x_{\sigma(i)}^{-1}gx_i).	
 \]
 The cycle structure of $\sigma$ turns out to be important. 
 For example, if $\sigma=(12)(345)$ and $n=5$, then a direct calculation shows that 
 \[
-\prod_{i=1}^5\alpha\left(x_igx_{\sigma(i)}^{-1}\right)
-=\alpha(x_1g^2x_1^{-1})\alpha(x_3g^3x_3^{-1}).
+\prod_{i=1}^5\alpha\left(x_{\sigma(i)}^{-1}gx_i\right)
+=\alpha(x_1^{-1}g^2x_1)\alpha(x_3^{-1}g^3x_3).
+%\prod_{i=1}^5\alpha\left(x_igx_{\sigma(i)}^{-1}\right)
+%=\alpha(x_1g^2x_1^{-1})\alpha(x_3g^3x_3^{-1}).
 \]
 This is precisely the content of the following lemma. 
 
@@ -132,6 +172,10 @@ This is precisely the content of the following lemma.
 % 	where $\alpha\colon H\to H/[H,H]$ is the canonical map.
 % \end{lemma}
 
+% From now on, we use left transversals. Note that
+% if $T$ is a left transversal of $H$ in $G$, then
+% $T^{-1}$ is a right transversal of $H$ in $G$.
+
 \begin{lemma}
 	\label{lem:transfer}
 	Let $G$ be a group and $H$ be a subgroup of index $n$. Let 
@@ -147,13 +191,13 @@ This is precisely the content of the following lemma.
 \end{lemma}
 
 \begin{proof}
-	For each $i$ there exist $h_1,\dots,h_n\in H$ and $\sigma\in\Sym_n$ such that 
-	$gt_i=t_{\sigma(i)}h_i$. Write $\sigma$ as a product of disjoint cycles, say 
+	There exist $h_1,\dots,h_n\in H$ and $\sigma\in\Sym_n$ such that 
+	$gt_i=t_{\sigma(i)}h_i$ for all $i$. Write $\sigma$ as a product of disjoint cycles including cycles of length one, say 
 	\[
 		\sigma=\alpha_1\cdots\alpha_m.
 	\]
 
-	Let $i\in\{1,\dots,n\}$ and write 
+	Let $i\in\{1,\dots,m\}$ and write 
 	$\alpha_i=(j_{1}\cdots j_{n_i})$. Since   
 	\[
 		g t_{j_k}=t_{\sigma(j_k)}h_{j_k}=\begin{cases}
@@ -161,7 +205,7 @@ This is precisely the content of the following lemma.
 			t_{j_{k+1}}h_{j_k} & \text{otherwise},
 		\end{cases}
 	\]
-	then 
+	it follows that
 	\begin{align*}
 	t_{j_1}^{-1}g^{n_i}t_{j_1}
 	&=t_{j_1}^{-1}g^{n_i-1}gt_{j_1}\\
@@ -169,10 +213,17 @@ This is precisely the content of the following lemma.
 	&=t_{j_1}^{-1}g^{n_i-2}gt_{j_2}h_{j_1}\\
 	&=t_{j_1}^{-1}g^{n_i-2}t_{j_3}h_{j_2}h_{j_1}\\
 	&\phantom{=}\vdots\\
-	&=t_{j_1}^{-1}gt_{j_{n_i}}h_{n_{i-1}}\cdots h_{j_2}h_{j_1}\\
+	&=t_{j_1}^{-1}gt_{j_{n_i}}h_{j_{n_i-1}}\cdots h_{j_2}h_{j_1}\\
 	&=t_{j_1}^{-1}t_{j_1}h_{j_{n_i}}\cdots h_{j_2}h_{j_1}\in H. 	
 	\end{align*}
-	Thus $s_i=t_{j_1}\in T$. It only remains to note that $\nu(g)=h_1\cdots h_n$. 
+	%Thus $s_i=t_{j_1}\in T$. It only remains to note that $\nu(g)=h_1\cdots h_n$.
+	Thus we may take $s_i=t_{j_1}$. It only remains
+to note that
+\[
+\nu(g)=d(T,gT)
+=\prod_{i=1}^n\alpha(t_{\sigma(i)}^{-1}gt_i)
+=\prod_{i=1}^n\alpha(h_i).\qedhere
+\]
 \end{proof}
 
 % \begin{proof}
@@ -191,19 +242,21 @@ This is precisely the content of the following lemma.
 % 	$\nu(g)=\prod_{j=1}^k \alpha(t_ig^{n_i}t_i^{-1}$). 
 % \end{proof}
 
-Gauss's lemma in number theory gives conditions for an integer to be a quadratic residue. The lemma appears in some proof of the quadratic reciprocity. Gauss's Lemma is basically a computation of the transfer homomorphism. 
+Gauss's lemma, used in some proofs of quadratic
+reciprocity, is basically a computation of the
+transfer homomorphism.
 
 \begin{exercise}[Gauss' lemma]
 	\index{Gauss'!lemma}
-	Let $p$ be a prime number. Let $G=\F_p^\times$ and $H=\{-1,1\}$. 
+	Let $p$ be an odd prime number. Let $G=\F_p^\times$ and $H=\{-1,1\}$. 
     \begin{enumerate} 
-    \item Prove that the transfer homomorphism 
+    \item Prove that the transfer homomorphism is given by 
 	\[
 		\nu\colon G\to H,\quad
 		\nu(x)=x^{\frac{p-1}{2}}=\legendre{x}{p}=\begin{cases}
 			1 & \text{if $x$ is a square},\\
 			-1 & \text{otherwise}.
-		\end{cases}.
+		\end{cases}
 	\]
 	\item For a transversal $T=\{1,2,\dots,\frac{p-1}{2}\}$ and elements $x\in G$ and $t\in T$, let 
  	\[
@@ -236,7 +289,7 @@ Gauss's lemma in number theory gives conditions for an integer to be a quadratic
 \begin{proof}
 	If $i\in\{1,\dots,n\}$, there exists  a unique $j\in\{1,\dots,n\}$ such that 
     $gt_i\in
-	s_jH$. Thus $gt_i=s_jh_i$ for a unique $h_i\in H$. Thus we have constructed a 
+	s_jH$. Thus $gt_i=s_jh_i$ for a unique $h_i\in H$. This defines a map 
 	$\sigma\colon\{1,\dots,n\}\to\{1,\dots,n\}$, $\sigma(i)=j$.  We need to show that 
 	$\sigma\in\Sym_n$. It is enough to prove that $\sigma$ is injective. If
 	$\sigma(i)=\sigma(k)=j$, since $gt_i=s_jh_i$ and $gt_k=s_jh_k$, we obtain that 
@@ -251,10 +304,14 @@ Gauss's lemma in number theory gives conditions for an integer to be a quadratic
 \end{theorem}
 
 \begin{proof}
-	Assume that $P$ is abelian. Let $T=\{t_1,\dots,t_n\}$ be a transversal of $P$ in $G$. Since 
-	$[G,G]\cap Z(G)$ is a normal subgroup of $G$, we may assume that 
-	$P\cap [G,G]\cap Z(G)\ne\{1\}$. Let $z\in P\cap [G,G]\cap Z(G)\setminus\{1\}$. 
- 
+	Assume that $P$ is abelian. Let $T=\{t_1,\dots,t_n\}$ be a transversal of $P$ in $G$. 
+	%Since 
+	%$[G,G]\cap Z(G)$ is a normal subgroup of $G$, we may assume that 
+	%$P\cap [G,G]\cap Z(G)\ne\{1\}$. 
+	%Let $z\in P\cap [G,G]\cap Z(G)\setminus\{1\}$. 
+ Since $p$ divides $|[G,G]\cap Z(G)|$, there exists
+$z\in [G,G]\cap Z(G)$ of order $p$. Since $z$ is
+central, $z\in P$.
     Let $\nu\colon G\to P$ be the transfer homomorphism. We compute  
     $\nu(z)$ with Lemma~\ref{lem:sigma}. For $i\in\{1,\dots,n\}$, let 
     $x_1,\dots,x_n\in P$ and $\sigma\in\Sym_n$ be such that 
@@ -286,9 +343,9 @@ Another application:
     $n_1,\dots,n_k$ such that $n_1+\cdots+n_k=n$ and elements 
 	$t_1,\dots,t_k$ of a transversal of $Z(G)$ in $G$ such that 
 	\[
-		\nu(g)=\prod_{i=1}^k t_ig^{n_1}t_i^{-1}.
+		\nu(g)=\prod_{i=1}^k t_i^{-1}g^{n_i}t_i.
 	\]
-	Since $g^{n_i}\in Z(G)$ for all $i\in\{1,\dots,k\}$ (as $t_ig^{n_i}t_i^{-1}\in Z(G)$), 
+	Since $g^{n_i}\in Z(G)$ for all $i\in\{1,\dots,k\}$ (as $t_i^{-1}g^{n_i}t_i\in Z(G)$), 
 	it follows that 
 	\[
 	\nu(g)=g^{n_1+\cdots+n_k}=g^n.
@@ -300,15 +357,20 @@ The same idea implies the following property:
 
 \begin{exercise}
 \label{xca:K_central}
-	If $G$ is a group and $K$ is a central subgroup of finite index $n$, then
-	$(gh)^n=g^nh^n$ for all $g,h\in G$.	
+	% If $G$ is a group and $K$ is a central subgroup of finite index $n$, then
+	% $(gh)^n=g^nh^n$ for all $g,h\in G$.	
+	If $G$ is a group and $K$ is a central subgroup of
+finite index $n$, prove that the transfer homomorphism
+$\nu\colon G\to K$ is given by $\nu(g)=g^n$.
+In particular, $(gh)^n=g^nh^n$ for all $g,h\in G$.
 \end{exercise}
 
 \begin{proposition}
 	\label{prop:semidirecto}
 	Let $G$ be a finite group and $H$ a central subgroup of index $n$, where 
-	$n$ is coprime with $|H|$. Then
-	$G\simeq N\rtimes H$.
+	$n$ is coprime to $|H|$. Then
+	there exists a normal subgroup $N$ of $G$ such that
+$G=N\rtimes H$.
 \end{proposition}
 
 \begin{proof}
@@ -331,13 +393,13 @@ The same idea implies the following property:
 	The composition $f\colon H\hookrightarrow G\xrightarrow{\nu} H$ is a group homomorphism. 
 	We claim that it is an isomorphism. It is injective: If $h^n=1$, then 
 	$|h|$ divides both $|H|$ and $n$. Since $n$ and $|H|$ are
-	coprime, $h=1$. It is surjectice: Since $n$ and $|H|$ are coprime, there exists 
+	coprime, $h=1$. It is surjective: Since $n$ and $|H|$ are coprime, there exists 
 	$m\in\Z$ such that $nm\equiv 1\bmod |H|$. If $h\in H$, then $h^m\in
 	H$ and $\nu(h^m)=h^{nm}=h$. 
 	
-	Let $N=\ker f$. We claim that $G=N\rtimes H$. 
+	Let $N=\ker\nu$. We claim that $G=N\rtimes H$. 
 	By definition, $N$ is normal in $G$ and $N\cap
-	H=\{1\}$. To show that $G=NH$ note that 
+	H=\ker f=\{1\}$. To show that $G=NH$ note that 
 	$|NH|=|N||H|$ and $G/N\simeq H$.
 \end{proof}
 
@@ -366,21 +428,27 @@ application to infinite groups taken from Serre's book
 \begin{proof}
 	We may assume that $G$ contains a finite-index normal subgroup isomorphic to $\Z$. Indeed, 
 	if $H$ is a finite-index subgroup of $G$ such that $H\simeq\Z$, then 
-	$K=\cap_{x\in G}xHx^{-1}$ is a non-trivial normal subgroup of $G$ (because $K=\Core_G(H)$ and 
-	$G$ has no torsion) and hence $K\simeq\Z$ (because  
-	$K\subseteq H$) and $(G:K)=(G:H)(H:K)$ is finite.
+	\[
+	K=\bigcap_{x\in G}xHx^{-1}=\Core_G(H)
+	\]
+	is a normal
+subgroup of finite index in $G$. Since $G$ is infinite,
+$K\ne\{1\}$ and hence $K\simeq\Z$, as $K\subseteq H$. 
 	The action of $G$ on $K$ by conjugation induces a group homomorphism  
-	$\epsilon\colon G\to\Aut(K)$. Since $\Aut(K)\simeq\Aut(\Z)=\{-1,1\}$, 
+	\[
+	\epsilon\colon G\to\Aut(K).
+	\]
+	Since $\Aut(K)\simeq\Aut(\Z)=\{-1,1\}$, 
 	there are two cases to consider.
 	
-	Assume first that $\epsilon=\id$. Since $K\subseteq Z(G)$, let
+	Assume first that $\epsilon=1$. Since $K\subseteq Z(G)$, let
 	$\nu\colon G\to K$ be the transfer homomorphism. By
 	Proposition~\ref{pro:center} (more precisely, 
 	by Exercise \ref{xca:K_central}), $\nu(g)=g^n$, where $n=(G:K)$. Since
 	$G$ has no torsion, $\nu$ is injective. Thus
 	$G\simeq\Z$ because it is isomorphic to a subgroup of $K$.
 
-	Assume now that $\epsilon\ne\id$. Let $N=\ker\epsilon\ne G$. Since
+	Assume now that $\epsilon\ne1$. Let $N=\ker\epsilon\ne G$. Since
 	$K\simeq\Z$ is abelian, $K\subseteq N$. The result proved in the previous paragraph 
 	applied to $\epsilon|_N=1$ implies that $N\simeq\Z$, as 
 	$N$ contains a finite-index subgroup isomorphic to $\Z$. Let $g\in G\setminus N$. 
@@ -398,21 +466,21 @@ application to infinite groups taken from Serre's book
 	Therefore $g^4=1$, a contradiction since $g\ne1$ and $G$ has no torsion.
 \end{proof}
 
-\section{Dietzman's theorem}
+\section{Dietzmann's theorem}
 
 \begin{theorem}[Dietzmann]
 	\index{Dietzmann's theorem}
 	\label{thm:Dietzmann} 
-	Let $G$ be a group and $X\subseteq G$ be a finite subset of $G$ closed by
-	conjugation. If there exists $n$ such that $x^n=1$ for all $x\in X$, then
+	Let $G$ be a group and $X\subseteq G$ be a finite subset of $G$ closed under 
+	conjugation. If there exists a positive integer $n$ such that $x^n=1$ for all $x\in X$, then
 	$\langle X\rangle$ is a finite subgroup of $G$.
 \end{theorem}
 
 \begin{proof}
 	Let $S=\langle X\rangle$. Since $x^{-1}=x^{n-1}$, every element of $S$ can be 
 	written as a finite product of elements of $X$. 
-	Fix $x\in X$. We claim that if $x\in X$ appears $k\geq 1$ times 
-	in the word $s$, then we can write $s$ as a product of $m$
+	Fix $x\in X$. We claim that if $x$ appears $k\geq1$
+times in a word $s$ of length $m$, then we can write $s$ as a product of $m$
 	elements of $X$, where the first $k$ elements are equal to $x$. Suppose that 
 	\[
 	s=x_1x_2\cdots x_{t-1}xx_{t+1}\cdots x_m,
@@ -433,8 +501,8 @@ application to infinite groups taken from Serre's book
 	$X$, where $m$ is minimal. We need to show that 
 	$m\leq (n-1)|X|$. 
 	If $m>(n-1)|X|$, 
-	then at least one $x\in X$ appears exactly $n$ 
-	times in the representation of 
+	then at least one $x\in X$ appears at least $n$ times
+	in the representation of 
 	$s$. Without loss of generality, we write 
 	\[
 		s=x^nx_{n+1}\cdots x_m=x_{n+1}\cdots x_m,
@@ -457,10 +525,14 @@ application to infinite groups taken from Serre's book
 	$|X|\leq n^2$.
 	A routine calculation shows that the map 
 	\[
-		\varphi\colon X\to G/Z(G)\times G/Z(G),\quad [x,y]\mapsto (xZ(G),yZ(G)),
+	\varphi\colon G/Z(G)\times G/Z(G)\to X,\quad
+(xZ(G),yZ(G))\mapsto [x,y],
 	\]
-	is well-defined. It is, moreover, 
-	injective: if $(xZ(G),yZ(G))=(uZ(G),vZ(G))$, then $u^{-1}x\in Z(G)$, 
+	is well-defined and surjective. Indeed, if
+	\[
+	(xZ(G),yZ(G))=(uZ(G),vZ(G)),
+	\]
+	 then $u^{-1}x\in Z(G)$, 
 	$v^{-1}y\in Z(G)$. Thus 
 	\begin{align*}
 		[u,v]&=uvu^{-1}v^{-1}=uv(u^{-1}x)x^{-1}v^{-1}=xvx^{-1}(v^{-1}y)y^{-1}=xyx^{-1}y^{-1}=[x,y].
@@ -487,10 +559,9 @@ application to infinite groups taken from Serre's book
     \end{enumerate}
 \end{exercise}
 
-We conclude the section with some results similar to that of Schur. 
+We conclude the section with some results similar to Schur's theorem. 
 
-\begin{theorem}[Niroomand]
-\index{Niroomand's theorem}
+\begin{theorem}
 \label{thm:Niroomand}
 	If the set of commutators of a group $G$ is finite, then 
 	$[G,G]$ is finite.
@@ -510,7 +581,7 @@ We conclude the section with some results similar to that of Schur.
 	$h\in H$, then $hh_ih^{-1}=ch_i$ for some $c\in C$. Thus the conjugacy class of each 
 	$h_i$ contains at most as many elements as $C$. This implies that 
 	\[
-		|H/Z(H)|=|H/\cap_{i=1}^{2k} C_H(h_i)|\leq\prod_{i=1}^{2k} (H:C_H(h_i))\leq |C|^{2k}.
+		|H/Z(H)|=|H/\bigcap_{i=1}^{2k} C_H(h_i)|\leq\prod_{i=1}^{2k} (H:C_H(h_i))\leq |C|^{2k}.
 	\]
 	Since $H/Z(H)$ is finite, $[H,H]$ is finite. Hence  
 	$[G,G]=\langle C\rangle\subseteq [H,H]$ 
@@ -520,7 +591,7 @@ We conclude the section with some results similar to that of Schur.
 \begin{theorem}[Hilton--Niroomand]
 	\index{Hilton--Niroomand theorem}
 	\label{thm:HiltonNiroomand}
-	Let $G$ be a finitely generated group. If $[G,G]$ is finite and $G/Z(G)$ is generated by
+	Let $G$ be a group. If $[G,G]$ is finite and $G/Z(G)$ is generated by
 	$n$ elements, then  
 	\[
 	|G/Z(G)|\leq |[G,G]|^n. 
@@ -532,10 +603,9 @@ We conclude the section with some results similar to that of Schur.
 	\[
 		f\colon G/Z(G)\to [G,G]\times\cdots\times [G,G],
 		\quad
-		y\mapsto ([x_1,y],\dots,[x_n,y]).
+		yZ(G)\mapsto ([x_1,y],\dots,[x_n,y]).
 	\]
 	Note that $f$ is well-defined: If $y\in G$ and $z\in Z(G)$, then $[x_i,y]=[x_i,yz]$ for all $i$. 
-	Then $f(yz)=f(y)$.
 	 
 	The map $f$ is injective. Assume that $f(xZ(G))=f(yZ(G))$. Then 
 	$[x_i,x]=[x_i,y]$ for all $i\in\{1,\dots,n\}$. For each $i$ we compute  
@@ -543,18 +613,16 @@ We conclude the section with some results similar to that of Schur.
 		[x^{-1}y,x_i] &= x^{-1}[y,x_i]x[x^{-1},x_i]\\
 		&=x^{-1}[y,x_i][x_i,x]x=x^{-1}[x_i,y]^{-1}[x_i,x]x=x^{-1}[x_i,y]^{-1}[x_i,y]x=1.
 	\end{align*}
-	This implies that $x^{-1}y\in Z(G)$. Indeed, since  
-	every $g\in G$ can be written as $g=x_kz$ for some $k\in\{1,\dots,n\}$ and some $z\in Z(G)$, 
-	it follows that 
-    \[
-    [x^{-1}y,g]=[x^{-1}y,x_kz]=[x^{-1}y,x_k]=1.
-    \]
+Since $G=\langle x_1,\dots,x_n,Z(G)\rangle$ and
+$x^{-1}y$ commutes with each $x_i$, it follows that
+$x^{-1}y\in Z(G)$.
     Since $f$ is injective, 
 	$|G/Z(G)|\leq |[G,G]|^n$. 
 \end{proof}
 
 \begin{exercise}
-    Prove Theorem~\ref{thm:HiltonNiroomand} from Theorem~\ref{thm:Niroomand}. 
+Prove Theorem~\ref{thm:HiltonNiroomand} using the
+argument of the proof of Theorem~\ref{thm:Niroomand}.
 \end{exercise}
 
 
