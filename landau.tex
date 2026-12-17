@@ -45,14 +45,14 @@ We start with the following lemma.
 \end{lemma}
 
 \begin{proof}
+  The case $k=1$ is clear. Assume that $k\geq2$. 
   Suppose $0 < n_1 \leq n_2 \leq \cdots \leq n_k$. Then $n_1 \leq k$.
-  We prove by induction that 
+  We claim that 
   \[
     n_j \leq \frac{k+1-j}{1-\left(\frac{1}{n_1}+\cdots+\frac{1}{n_{j-1}}\right)}
   \]
   for all $j \in \{2,\dots,k\}$.
-  The case $k=1$ is clear. Assume that $k\geq2$. 
-  Since for each $j \in \{2,\dots,k\}$, $n_j \geq n_2$, $1 \leq \frac{1}{n_1}+\frac{k-1}{n_2}$ and hence $n_2 \leq \frac{k-1}{1-\frac{1}{n_1}}$. 
+Let $2\leq j\leq k$. Since $n_p\geq n_j$ for all $p\geq j$, $n_j \geq n_2$, $1 \leq \frac{1}{n_1}+\frac{k-1}{n_2}$ and hence $n_2 \leq \frac{k-1}{1-\frac{1}{n_1}}$. 
   Now let $3\leq j\leq k$ and assume that the result
   holds for $j-1$. Since $n_p\geq n_j$ for all $p\geq j$,
   \[

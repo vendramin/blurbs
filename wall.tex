@@ -464,45 +464,45 @@ the claim follows from Lemma~\ref{lem:multiplicity-free},
 as distinct irreducible characters of $G/K$ give distinct
 irreducible characters of $G$ by composition with $\pi$.
 
-\begin{lemma}
-\label{lem:kernel}
-    Let $G$ be a finite solvable group and $M$ be a maximal subgroup of $G$. If $M$ is core-free, then 
-    \[
-    \ker\Ind_M^G\Tchar_M=\bigcap\{\ker\chi:\chi\in\Irr(G)\text{ such that }\langle\Ind_M^G\Tchar_M,\chi\rangle\ne0\}.
-    \]
-    Thus $\ker\Ind_M^G\Tchar_M$ is the intersection of the kernels of the irreducible constituents 
-    of $\Ind_M^G\Tchar_M$.
-\end{lemma}
+% \begin{lemma}
+% \label{lem:kernel}
+%     Let $G$ be a finite solvable group and $M$ be a maximal subgroup of $G$. If $M$ is core-free, then 
+%     \[
+%     \ker\Ind_M^G\Tchar_M=\bigcap\{\ker\chi:\chi\in\Irr(G)\text{ such that }\langle\Ind_M^G\Tchar_M,\chi\rangle\ne0\}.
+%     \]
+%     Thus $\ker\Ind_M^G\Tchar_M$ is the intersection of the kernels of the irreducible constituents 
+%     of $\Ind_M^G\Tchar_M$.
+% \end{lemma}
 
-\begin{proof}
-    By Lemma~\ref{lem:multiplicity-free}, every irreducible constituent of 
-    $\Ind_M^G\Tchar_M$ appears with multiplicity one, that is 
-    \[
-    \Ind_M^G\Tchar_M=\sum_{j=1}^k\chi_j
-    \]
-    for some subset $\{\chi_1,\dots,\chi_k\}\subseteq\Irr(G)$. If $g\in\ker\chi_1\cap\cdots\cap\ker\chi_k$, then
-    $\chi_j(g)=\chi_j(1)$ for all $j\in\{1,\dots,k\}$. Thus 
-    \[
-    \sum_{j=1}^k\chi_j(g)=(\Ind_M^G\Tchar_M)(g)=(\Ind_M^G\Tchar_M)(1)=\sum_{j=1}^k\chi_j(1). 
-    \]
-    Conversely, let $g\in\ker\Ind_M^G\Tchar_M$. 
-    Then 
-    \[
-    \sum_{j=1}^k\chi_j(g)=(\Ind_M^G\Tchar_M)(g)=(\Ind_M^G\Tchar_M)(1)=\sum_{j=1}^k\chi_j(1).
-    \]
-    Assume that there exists 
-    $i\in\{1,\dots,k\}$ such that 
-    $g\not\in\ker\chi_i$. Then 
-$\operatorname{Re}\chi_i(g)<\chi_i(1)$, since
-$|\chi_i(g)|\leq\chi_i(1)$ and $\chi_i(g)\ne\chi_i(1)$.
-Taking real parts gives
-\[
-\sum_{j=1}^k\chi_j(1)
-=\sum_{j=1}^k\operatorname{Re}\chi_j(g)
-<\sum_{j=1}^k\chi_j(1),
-\]
-    a contradiction. 
-\end{proof}
+% \begin{proof}
+%     By Lemma~\ref{lem:multiplicity-free}, every irreducible constituent of 
+%     $\Ind_M^G\Tchar_M$ appears with multiplicity one, that is 
+%     \[
+%     \Ind_M^G\Tchar_M=\sum_{j=1}^k\chi_j
+%     \]
+%     for some subset $\{\chi_1,\dots,\chi_k\}\subseteq\Irr(G)$. If $g\in\ker\chi_1\cap\cdots\cap\ker\chi_k$, then
+%     $\chi_j(g)=\chi_j(1)$ for all $j\in\{1,\dots,k\}$. Thus 
+%     \[
+%     \sum_{j=1}^k\chi_j(g)=(\Ind_M^G\Tchar_M)(g)=(\Ind_M^G\Tchar_M)(1)=\sum_{j=1}^k\chi_j(1). 
+%     \]
+%     Conversely, let $g\in\ker\Ind_M^G\Tchar_M$. 
+%     Then 
+%     \[
+%     \sum_{j=1}^k\chi_j(g)=(\Ind_M^G\Tchar_M)(g)=(\Ind_M^G\Tchar_M)(1)=\sum_{j=1}^k\chi_j(1).
+%     \]
+%     Assume that there exists 
+%     $i\in\{1,\dots,k\}$ such that 
+%     $g\not\in\ker\chi_i$. Then 
+% $\operatorname{Re}\chi_i(g)<\chi_i(1)$, since
+% $|\chi_i(g)|\leq\chi_i(1)$ and $\chi_i(g)\ne\chi_i(1)$.
+% Taking real parts gives
+% \[
+% \sum_{j=1}^k\chi_j(1)
+% =\sum_{j=1}^k\operatorname{Re}\chi_j(g)
+% <\sum_{j=1}^k\chi_j(1),
+% \]
+%     a contradiction. 
+% \end{proof}
 
 \begin{lemma}
     Let $G$ be a finite solvable group and $M$ be a  
@@ -851,26 +851,28 @@ Thus $\chi^0(x^{-1}gx)=\chi(1)$ for all $x\in G$. In particular, $x^{-1}gx\in\ke
     of $\Ind_M^G\Tchar_M$. Prove that $\ker\chi=\Core_GM$. 
 \end{exercise}
 
-\begin{sol}{xca:kernel_constituent}
-    We first prove that $\ker\chi\subseteq\Core_GM$. If not, $G=(\ker\chi)M$ because $M$ is a maximal subgroup of $G$.
+% \begin{sol}{xca:kernel_constituent}
+%     We first prove that $\ker\chi\subseteq\Core_GM$. If not, $G=(\ker\chi)M$ because $M$ is a maximal subgroup of $G$.
     
-    We claim that $\Res_M^G\chi\in\Irr(M)$. Let $\rho\colon G\to\GL(V)$ be a representation with character $\chi$.  
-    Every $g\in G$ can be written as $g=xm$ for $x\in\ker\chi$ and $m\in M$. 
-   Thus $\rho_g=\rho_m$ and hence $\rho(G)=\rho(M)$.
-	It follows that $\Res_M^G\chi$ is irreducible.
+%     We claim that $\Res_M^G\chi\in\Irr(M)$. Let $\rho\colon G\to\GL(V)$ be a representation with character $\chi$.  
+%     Every $g\in G$ can be written as $g=xm$ for $x\in\ker\chi$ and $m\in M$. 
+%    Thus $\rho_g=\rho_m$ and hence $\rho(G)=\rho(M)$.
+% 	It follows that $\Res_M^G\chi$ is irreducible.
 
-    By Frobenius' reciprocity, 
-    \[
-    0\ne\langle\chi,\Ind_M^G\Tchar_M\rangle=\langle\Res_M^G\chi,\Tchar_M\rangle.
-    \]
- Hence $\Res_M^G\chi=\Tchar_M$. Thus $M\subseteq\ker\chi$
-and $G=(\ker\chi)M=\ker\chi$, a contradiction to
-$\chi\ne\Tchar_G$. Therefore $\ker\chi\subseteq\Core_GM$.
+%     By Frobenius' reciprocity, 
+%     \[
+%     0\ne\langle\chi,\Ind_M^G\Tchar_M\rangle=\langle\Res_M^G\chi,\Tchar_M\rangle.
+%     \]
+%  Hence $\Res_M^G\chi=\Tchar_M$. Thus $M\subseteq\ker\chi$
+% and $G=(\ker\chi)M=\ker\chi$, a contradiction to
+% $\chi\ne\Tchar_G$. Therefore $\ker\chi\subseteq\Core_GM$.
 
-    Conversely, by Exercise~\ref{xca:kernel_ind},
-$\Core_GM=\ker(\Ind_M^G\Tchar_M)\subseteq\ker\chi$,
-since $\chi$ is a constituent of $\Ind_M^G\Tchar_M$.
-\end{sol}
+%     Conversely, by Exercise~\ref{xca:kernel_ind},
+% $\Core_GM=\ker(\Ind_M^G\Tchar_M)\subseteq\ker\chi$,
+% %since $\chi$ is a constituent of $\Ind_M^G\Tchar_M$.
+% since a representation affording $\chi$ is a direct summand
+% of the permutation representation of $G$ on $G/M$.
+% \end{sol}
 
 
 

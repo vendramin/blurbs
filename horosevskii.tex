@@ -347,10 +347,16 @@ or my
 	Since $f(M)$ is characteristic in $M$ and $M$ is normal
 in $G$, $f(M)$ is normal in $G$. 
 	%Since $M$ is normal in $G$, $f(M)$ is normal in $G$. 
-	Thus $f(M)\subseteq\Core_G(A)=\{1\}$. In particular, since $B$ is normal in $M=EB$ (because $M$ is abelian), $M/B$ is a $p$-group. Since $B\subseteq M$,  $f(B)=\{1\}$. Moreover, since 
-	$B\subseteq A$ is cyclic, Equation~\eqref{eq:(M:B)leq|B|} implies that  
-	$(M:B)<|B|\leq p$. Thus $M=B\subseteq A$ and $M=E=\{1\}$ (because 
-	$M$ is normal in $G$ and $\Core_G(A)=K=\{1\}$ is the largest normal subgroup of $G$ contained in $A$), a contradiction. 
+	% Thus $f(M)\subseteq\Core_G(A)=\{1\}$. In particular, since $B$ is normal in $M=EB$ (because $M$ is abelian), $M/B$ is a $p$-group. Since $B\subseteq M$,  $f(B)=\{1\}$. Moreover, since 
+	% $B\subseteq A$ is cyclic, Equation~\eqref{eq:(M:B)leq|B|} implies that  
+	% $(M:B)<|B|\leq p$. Thus $M=B\subseteq A$ and $M=E=\{1\}$ (because 
+	% $M$ is normal in $G$ and $\Core_G(A)=K=\{1\}$ is the largest normal subgroup of $G$ contained in $A$), a contradiction. 
+	Thus $f(M)\subseteq\Core_G(A)=\{1\}$.
+Since $B$ is cyclic and $f(B)=\{1\}$, $|B|\leq p$.
+By~\eqref{eq:(M:B)leq|B|}, $(M:B)<|B|\leq p$.
+Since $(M:B)=(E:E\cap B)$ is a power of $p$,
+$M=B\subseteq A$. Since $M$ is normal in $G$,
+$E\subseteq M\subseteq\Core_G(A)=\{1\}$, a contradiction.
 	
 	\begin{claim}
 		$Z(M)$  is cyclic. 

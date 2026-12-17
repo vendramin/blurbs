@@ -82,48 +82,44 @@ such that $0\ne v-w\in\Z^n$.
 \end{theorem}
 
 \begin{proof}
-    We will prove the case $n=2$. 
-    The general case is completely analogous. 
-    For $P=(a,b)\in\Z^2$, 
-    let 
-    \begin{align*}
-        C_{P}&=\{(x,y)\in\R^2:a\leq x<a+1\text{ and }b\leq y<b+1\},\\
-        S_{P}&=S\cap C_{P}.
-    \end{align*}
-    Then $\{C_P:P\in\Z^2\}$ is a partition of $\R^2$. Moreover, 
-    $\{S_P:P\in\Z^2,\,S_P\ne\emptyset\}$
+For $P\in\Z^n$, let
+\[
+C_P=P+[0,1)^n,\quad S_P=S\cap C_P.
+\]
+    Then $\{C_P:P\in\Z^n\}$ is a partition of $\R^n$. Moreover, 
+    $\{S_P:P\in\Z^n,\,S_P\ne\emptyset\}$
     is a partition of $S$ with  
     only finitely many 
     of the $S_P$ being non-empty (because $S$ is bounded). In particular, 
     \[
-    \sum_{P\in\Z^2}\vol(S_{P})=\vol(S)>1.
+    \sum_{P\in\Z^n}\vol(S_{P})=\vol(S)>1.
     \]
-    For $P\in\Z^2$, let 
+    For $P\in\Z^n$, let 
     \[ 
     T_{P}=-P+S_{P}=\{-P+v:v\in S_{P}\}.
     \]
-    Note that each $T_P$ is contained in the unit square $C_{(0,0)}$ 
-    with lower left vertex $(0,0)$. Thus   
+    Note that each $T_P$ is contained in the unit cube
+    $C_0=[0,1)^n$. Thus
     \[
-    T=\bigcup_{P\in\Z^2}T_P\subseteq C_{(0,0)}
+    T=\bigcup_{P\in\Z^n}T_P\subseteq C_{0}
     \]
     and therefore $\vol(T)\leq 1$. 
     Since translations do not change volumes, 
     \[ 
     \vol(S_P)=\vol(T_P)
     \]
-    for all $P\in\Z^2$.  
+    for all $P\in\Z^n$.  
     This implies that the sets $T_P$ cannot be pairwise disjoint (otherwise, 
     \[
-    \vol(T)=\sum_{P\in\Z^2}\vol(T_P)=\sum_{P\in\Z^2}\vol(S_P)=\vol(S)>1,
+    \vol(T)=\sum_{P\in\Z^n}\vol(T_P)=\sum_{P\in\Z^n}\vol(S_P)=\vol(S)>1,
     \]
-    a contradiction). Therefore there exist $P,Q\in\Z^2$ such that $P\ne Q$ and 
+    a contradiction). Therefore there exist $P,Q\in\Z^n$ such that $P\ne Q$ and 
     $T_P\cap T_Q\ne\emptyset$. Let $u\in T_P\cap T_Q$. Write 
     $u=-P+v=-Q+w$ for some $v\in S_P$ and $w\in S_Q$. Then 
     \[
     v-w=(P+u)-(Q+u)=P-Q\ne 0.
     \]
-    Moreover, $v-w\in\Z^2$. 
+    Moreover, $v-w\in\Z^n$. 
 \end{proof}
 
 \section{Minkowski's theorem}

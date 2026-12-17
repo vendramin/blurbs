@@ -1,5 +1,8 @@
 \documentclass[12pt]{amsproc}
 \usepackage{mynotes}
+\usepackage{xr-hyper}
+
+\externaldocument[schur_zassenhaus:]{schur_zassenhaus}[https://github.com/vendramin/blurbs/blob/main/schur_zassenhaus.pdf]
 
 \renewcommand{\course}{Hall's theorems on solvable groups}
 
@@ -35,21 +38,24 @@ prime divisor $p$ of $|G|$ implies that $G$ is solvable.
 
 \section{Wielandt's solvability theorem}
 
-\begin{lemma}
-\label{lem:minimal_normal}
+\begin{exercise}
+\label{xca:minimal_normal}
 Let $M$ be a minimal normal subgroup of $G$. If $M$ is solvable and finite,
 then $M$ is an elementary abelian $p$-group for some prime number $p$.
-\end{lemma}
+\end{exercise}
 
-\begin{proof}
-Since $M$ is solvable, $[M,M]\subsetneq M$. Moreover, $[M,M]$ is normal in $G$, as
-$[M,M]$ is characteristic in $M$ and $M$ is normal in $G$. Since $M$ is minimal normal,
-$[M,M]=\{1\}$. Hence $M$ is abelian.
+For a proof, see Lemma~\ref{schur_zassenhaus:lem:minimal_normal} of my note on the 
+\href{https://github.com/vendramin/blurbs/blob/main/schur_zassenhaus.pdf}{Schur--Zassenhaus theorem}.
 
-Since $M$ is finite, there is a prime number $p$ such that $\{1\}\ne P=\{x\in
-M:x^p=1\}\subseteq M$.  Since $P$ is characteristic in $M$, $P$ is normal in
-$G$. By minimality, $P=M$.
-\end{proof}
+% \begin{proof}
+% Since $M$ is solvable, $[M,M]\subsetneq M$. Moreover, $[M,M]$ is normal in $G$, as
+% $[M,M]$ is characteristic in $M$ and $M$ is normal in $G$. Since $M$ is minimal normal,
+% $[M,M]=\{1\}$. Hence $M$ is abelian.
+
+% Since $M$ is finite, there is a prime number $p$ such that $\{1\}\ne P=\{x\in
+% M:x^p=1\}\subseteq M$.  Since $P$ is characteristic in $M$, $P$ is normal in
+% $G$. By minimality, $P=M$.
+% \end{proof}
 
 \begin{lemma}
 	\label{lemma:4Wielandt}
@@ -117,7 +123,7 @@ is
     Assume first that $H=\{1\}$. Then 
     $|G|=(G:H)$ is coprime with $(G:K)$ and thus $G=K$ is solvable. 
     Assume now that  
-    $H\ne \{1\}$. Let $M$ be a minimal normal subgroup of $H$. By Lemma~\ref{lem:minimal_normal}, 
+    $H\ne \{1\}$. Let $M$ be a minimal normal subgroup of $H$. By Exercise~\ref{xca:minimal_normal}, 
     $M$ is a $p$-group for some prime number $p$. 
     Without loss of generality, we may assume that $p$ does not divide $(G:K)$ (otherwise, if $p$ divides $(G:K)$, then 
     $p$ does not divide $(G:L)$ and we just need to interchange $K$ and $L$). 
@@ -240,7 +246,7 @@ always admits a subgroup of order $m$.
 	We want to show that $G$ admits a
 	subgroup of order $m$. We proceed by induction on $|G|$. Let $K$ be a minimal
 	normal subgroup of $G$ and $\rho\colon G\to G/K$ be the canonical map. Since $G$
-	is solvable, $K$ is a $p$-group (Lemma~\ref{lem:minimal_normal}).
+	is solvable, $K$ is a $p$-group (Exercise~\ref{xca:minimal_normal}).
 	
 	There are two cases to consider. Assume first that $p$ divides $m$. Since
 	$|G/K|<|G|$, the inductive hypothesis and the correspondence theorem imply that
@@ -288,7 +294,7 @@ always admits a subgroup of order $m$.
 	We may assume that $G\ne\{1\}$. We proceed by induction on $|G|$.  Let $H$
 	and $K$ be Hall $\pi$-subgroups of $G$. Let $M$ be a minimal normal subgroup of 
     $G$ and $\rho\colon G\to G/M$ be the canonical map. Since $G$ is solvable, 
-	$M$ is a $p$-group for some prime number $p$ (Lemma~\ref{lem:minimal_normal}). 
+	$M$ is a $p$-group for some prime number $p$ (Exercise~\ref{xca:minimal_normal}). 
 	Note that $(G/M:HM/M)=(G:HM)$ divides $(G:H)$. 
     Since $\rho(H)$ and $\rho(K)$ are both Hall 
 	$\pi$-subgroups of $G/M$, by the inductive hypothesis, 
