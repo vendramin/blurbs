@@ -125,7 +125,7 @@ condition implies
 
 \begin{example}
     Let $A$ be an algebra. The category 
-    $\mathrm{Rep}(A)$ of representations of $A$. 
+    $\mathrm{Rep}(A)$ of representations of $A$. The morphisms are the $A$-linear maps.
 \end{example}
 
 \begin{example}
@@ -238,7 +238,8 @@ is defined.
     $$
     H\circ F\simeq\id_{\cC},\qquad F\circ H\simeq\id_{\cD},
     $$
-    where $\id_{\cC}$ and $\id_{\cD}$ are the identity functors.
+    where $\id_{\cC}$ and $\id_{\cD}$ are the identity functors. 
+    In this case we write $\cC\simeq\cD$.
 \end{definition}
 
 \section{Modules over a matrix algebra}
@@ -354,7 +355,8 @@ $X^\alpha$ are precisely the submodules of $X$. In particular,
     \[
     g(a\cdot v)=\alpha(a)\cdot g(v)
     \]
-    for all $a\in M_n(K)$ and $v\in K^{n\times 1}$. Hence 
+    for all $a\in M_n(K)$ and $v\in K^{n\times 1}$. Since $\alpha$ fixes the scalar matrices,
+$g$ is $K$-linear. Hence 
     $\alpha(a)=gag^{-1}$ for all $a\in M_n(K)$. 
 \end{proof}
 

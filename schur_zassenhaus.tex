@@ -524,7 +524,7 @@ Hence $H$ is a complement of $N$ in $G$.
 	Since $K=G$ (because there is no proper subgroup $K$ such that $G=NK$), 
 	$\pi(N)=\{1\}$, as 
 	\[
-		\pi(Z(N))=\pi(N)\cap\pi(K)=\pi(N)\cap\pi(G)=\pi(N).
+		\{1\}=\pi(N)\cap\pi(K)=\pi(N)\cap\pi(G)=\pi(N).
 	\]
 	Thus $N\subseteq Z(N)$ is abelian. By Theorem~\ref{thm:SchurZassenhaus:abeliano}, the subgroup $N$ 
     admits a complement. 
@@ -581,8 +581,7 @@ as $U=U\cap HN=H(U\cap N)$ by Dedekind's lemma.
 %	$U\cap N$ en $U$.
 
 	\begin{claim}
-		If there is a normal subgroup $L$ of $G$ such that $\pi(N)$ is normal in 
-		$\pi(G)$, where $\pi\colon G\to G/L$ is the canonical map, then 
+		Let $L$ be a normal subgroup of $G$ and $\pi\colon G\to G/L$ be the canonical map. Then
     	$\pi(G)$ satisfies the theorem's assumptions with respect to $\pi(N)$.
 		In this case, if $H$  is a complement of $N$ in $G$, then $\pi(H)$ 
 		is a complement of $\pi(N)$ in $\pi(G)$.
@@ -710,7 +709,8 @@ and $|N|$ and $(G:N)$ are coprime, at least one of these groups has odd order.
 	$(G:N)$, then, by the inductive hypothesis, $G/N$ has a maximal subgroup 
  	$M_1$ of index a power of $p$. By the correspondence theorem, 
   $M=\pi^{-1}(M_1)$ is a maximal subgroup of $G$ of index a power of $p$. 
-  If $p$ does not divide $(G:N)$, then $p$ divides $|N|$. Thus 
+  If $p$ does not divide $(G:N)$, then $p$ divides
+$|N|$ and hence $p=q$. Thus
 	$N\in\Syl_p(G)$. Since $N$ is normal in $G$ and $|N|$ and $|G/N|$ are coprime, by Theorem~\ref{thm:SchurZassenhaus}, 
 	there exists a complement $K$ of $N$ in $G$, that is, $G=NK$ and $N\cap K=\{1\}$. Let 
 	$M$ be a maximal subgroup containing $K$. Then $(G:M)$ is a power of $p$. 

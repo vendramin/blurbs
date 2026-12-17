@@ -220,11 +220,11 @@ k(G)>k(G/G^{(1)})=(G:G^{(1)}).
     this inequality and using
     that 
     \[
-    (G:G^{(i)})^2k(G)>(G:G^{(i+1)}),
+    (G:G^{(i)})^2k(G)\geq(G:G^{(i+1)}),
     \]
     it follows that 
     \[
-    k(G)^{2^{i+1}}>(G:G^{(i)})^2k(G)^2>(G:G^{(i+1)})k(G).\qedhere
+    k(G)^{2^{i+1}}>(G:G^{(i)})^2k(G)^2\geq(G:G^{(i+1)})k(G).\qedhere
     \]
 \end{proof}
 
@@ -242,7 +242,10 @@ with kernel $N$. See~\cite[Lemma~1]{MR1164592}.
 \begin{proof}
     Since $N$ is normal in $G$, $k(G)=k_G(N)+k_G(G\setminus N)$, where 
     $k_G(X)$ denotes the number of $G$-conjugacy classes in the normal subset $X$. If $g_1,g_2\in G\setminus N$
-    are conjugate in $G$, then $g_1N$ and $g_2N$ are conjugate in $G/N$. Thus
+    are conjugate in $G$, then $g_1N$ and $g_2N$ are conjugate in $G/N$. 
+    Moreover, every conjugacy class of $G/N$ different
+    from $\{N\}$ contains $gN$ for some $g\in G\setminus N$.
+    Thus
     \[
     k_G(G\setminus N)\geq k(G/N)-1.
     \]
@@ -253,16 +256,15 @@ with kernel $N$. See~\cite[Lemma~1]{MR1164592}.
     $n$ and $gng^{-1}$ are conjugate in $N$. Conversely, if there exists $x\in N$ such that
     $xnx^{-1}=gng^{-1}$, then $x^{-1}g\in C_G(n)$ and therefore $g\in xC_G(n)\subseteq NC_G(n)$. 
     
-    Let $n_1,\dots,n_k$ be representatives of $G$-classes in $N$ different from $\{1\}$. Then
+    Let $n_1,\dots,n_r$ be representatives of $G$-classes in $N$ different from $\{1\}$. Then
     using that $N\subseteq NC_G(n_i)$ for all $i$, it follows that 
     \[
-    k(N)-1=k_N(N\setminus\{1\})=\sum_{i=1}^k (G:NC_G(n_i))\leq \sum_{i=1}^k (G:N)=k(G:N),
+    k(N)-1=k_N(N\setminus\{1\})=\sum_{i=1}^r (G:NC_G(n_i))\leq \sum_{i=1}^r (G:N)=r(G:N),
     \]
-    where $k=k_G(N)-1$. Thus
+    where $r=k_G(N)-1$. Thus
     \[
-    k_G(N)\geq1+\frac{k(N)-1}{(G:N)}. 
+    k_G(N)\geq1+\frac{k(N)-1}{(G:N)}.\qedhere
     \]
-    From this the claim follows.
 \end{proof}
 
 \begin{exercise}
