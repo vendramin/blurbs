@@ -1,0 +1,694 @@
+\documentclass[12pt]{amsproc}
+\usepackage{mynotes}
+
+\renewcommand{\course}{Berkovich's theorem on subgroups of minimal index}
+
+\title{\course}
+\author{Leandro Vendramin -- Vrije Universiteit Brussel}
+\thanks{This version was compiled on \today\ at \currenttime.
+This work is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Please send comments and corrections to
+\href{mailto:Leandro.Vendramin@vub.be}{Leandro.Vendramin@vub.be}.}
+
+\begin{document}
+
+\begin{abstract}
+	We prove that every proper subgroup of smallest possible
+index in a finite solvable group is normal. We also discuss
+the indices of maximal subgroups of solvable and
+super-solvable groups.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $G$ be a finite non-trivial group and $H$ be a proper
+subgroup of $G$ of smallest possible index. Is $H$ normal
+in $G$? The answer is no. Take for example $G=\Alt_5$.
+A theorem of Berkovich states that the answer is yes
+if $G$ is solvable. See~\cite[Problem~3B.15]{MR2426855}.
+
+\section{Solvable groups}
+
+\index{Subgroup!characteristic}
+A subgroup $H$ of $G$ is said to be \emph{characteristic} if 
+$f(H)\subseteq H$ for all $f\in\Aut(G)$. 
+The center and the commutator subgroup are
+characteristic subgroups. 
+Every characteristic subgroup is normal, 
+as the maps $x\mapsto gxg^{-1}$ are automorphisms. 
+
+\begin{exercise}
+    Prove that if $H$ is characteristic in $K$ and $K$ is normal in $G$, then
+    $H$ is normal in $G$. 
+\end{exercise}
+
+For a group $G$ and $x,y\in G$, conjugation will be considered as a left action of $G$ on $G$ 
+and we will use the following notation: $\prescript{x}{}y=xyx^{-1}$. The commutator between $x$ and $y$ 
+will be written as 
+\[
+[x,y]=xyx^{-1}y^{-1}=(\prescript{x}{}y)y^{-1}.
+\]
+% We will also use the following notation:  
+% \[
+% [x,y,z]=[x,[y,z]].
+% \]
+
+For subgroups $H$ and $K$ of $G$, let 
+\[
+[H,K]=\langle [h,k]:h\in H,\,k\in K\rangle.
+\]
+Note that $[H,K]=[K,H]$. 
+% For subgroups $X$, $Y$ and $Z$ of $G$, we write 
+% \[
+% [X,Y,Z]=\left[ X,[Y,Z] \right].
+% \]
+
+\index{Derived series}
+For a group $G$, let 
+$G^{(0)}=G$ and 
+$G^{(i+1)}=[G^{(i)},G^{(i)}]$ for $i\geq0$.
+The \emph{derived series} of $G$ is the sequence
+\[
+G=G^{(0)}\supseteq G^{(1)}\supseteq G^{(2)}\supseteq\cdots
+\]
+Each $G^{(i)}$ is a characteristic subgroup of $G$.
+
+\begin{definition}
+\index{Group!solvable}
+We say that a group 
+$G$ is \emph{solvable} if $G^{(n)}=\{1\}$ for some $n$.  
+\end{definition}
+
+Abelian groups are solvable. Non-abelian simple groups cannot be solvable. 
+
+\begin{example}
+	The group $\SL_2(3)$ is solvable, as the derived series is 
+	\[
+	\SL_2(3)\supseteq Q_8\supseteq C_2\supseteq \{1\}.
+	\]
+\end{example}
+
+\begin{exercise}
+	\label{xca:solvable}
+	Let $G$ be a group. Prove the following statements:
+	\begin{enumerate}
+		\item A subgroup $H$ of $G$ is solvable if $G$ is solvable.
+		\item Let $K$ be a normal subgroup of $G$. 
+		    Then $G$ is solvable if and only if $K$ and $G/K$ are solvable.
+	\end{enumerate}
+\end{exercise}
+
+\begin{example}
+    For $n\geq5$ the group $\Alt_n$ is simple and non-abelian. Hence it 
+    is not solvable. It follows that 
+    $\Sym_n$ is not solvable for $n\geq5$. 
+\end{example}
+
+\begin{exercise}
+\label{xca:pgroups_solvable}
+Let $p$ be a prime number. Prove that finite $p$-groups are solvable.
+\end{exercise}
+
+\begin{bonus}
+\label{xca:Robinson:5.4.1}
+    Let $p$, $q$ and $r$ be prime numbers. Prove that groups
+    of order $p^\alpha q$, $p^2q^2$ and $pqr$ are solvable. 
+\end{bonus}
+
+\begin{bonus}
+\label{xca:less60}
+    Prove that groups of order $<60$ are solvable. 
+\end{bonus}
+
+% \begin{theorem}[Burnside]
+% 	\index{Burnside's theorem}
+%         \label{thm:Burnside}
+% 	Let $p$ be a prime number. If $G$ is a finite group that has 
+%         a conjugacy class with $p^k>1$ elements, then $G$ 
+% 	is not simple.
+% \end{theorem}
+
+% The easiest way to prove Theorem \ref{thm:Burnside}
+% is using character theory. % See the course
+% representation theory of algebras
+
+\begin{theorem}[Burnside]
+  \index{Burnside's theorem}
+  Let $p$ and $q$ be prime numbers. If $G$ has order $p^aq^b$, then $G$ is solvable.
+\end{theorem}
+
+% \begin{proof}
+% 	If $G$ is abelian, then it is solvable.
+% 	Suppose now $G$ is non-abelian.
+% 	Let us assume that the theorem is not true. Let $G$ be a group
+% 	of minimal order $p^aq^b$
+% 	that is not solvable. Since $|G|$ is minimal, $G$ is a non-abelian simple group.
+% 	By the previous theorem, 
+% 	$G$ has no conjugacy classes of size $p^k$ nor 
+% 	conjugacy classes of size $q^l$ with $k,l\geq1$. The size
+% 	of every conjugacy class of $G$ is one or divisible by $pq$. 
+% 	Note that, since $G$ is a non-abelian simple group,
+% 	the center of $G$ is trivial.
+% 	Thus there is only one conjugacy class of size one.
+% 	By the class
+% 	equation,
+% 	\[
+% 		|G|=1+\sum_{C:|C|>1}|C|\equiv 1 \bmod pq,
+% 	\]
+% 	where the sum is taken over all conjugacy classes 
+% 	with more than one element, a contradiction.
+% \end{proof}
+
+% A recent generalization of Burnside's theorem
+% is based on \emph{word maps}. A word map
+% of a group $G$ is a map 
+% \[
+% G^k\to G,\quad 
+% (x_1,\dots,x_k)\mapsto w(x_1,\dots,x_k)
+% \]
+% for some word $w(x_1,\dots,x_k)$ of the free group $F_k$ of rank $k$. 
+% Some word maps are surjective in certain families of groups. For example, 
+% Ore's conjecture is precisely the surjectivity of the word map
+% $(x,y)\mapsto [x,y]=xyx^{-1}y^{-1}$ in every finite non-abelian simple 
+% group. 
+
+% \begin{theorem}[Guralnick--Liebeck--O'Brien--Shalev--Tiep]
+%     Let $a,b\geq0$, $p$ and $q$ be prime numbers and $N=p^aq^b$. The map 
+%     $(x,y)\mapsto x^Ny^N$ is surjective in every non-abelian 
+%     finite simple group. 
+% \end{theorem}
+
+% The proof appears in~\cite{MR3827208}. 
+
+% The theorem implies Burnside's theorem. Let $G$ be a group of order
+% $N=p^aq^b$. Assume that $G$ is not solvable. 
+% Fix a composition series of $G$. There is a non-abelian factor $S$ 
+% of order dividing $N$. Since 
+% $S$ is simple non-abelian and $s^N=1$ for all $s\in S$, 
+% it follows that the word map
+% $(x,y)\mapsto x^Ny^N$ has trivial image in $S$, a contradiction 
+% to the theorem. 
+
+% There are several generalizations, see the notes. There is one, we want to mention here. 
+
+% \begin{theorem}[Feit--Thompson]
+%     \index{Feit--Thompson!theorem}
+%     Groups of odd order are solvable. 
+% \end{theorem}
+
+\begin{definition}
+\index{Subgroup!elementary abelian}
+Let $p$ be a prime number. An abelian $p$-group $P$ is said to be 
+\emph{elementary abelian} if $x^p=1$ for all $x\in P$.
+\end{definition}
+
+\begin{definition}
+\index{Subgroup!minimal normal}
+A subgroup $M$ of $G$ is said to be \emph{minimal normal} if $M\ne\{1\}$,
+$M$ is normal in $G$ and the only normal 
+subgroup of $G$ properly contained in $M$ is $\{1\}$. 
+\end{definition}
+
+\begin{exercise}
+\label{xca:minimal_normal}
+Let $M$ be a minimal normal subgroup of $G$. If $M$ is solvable and finite,
+then $M$ is an elementary abelian $p$-group for some prime number $p$.
+\end{exercise}
+
+\begin{theorem}
+	Let $G$ be a finite non-trivial solvable group. Then 
+		every maximal subgroup of $G$ has index $p^\alpha$ for some prime number $p$. 
+\end{theorem}
+
+\begin{proof}
+	We proceed by induction on $|G|$.
+	If $|G|$ is a prime power, the claim is clear. Assume that $|G|\geq6$ and let $M$ be a maximal subgroup of $G$. 
+        Let $N$ be a minimal normal subgroup of $G$ and $\pi\colon G\to G/N$ the canonical map. 
+	If $N=G$, then $N=G$ is a $p$-group and we are done. Assume then that 
+	$N\ne G$. Since $M\subseteq NM\subseteq G$,
+	either $M=NM$ or $NM=G$ (by the maximality of $M$).  If 
+	$M=NM\supseteq N$, then $\pi(M)$ is a maximal subgroup of $\pi(G)=G/N$. Hence 
+	\[
+	(G:M)=(\pi(G):\pi(M))
+	\]
+	is a prime power by the inductive hypothesis. If 
+	$NM=G$, then 
+	\[
+	(G:M)=\frac{|G|}{|M|}=\frac{|NM|}{|M|}=\frac{|N|}{|N\cap M|}
+	\]
+	is a prime power, because $N$ is a $p$-group by Exercise~\ref{xca:minimal_normal}. 
+\end{proof}
+
+% \begin{exercise}
+%     Let $G$ be a finite non-trivial solvable group. Prove that 
+%     there exists a prime number $p$ such that $G$ 
+%     contains a minimal normal $p$-subgroup. 
+% \end{exercise}
+
+\begin{example}
+	Let $G=\Sym_4$. The $2$-subgroup 
+	\[
+	K=\{\id,(12)(34),(13)(24),(14)(23)\}\simeq
+	C_2\times C_2
+	\]
+	is minimal normal. Note that $G$ does not have minimal normal $3$-subgroups. 
+\end{example}
+
+\begin{theorem}
+Let $G$ be a finite non-trivial group. Then $G$ is solvable if and only if 
+every non-trivial quotient of $G$ contains an abelian non-trivial normal subgroup. 
+\end{theorem}
+
+\begin{proof}
+Assume that $G$ is solvable. Every non-trivial
+quotient of $G$ is solvable and therefore contains
+an abelian minimal normal subgroup.
+To prove the converse we proceed by induction on $|G|$. Let 
+$N$ be a non-trivial normal abelian subgroup of $G$. If $N=G$, then $G$ is solvable (because it is abelian). If 
+$N\ne G$, then $|G/N|<|G|$. Since every quotient of $G/N$ is a quotient of $G$, the group 
+$G/N$ satisfies the assumptions of the theorem. Hence $G/N$ is solvable by the inductive hypothesis. 
+Since $N$ and $G/N$ are solvable, so is $G$. 
+\end{proof}
+
+% Since aplicación del teorema~\ref{theorem:SchurZassenhaus} de
+% Schur--Zassenhaus, in el capítulo~\ref{extensiones},
+% teorema~\ref{theorem:solvable_maximal}, demostraremos que si $G$ is un
+% grupo finite solvable no trivial and $p$ is un primo que divide al orden de
+% $G$, existe un subgrupo maximal de índice una potencia de $p$. 
+% Otra aplicación del teorema de Schur--Zassenhaus: la teoría de Hall, 
+% una generalización de
+% la teoría de Sylow para grupos solvables. 
+
+\begin{exercise}
+	\label{exercise:solvable}
+	Let $G$ be a group. Prove that $G$ is solvable if and only if there is a sequence
+	\[
+		\{1\}=N_0\subseteq N_1\subseteq\cdots\subseteq N_k=G
+	\]
+        of normal subgroups such that every quotient 
+	$N_i/N_{i-1}$ is abelian.
+\end{exercise}
+
+% \begin{svgraybox}
+% 	Si existe una sucesión de subgrupos normales $1=N_0\subseteq
+% 	N_1\subseteq\cdots\subseteq N_k=G$ tales que cada cociente $N_i/N_{i-1}$ es
+% 	abeliano, entonces $[N_i,N_i]\subseteq N_{i-1}$ para cada $i$. Demostremos
+% 	por inducción que $G^{(m)}\subseteq N_{n-m}$ para todo $m\leq n$. El caso
+% 	$m=0$ is trivial pues $G^{(0)}=G\subseteq N_{n}=G$; si suponemos que el
+% 	resultado vale para $m$ entonces, por hipótesis inductiva, 
+% 	\[
+% 	G^{(m+1)}=[G^{(m)},G^{(m)}]\subseteq [N_{n-m},N_{n-m}]\subseteq N_{n-m-1}.
+% 	\]
+% 	Luego $G^{(n)}\subseteq N_{0}=1$ and $G$ is solvable.
+
+% 	Supongamos ahora que $G$ is solvable. Entonces existe $n\in\N$ tal que
+% 	$G^{(n)}=1$. Since cada $G^{(i)}$ is característico in $G$, in particular
+% 	cada $G^{(i)}$ is normal in $G$. Además 
+% 	\[
+% 		1=G^{(n)}\subseteq G^{(n-1)}\subseteq\cdots\subseteq G^{(0)}=G.
+% 	\]
+% \end{svgraybox}
+
+\section{Hall's theorem}
+
+% We start with an extremely simple and useful tool. 
+
+% \begin{exercise}[Frattini]
+%     \label{xca:Frattini}
+%     \index{Frattini's argument}
+%     Let $G$ be a finite group and $K$ be a normal subgroup of $G$. If 
+%     $P\in\Syl_p(K)$ for some prime number $p$, then $G=KN_G(P)$.
+% \end{exercise}
+
+\begin{theorem}[Hall]
+	\label{theorem:Hall}
+        \index{Hall's theorem}
+	Let $G$ be a finite group such that every maximal subgroup of $G$ 
+        has a prime or a prime-square index. Then $G$ is solvable. 
+\end{theorem}
+
+\begin{proof}
+We may assume that $G\ne\{1\}$. 
+We proceed by induction on $|G|$. Let $p$ be the largest prime divisor of $|G|$. Let 
+$S\in\Syl_p(G)$ and $N=N_G(S)$. 
+
+If $N=G$, then $S$ is normal in $G$. Since every 
+maximal subgroup of $G/S$ has a prime or a prime-square index, 
+$G/S$ is solvable by the inductive hypothesis. Since $S$ is a $p$-group, it is solvable. 
+Therefore $G$ is solvable. 
+
+Assume now that $N\ne G$. Let $H$ be a maximal subgroup of $G$ containing $N$. Then 
+\[
+N=N_H(S)=N_G(S),
+\]
+the number of Sylow $p$-subgroups of $G$ is $(G:N)\equiv1\bmod p$  
+and the number of Sylow $p$-subgroups of $H$ is $(H:N)\equiv1\bmod p$ 
+by Sylow's third theorem. Since
+\[
+\underbrace{(G:N)}_{\equiv1\bmod p} = (G:H)\underbrace{(H:N)}_{\equiv1\bmod p},
+\]
+it follows that $(G:H)\equiv1\bmod p$.
+By assumption, there exists a prime number $q$ 
+such that 
+$(G:H)\in\{q,q^2\}$. Since $q$ divides $|G|$ and $(G:H)\equiv1\bmod p$, it follows that $q<p$. If $(G:H)=q$, then 
+$p$ divides $q-1$ and therefore $p\leq q-1<p$, a contradiction. Thus $q^2=(G:H)\equiv 1\bmod p$.
+From this it follows that $q\equiv -1\bmod p$ and hence $q=2$ and 
+$p=q+1=3$. 
+
+Therefore $G$ has order $2^\alpha 3^ \beta$. Then $G$ is solvable
+by Burnside's theorem. 
+% If we apply Burnside's theorem, we are done. Instead, we will finish the proof with an elementary argument. Let $K$ be a minimal normal subgroup of $G$.
+% Since $G/K$ is solvable by induction, it is enough
+% to prove that $K$ is solvable.
+% Let $P=S\cap K\in\Syl_3(K)$.
+% If $P$ is normal in $G$, then $P=\{1\}$ or $P=K$
+% by minimality. Thus $K$ is a $2$-group or a $3$-group.
+% Otherwise, since $N=N_G(S)\subseteq N_G(P)$,
+% we may choose $H$ above to contain $N_G(P)$.
+% By Frattini's argument (Exercise~\ref{xca:Frattini}),
+% $G=KN_G(P)=KH$. Thus
+% \[
+% (K:K\cap H) = (G:H)=4, 
+% \]
+% as $(G:H)=|G|/|H|=|KH|/|H|=|K|/|K\cap H|$. 
+% Since $(K:K\cap H)=4$, letting $K$ act on $K/K\cap H$ by left multiplication, there exists 
+% a non-trivial group homomorphism $\rho\colon K\to\Sym_4$. Since $[K,K]$ is characteristic in $K$ and $K$ is normal in $G$, $[K,K]\subseteq K$ is normal in $G$. Since $K$ is minimal normal in $G$, 
+% there are two possible cases: either $[K,K]=\{1\}$ or 
+% $[K,K]=K$. If $[K,K]=K$, 
+% since $\Sym_4$ is solvable, $\rho(K)$ is solvable. Then
+% \[
+% \rho(K)=\rho([K,K])=[\rho(K),\rho(K)],
+% \]
+% a contradiction. Therefore $[K,K]=\{1\}$ and $K$ is solvable (as it is abelian).
+\end{proof}
+
+\section{Berkovich's theorem}
+
+We start with an exercise on the \emph{normal core} of a subgroup. 
+
+\begin{exercise}
+\label{xca:core}
+	Let $G$ be a group and $A$ be a subgroup of $G$. Prove that
+	\[
+    \Core_{G}(A)=\bigcap_{x\in G}xAx^{-1}
+    \]
+    is the largest normal subgroup of $G$ contained in $A$. 
+\end{exercise}
+
+% \begin{svgraybox}
+% 	Hagamos actuar a $G$ por multiplicación en las coclases de $A$: $g\cdot
+% 	xA=gxA$. Esta acción induce un morfismo $\rho\colon G\to \Sym_{G/A}$ con
+% 	núcleo
+% 	\[
+% 		\ker\rho=\bigcap_{x\in G}xAx^{-1}=\Core_G(A).
+% 	\]
+% 	Es claro entonces que $\Core_G(A)$ es un subgrupo normal de $G$ contenido
+% 	en $A$. Si $K$ es un subgrupo normal de $G$ tal que $K\subseteq A$,
+% 	entonces $K=xKx^{-1}\subseteq xAx^{-1}$ para todo $x\in G$. Luego
+% 	$K\subseteq\Core_G(A)$.
+% \end{svgraybox}
+
+
+\begin{theorem}[Berkovich]
+\index{Berkovich's theorem}
+\label{thm:Berkovich}
+Let $G$ be a finite solvable group and $H$ be a proper subgroup of $G$ with
+the smallest possible index. Then $H$ is normal in $G$. 
+\end{theorem}
+
+\begin{proof}
+    We proceed by induction on $|G|$. 
+    Note that $H$ is a maximal subgroup. Let $C=\Core_G(H)$. There are two cases to consider. 
+
+    Assume first that $C\ne\{1\}$. Let $\pi\colon G\to G/C$ be the canonical map. 
+    By the inductive hypothesis, $\pi(H)$ is normal in $\pi(G)=G/C$, as by the correspondence theorem, 
+    \[
+    (\pi(G):\pi(H))=(G:H)
+    \]
+    is the smallest possible index in $G/C$. Thus $H$ is normal in $G$ again by the correspondence theorem. 
+
+    Assume now that $C=\{1\}$. Let $N$ be a minimal normal subgroup of $G$. 
+    Since $N$ is abelian, $N\cap H$ is normal in $N$. Moreover, since $N$ is normal in $G$, $N\cap H$ is normal in $H$. Thus $N\cap H$ is a normal subgroup of $NH$. 
+    
+    We claim that $N\not\subseteq H$. If $N\subseteq H$, 
+    then, for every $x\in G$, 
+    \[
+        N=xNx^{-1}\subseteq xHx^{-1}.
+    \]
+    Therefore 
+    \[
+    N\subseteq \bigcap_{x\in G}xHx^{-1}=\Core_G(H)=\{1\},
+    \]
+    a contradiction. 
+    
+    Since $H$ is maximal, either $NH=G$ or $NH=H$. If $NH=H$, then
+    $N\subseteq NH=H$, a contradiction. Hence $NH=G$. Thus $N\cap H$ is a normal subgroup of $NH=G$. The minimality of $N$ implies then that 
+    $N\cap H=\{1\}$ and therefore  
+    \[
+    |N||H|=\frac{|N||H|}{|N\cap H|}=|G|.
+    \]
+    This implies that $|N|=(G:H)$. 
+
+    Let $H$ act on $N$ by conjugation. 
+    By the fundamental counting principle, 
+    \[
+    |H\cdot x|=(H:H_x)
+    \]
+    for all $x\in N$. Since $H\cdot 1=\{1\}$, every orbit 
+    has at most $|N|-1$ elements, that is, 
+    \[
+    (H:H_x)=|H\cdot x|\leq |N|-1
+    \]
+    for all $x\in N$. 
+    
+    Since $N$ is a normal subgroup of $G$, the set 
+    $NH_x$ is a subgroup of $G$. 
+    Moreover, 
+    \[
+    N\cap H_x\subseteq N\cap H=\{1\}.
+    \]
+    Thus 
+    \[
+    (G:NH_x)=\frac{|G|}{|NH_x|}=\frac{|G|}{|N||H_x|}=\frac{|N||H|}{|N||H_x|}=(H:H_x)
+    \leq |N|-1=(G:H)-1.
+    \]
+    By the minimality of $(G:H)$, $NH_x=G$ and hence
+    $H_x=H$ for all $x\in N$. Thus $[H,N]=\{1\}$ and
+    therefore $H$ is normal in $G=NH$.
+\end{proof}
+
+The solution of the following exercise is implicit in 
+the proof of Berkovich's theorem. 
+
+\begin{exercise}
+\label{xca:corefree_maximal}
+    Let $G$ be a finite solvable group and $H$ a subgroup of $G$. 
+    Assume that $H$ is contained in a maximal subgroup $M$ such that $\Core_G(M)=\{1\}$. 
+    Prove that $G$ has a subgroup with index equal to $(M:H)$. 
+  \end{exercise}
+
+
+
+
+
+\section{Application to super-solvable groups}
+
+\begin{definition}
+\index{Group!super-solvable}
+A group $G$ is said to be \emph{super-solvable} if there exists a sequence 
+\[
+G=G_0\supseteq G_1\supseteq\cdots\supseteq G_n=\{1\}
+\]
+of normal subgroups of $G$ such that every 
+quotient $G_{i-1}/G_i$ is cyclic. 
+\end{definition}
+
+In the previous definition, we do not require the group to be finite. Hence the quotients 
+could be finite cyclic groups or isomorphic to $\Z$. 
+
+\begin{example}
+The dihedral group $\D_{n}$ of order $2n$ is super-solvable, as 
+\[	
+\D_{n}\supseteq \langle
+r\rangle\supseteq \{1\}
+\]
+is a sequence of normal subgroups with cyclic factors. 
+\end{example}
+
+Every super-solvable group is solvable. 
+
+\begin{example}
+The alternating group $\Alt_4$ is solvable but not super-solvable. The only 
+proper non-trivial normal subgroup of $\Alt_4$ is 
+	\[
+	\{\id,(12)(34),(13)(24),(14)(23)\}\simeq C_2\times C_2.
+	\]
+Thus $\Alt_4$ does not have a sequence of normal subgroups 
+with cyclic factors. 
+\end{example}
+
+% \begin{exercise}
+% \label{xca:Aff_supersolvable}
+% Prove that $\Aff(\Z)$ is super-solvable. 
+% \end{exercise}
+% % aff(Z) es súper-resoluble
+
+\begin{example}
+The group $\SL_2(3)$ is solvable but not super-solvable. 
+\end{example}
+
+\begin{exercise}
+\label{xca:super}
+Prove the following statements: 
+\begin{enumerate}
+\item Every subgroup of a super-solvable group is super-solvable. 
+\item Quotients of super-solvable groups are super-solvable. 
+\end{enumerate}
+\end{exercise}
+
+\begin{theorem}
+\label{thm:super_structure}
+Let $G$ be a super-solvable group. The following statements hold:  
+\begin{enumerate}
+\item If $N$ is minimal normal in $G$, then $N\simeq C_p$ for some prime number $p$.
+\item If $M$ is maximal in $G$, then $(G:M)=p$ for some prime number $p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let us prove the first claim. Since $G$ is super-solvable, there exists a sequence 
+\[
+G=G_0\supseteq G_1\supseteq
+G_2\supseteq\cdots\supseteq G_n=\{1\}
+\]
+of normal subgroups with cyclic factors. Since 
+each $G_i\cap N$ is a normal subgroup of $G$ contained in $N$, 
+the minimality implies that 
+each $G_i\cap N$ is either trivial or equal to $N$. Moreover, $N\cap G_0=N$ and $N\cap
+G_n=\{1\}$. Let $j$ be the smallest positive integer such that $N\cap G_j=\{1\}$. 
+Since $N\subseteq G_{j-1}$ (because $N\cap G_{j-1}=N$), the composition 
+	\[
+	N\hookrightarrow G_{j-1}\to G_{j-1}/G_j
+	\]
+is an injective group homomorphism, as its kernel is equal to $N\cap G_{j}=\{1\}$. 
+Thus $N$ is cyclic. Since every subgroup of $N$ is
+characteristic in $N$, every subgroup of $N$ is
+normal in $G$. By minimality, $N\simeq C_p$ for
+some prime number $p$.
+
+We now prove the second claim. Let $M$ be a maximal subgroup of $G$. If $M$ is normal in $G$, 
+then $G/M$ does not contain non-trivial proper subgroups. Then 
+$G/M\simeq C_p$ for some prime number $p$. Assume that $M$ is not normal in $G$. 
+Let $H=\Core_G(M)$ and $\pi\colon G\to G/H$ be the canonical map.  
+Since $\pi(M)$ is maximal in 
+	$\pi(G)=G/H$ and 
+	\[
+		(G:M)=(G/H:M/H)=(\pi(G):\pi(M)),
+	\]
+we may assume that $M$ does not contain non-trivial normal subgroups of $G$ (if needed, 
+we just replace $G$ by $G/H$). Since $G$ is super-solvable, there exists a sequence 
+$G=G_0\supseteq G_1\supseteq\cdots\supseteq G_n=\{1\}$ of normal subgroups of $G$ with cyclic factors.
+Refining the series if necessary, we may assume that
+the factors are either cyclic of prime order or
+isomorphic to $\Z$.
+Let 
+$N=G_{n-1}$. Since $N$ is cyclic, every subgroup of $N$ is characteristic 
+in $N$ and hence normal in $G$. In particular, $M\cap N$ is normal in 
+$G$ and therefore $M\cap N=\{1\}$. Since $M\subseteq
+NM\subseteq G$, the maximality of $M$ implies that either $M=NM$ or $G=NM$.
+Since $N\subseteq NM=M$ yields a contradiction, we conclude that $G=NM$.
+
+If $N\simeq C_p$ for some prime $p$, then $(G:M)=p$ and the proof is complete. 
+Assume that $N\simeq\Z$. Let $H$ be a proper non-trivial subgroup of $N$. Since 
+$H$ is characteristic in $N$, $H$ is normal in $G$. Since 
+$M\subseteq HM\subseteq NM=G$, the maximality of $M$ implies that either $HM=M$ or 
+$HM=G$. Since $HM=M$ implies $H\subseteq M\cap N=\{1\}$,
+we may assume that $HM=G$. If $n\in N\setminus H$, then $n=hm$ for some 
+$h\in H$ and $m\in M$. Then $h=n$, as $h^{-1}n\in N\cap M=\{1\}$, a contradiction. 
+% We now prove the third claim. Since $G$ is super-solvable, 
+% there exists a sequence
+% 	\[
+% 	G=G_0\supseteq G_1\supseteq\cdots\supseteq G_n=\{1\}
+% 	\]
+% of normal subgroups of $G$ such that each 
+% $G_i/G_{i+1}$ is cyclic. For  
+% 	$i\in\{0,\dots,n\}$, let $H_i=[G,G]\cap G_i$. Since $[G,G]$ the each 
+%  $G_i$ are normal in $G$, one obtains a sequence 
+% 	\[
+% 	[G,G]=H_0\supseteq H_1\supseteq\cdots\supseteq H_n=\{1\}
+% 	\]
+% of normal subgroups of $G$. Since $H_i$ and $H_{i+1}$ are normal in $G$, 
+% the group $G$ acts by conjugation on $H_i/H_{i+1}$. Thus there exists a group
+% homomorphism 
+% 	$\gamma\colon G\to\Aut(H_i/H_{i+1})$. Since $H_i/H_{i+1}$ is cyclic, 
+% 	$\Aut(H_i/H_{i+1})$ is abelian. Thus $[G,G]\subseteq\ker \gamma$. Therefore 
+% 	$[G,G]$ acts trivially by conjugation on $H_{i}/H_{i+1}$. Hence 
+%  	\[
+% 	H_i/H_{i+1}\subseteq Z([G,G]/H_{i+1}).
+% 	\]
+%  Finally, we prove the fourth claim. Since $G$ is non-abelian,
+% 	$Z(G)\ne G$. Let $\pi\colon G\to G/Z(G)$ be the canonical map. The group 
+% 	$G/Z(G)$ is super-solvable and the sequence 
+% 	\[
+% 	G/Z(G)=\pi(G)\supseteq \pi(G_1)\supseteq\cdots\supseteq \pi(1)=\{1\}
+% 	\]
+% is a sequence of normal subgroups of $G/Z(G)$ with cyclic quotients. 
+% In particular, $1\ne \pi(G_1)$ is a proper normal subgroup of $G/Z(G)$. By the correspondence theorem, $\pi^{-1}(\pi(G_1))\ne G$ is a normal subgroup of 
+% $G$ properly containing $Z(G)$. 
+\end{proof}
+
+\begin{theorem}
+	\label{thm:solvable_maximal}
+	Let $G$ be a finite solvable group and $p$ a prime number dividing $|G|$. There exists a maximal 
+    subgroup $M$ of $G$ of index a power of $p$. 
+\end{theorem}
+
+\begin{proof}
+	We proceed by induction on $|G|$. If $G$ is a $p$-group, the result clearly holds. So we may assume that $|G|$ is divisible by at least two different prime numbers. 
+    Let $N$ be a minimal normal subgroup of $G$, $N$ be a minimal normal subgroup of $G$ and 
+    $\pi\colon G\to G/N$ be the canonical map. Since $G$ is solvable, by Exercise~\ref{xca:minimal_normal}, 
+    $N$ is a $q$-group for some prime $q$. Since $G/N$ is solvable, if $p$ divides 
+	$(G:N)$, then, by the inductive hypothesis, $G/N$ has a maximal subgroup 
+ 	$M_1$ of index a power of $p$. By the correspondence theorem, 
+  $M=\pi^{-1}(M_1)$ is a maximal subgroup of $G$ of index a power of $p$. 
+  If $p$ does not divide $(G:N)$, then $p$ divides $|N|$. Thus 
+	$N\in\Syl_p(G)$. Since $N$ is normal in $G$ and $|N|$ and $|G/N|$ are coprime, by the 
+	Schur--Zassenhaus theorem, 
+	there exists a complement $K$ of $N$ in $G$, that is, $G=NK$ and $N\cap K=\{1\}$. Let 
+	$M$ be a maximal subgroup containing $K$. Then $(G:M)$ is a power of~$p$. 
+\end{proof}
+
+\begin{definition}
+	\index{Group!lagrangian}
+	A finite group $G$ is said to be \emph{lagrangian} if for each $d$ dividing $|G|$ 
+	there exists a subgroup of $G$ of order $d$.
+\end{definition}
+
+The group $\Alt_4$ is not lagrangian, as it has no subgroups of order six. 
+
+\begin{theorem}
+	Every finite super-solvable group is lagrangian. 
+\end{theorem}
+
+\begin{proof}
+    We proceed by induction on $|G|$. Let $d$ be a
+    proper divisor of $|G|$ and $p$ be a prime number
+    dividing $|G|/d$. Since subgroups of super-solvable groups are super-solvable, it is enough to 
+    show that there exists a subgroup of index $p$. 
+	Since $G$ is solvable, there exists a maximal subgroup $M$ of index 
+	$p^{\alpha}$ by Theorem~\ref{thm:solvable_maximal}. Since maximal 
+ subgroups of super-solvable groups have prime index 
+    by Theorem~\ref{thm:super_structure}, we conclude that $\alpha=1$.
+\end{proof}
+
+See \cite{MR294497} for an elementary proof. 
+
+
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}

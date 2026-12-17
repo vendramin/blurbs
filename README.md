@@ -10,6 +10,7 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [akizuki.pdf](https://github.com/vendramin/blurbs/blob/main/akizuki.pdf) | Akizuki's theorem on commutative artinian rings |
 | [andrunakievic_rjabuhin.pdf](https://github.com/vendramin/blurbs/blob/main/andrunakievic_rjabuhin.pdf) | The Andrunakievič–Rjabuhin theorem on reduced rings |
 | [baumslag_wiegold.pdf](https://github.com/vendramin/blurbs/blob/main/baumslag_wiegold.pdf) | The Baumslag–Wiegold theorem on finite nilpotent groups |
+| [berkovich.pdf](https://github.com/vendramin/blurbs/blob/main/berkovich.pdf) | Berkovich's theorem on subgroups of minimal index |
 | [biorderable.pdf](https://github.com/vendramin/blurbs/blob/main/biorderable.pdf) | Bi-orderable groups |
 | [chermak_delgado.pdf](https://github.com/vendramin/blurbs/blob/main/chermak_delgado.pdf) | The Chermak–Delgado subgroup |
 | [conjugacy.pdf](https://github.com/vendramin/blurbs/blob/main/conjugacy.pdf) | Bounds for the number of conjugacy classes |
