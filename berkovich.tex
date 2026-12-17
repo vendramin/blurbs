@@ -355,7 +355,7 @@ By assumption, there exists a prime number $q$
 such that 
 $(G:H)\in\{q,q^2\}$. Since $q$ divides $|G|$ and $(G:H)\equiv1\bmod p$, it follows that $q<p$. If $(G:H)=q$, then 
 $p$ divides $q-1$ and therefore $p\leq q-1<p$, a contradiction. Thus $q^2=(G:H)\equiv 1\bmod p$.
-From this it follows that $q\equiv -1\bmod p$ and hence $q=2$ and 
+Since $p\nmid(q-1)$, it follows that $q\equiv -1\bmod p$ and hence $q=2$ and 
 $p=q+1=3$. 
 
 Therefore $G$ has order $2^\alpha 3^ \beta$. Then $G$ is solvable
@@ -582,14 +582,14 @@ some prime number $p$.
 We now prove the second claim. Let $M$ be a maximal subgroup of $G$. If $M$ is normal in $G$, 
 then $G/M$ does not contain non-trivial proper subgroups. Then 
 $G/M\simeq C_p$ for some prime number $p$. Assume that $M$ is not normal in $G$. 
-Let $H=\Core_G(M)$ and $\pi\colon G\to G/H$ be the canonical map.  
+Let $C=\Core_G(M)$ and $\pi\colon G\to G/C$ be the canonical map.  
 Since $\pi(M)$ is maximal in 
-	$\pi(G)=G/H$ and 
+	$\pi(G)=G/C$ and 
 	\[
-		(G:M)=(G/H:M/H)=(\pi(G):\pi(M)),
+		(G:M)=(G/C:M/C)=(\pi(G):\pi(M)),
 	\]
 we may assume that $M$ does not contain non-trivial normal subgroups of $G$ (if needed, 
-we just replace $G$ by $G/H$). Since $G$ is super-solvable, there exists a sequence 
+we just replace $G$ by $G/C$). Since $G$ is super-solvable, there exists a sequence 
 $G=G_0\supseteq G_1\supseteq\cdots\supseteq G_n=\{1\}$ of normal subgroups of $G$ with cyclic factors.
 Refining the series if necessary, we may assume that
 the factors are either cyclic of prime order or
@@ -606,7 +606,7 @@ Assume that $N\simeq\Z$. Let $H$ be a proper non-trivial subgroup of $N$. Since
 $H$ is characteristic in $N$, $H$ is normal in $G$. Since 
 $M\subseteq HM\subseteq NM=G$, the maximality of $M$ implies that either $HM=M$ or 
 $HM=G$. Since $HM=M$ implies $H\subseteq M\cap N=\{1\}$,
-we may assume that $HM=G$. If $n\in N\setminus H$, then $n=hm$ for some 
+it follows that $HM=G$. If $n\in N\setminus H$, then $n=hm$ for some 
 $h\in H$ and $m\in M$. Then $h=n$, as $h^{-1}n\in N\cap M=\{1\}$, a contradiction. 
 % We now prove the third claim. Since $G$ is super-solvable, 
 % there exists a sequence
@@ -648,15 +648,16 @@ $h\in H$ and $m\in M$. Then $h=n$, as $h^{-1}n\in N\cap M=\{1\}$, a contradictio
 
 \begin{proof}
 	We proceed by induction on $|G|$. If $G$ is a $p$-group, the result clearly holds. So we may assume that $|G|$ is divisible by at least two different prime numbers. 
-    Let $N$ be a minimal normal subgroup of $G$, $N$ be a minimal normal subgroup of $G$ and 
+    Let $N$ be a minimal normal subgroup of $G$ and 
     $\pi\colon G\to G/N$ be the canonical map. Since $G$ is solvable, by Exercise~\ref{xca:minimal_normal}, 
     $N$ is a $q$-group for some prime $q$. Since $G/N$ is solvable, if $p$ divides 
 	$(G:N)$, then, by the inductive hypothesis, $G/N$ has a maximal subgroup 
  	$M_1$ of index a power of $p$. By the correspondence theorem, 
   $M=\pi^{-1}(M_1)$ is a maximal subgroup of $G$ of index a power of $p$. 
-  If $p$ does not divide $(G:N)$, then $p$ divides $|N|$. Thus 
+  If $p$ does not divide $(G:N)$, then $p$ divides
+$|N|$ and hence $p=q$. Thus 
 	$N\in\Syl_p(G)$. Since $N$ is normal in $G$ and $|N|$ and $|G/N|$ are coprime, by the 
-	Schur--Zassenhaus theorem, 
+	\href{https://raw.githubusercontent.com/vendramin/blurbs/main/schur_zassenhaus.pdf}{Schur--Zassenhaus theorem},
 	there exists a complement $K$ of $N$ in $G$, that is, $G=NK$ and $N\cap K=\{1\}$. Let 
 	$M$ be a maximal subgroup containing $K$. Then $(G:M)$ is a power of~$p$. 
 \end{proof}

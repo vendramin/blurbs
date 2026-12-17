@@ -22,8 +22,8 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [fourier.pdf](https://github.com/vendramin/blurbs/blob/main/fourier.pdf) | Fourier analysis on finite groups |
 | [frobenius.pdf](https://github.com/vendramin/blurbs/blob/main/frobenius.pdf) | Frobenius' theorem on real division algebras |
 | [gardam.pdf](https://github.com/vendramin/blurbs/blob/main/gardam.pdf) | Gardam's theorem on units |
-| [ito.pdf](https://github.com/vendramin/blurbs/blob/main/ito.pdf) | Ito's factorization theorem |
 | [hall.pdf](https://github.com/vendramin/blurbs/blob/main/hall.pdf) | Hall's theorems on solvable groups |
+| [ito.pdf](https://github.com/vendramin/blurbs/blob/main/ito.pdf) | Ito's factorization theorem |
 | [herstein.pdf](https://github.com/vendramin/blurbs/blob/main/herstein.pdf) | Herstein's theorem on maximal subgroups |
 | [hilbert.pdf](https://github.com/vendramin/blurbs/blob/main/hilbert.pdf) | Hilbert's weak Nullstellensatz |
 | [hurwitz.pdf](https://github.com/vendramin/blurbs/blob/main/hurwitz.pdf) | Hurwitz's theorem on sum of squares |
