@@ -37,113 +37,109 @@ in this case $G$ is nilpotent.
 
 \section{Nilpotent groups}
 
-\begin{definition}
 \index{Lower central series}
-Let $G$ be a group. The \emph{lower central series} 
+The \emph{lower central series} of a group $G$ 
 is the sequence $\gamma_k(G)$ of subgroups defined inductively 
-as 
-\[
-\gamma_1(G)=G,\quad
-\gamma_{i+1}(G)=[G,\gamma_i(G)]\quad i\geq 1.
-\]
-\end{definition}
+as $\gamma_1(G)=G$ and 
+$\gamma_{i+1}(G)=[G,\gamma_i(G)]$ 
+for $i\geq 1$.
 
 \begin{definition}
 \index{Group!nilpotent}
 \index{Nilpotency class}
 A group $G$ is said to be \emph{nilpotent} if there exists a non-negative integer $c$ such that 
 $\gamma_{c+1}(G)=\{1\}$. The smallest $c$ with $\gamma_{c+1}(G)=\{1\}$ is 
-the \emph{nilpotency class} of $G$.
+the \emph{nilpotency class} of~$G$.
 \end{definition}
 
 
 
-\begin{exercise}
-\label{xca:gamma}
-Let $G$ be a group. Prove the following statements: 
-\begin{enumerate}
-\item Each $\gamma_i(G)$ is a characteristic subgroup of $G$. 
-\item $\gamma_i(G)\supseteq\gamma_{i+1}(G)$ for all $i\geq1$.
-\item If $f\colon G\to H$ is a surjective group homomorphism, then  
-$f(\gamma_i(G))=\gamma_i(H)$ for all $i\geq1$.
-\end{enumerate}
-\end{exercise}
+% \begin{exercise}
+% \label{xca:gamma}
+% Let $G$ be a group. Prove the following statements: 
+% \begin{enumerate}
+% \item Each $\gamma_i(G)$ is a characteristic subgroup of $G$. 
+% \item $\gamma_i(G)\supseteq\gamma_{i+1}(G)$ for all $i\geq1$.
+% \item If $f\colon G\to H$ is a surjective group homomorphism, then  
+% $f(\gamma_i(G))=\gamma_i(H)$ for all $i\geq1$.
+% \end{enumerate}
+% \end{exercise}
 
 
 
-\begin{proposition}
-\label{pro:nilpotent_pgroups}
-Finite $p$-groups are nilpotent.
-\end{proposition}
+% \begin{proposition}
+% \label{pro:nilpotent_pgroups}
+% Finite $p$-groups are nilpotent.
+% \end{proposition}
 
-\begin{proof}
-We proceed by induction on $|G|$. The case $G=\{1\}$ is trivial. 
-Assume the result holds for $p$-groups of order $<|G|$. Since 
-$G$ is a $p$-group, $Z(G)\ne\{1\}$. By the inductive hypothesis, 
-$G/Z(G)$ is nilpotent. There exists $c$ such that 
-$\gamma_{c+1}(G/Z(G))=\{1\}$. 
+% \begin{proof}
+% We proceed by induction on $|G|$. The case $G=\{1\}$ is trivial. 
+% Assume the result holds for $p$-groups of order $<|G|$. Since 
+% $G$ is a $p$-group, $Z(G)\ne\{1\}$. By the inductive hypothesis, 
+% $G/Z(G)$ is nilpotent. There exists $c$ such that 
+% $\gamma_{c+1}(G/Z(G))=\{1\}$. 
 	
-Let $\pi\colon G\to G/Z(G)$ be the canonical map.  
-By Exercise~\ref{xca:gamma},
-\[
-\pi(\gamma_{c+1}(G))=\gamma_{c+1}(G/Z(G))=\{1\}. 
-\]
-Then $\gamma_{c+1}(G)\subseteq \ker\pi=Z(G)$. Hence
-$G$ is nilpotent, as 
-\[	
-\gamma_{c+2}(G)=[G,\gamma_{c+1}(G)]\subseteq [G,Z(G)]=\{1\}.\qedhere
-\]
-\end{proof}
+% Let $\pi\colon G\to G/Z(G)$ be the canonical map.  
+% By Exercise~\ref{xca:gamma},
+% \[
+% \pi(\gamma_{c+1}(G))=\gamma_{c+1}(G/Z(G))=\{1\}. 
+% \]
+% Then $\gamma_{c+1}(G)\subseteq \ker\pi=Z(G)$. Hence
+% $G$ is nilpotent, as 
+% \[	
+% \gamma_{c+2}(G)=[G,\gamma_{c+1}(G)]\subseteq [G,Z(G)]=\{1\}.\qedhere
+% \]
+% \end{proof}
 
-The following lemma is important. It states that nilpotent groups satisfy 
-the \emph{normalizer condition}. 
+% The following lemma is important. It states that nilpotent groups satisfy 
+% the \emph{normalizer condition}. 
 
-\begin{lemma}
-\label{lem:normalizadora}
-\index{Normalizer condition}
-%Let $G$ be a nilpotent group. 
-If $H$ is a proper subgroup of a nilpotent group $G$, then 
-$H\subsetneq N_G(H)$.
-\end{lemma}
+% \begin{lemma}
+% \label{lem:normalizadora}
+% \index{Normalizer condition}
+% %Let $G$ be a nilpotent group. 
+% If $H$ is a proper subgroup of a nilpotent group $G$, then 
+% $H\subsetneq N_G(H)$.
+% \end{lemma}
 
-\begin{proof}
-There exists $c$ such that \[ 
-G=\gamma_1(G)\supseteq\cdots\supseteq\gamma_{c+1}(G)=\{1\}.
-\]
- Since 
-$\{1\}=\gamma_{c+1}(G)\subseteq H$ and $\gamma_1(G)\not\subseteq H$, 
-let $k$ be the smallest positive integer such that  $\gamma_k(G)\subseteq H$. 
-Since
-\[
-[H,\gamma_{k-1}(G)]\subseteq [G,\gamma_{k-1}(G)]=\gamma_k(G)\subseteq H,
-\]
-we obtain that  
-$xHx^{-1}\subseteq H$ for all $x\in\gamma_{k-1}(G)$,
-that is, $\gamma_{k-1}(G)\subseteq N_G(H)$. If $N_G(H)=H$, then
-$\gamma_{k-1}(G)\subseteq H$, a contradiction to the minimality of $k$. 
-\end{proof}
+% \begin{proof}
+% There exists $c$ such that \[ 
+% G=\gamma_1(G)\supseteq\cdots\supseteq\gamma_{c+1}(G)=\{1\}.
+% \]
+%  Since 
+% $\{1\}=\gamma_{c+1}(G)\subseteq H$ and $\gamma_1(G)\not\subseteq H$, 
+% let $k$ be the smallest positive integer such that  $\gamma_k(G)\subseteq H$. 
+% Since
+% \[
+% [H,\gamma_{k-1}(G)]\subseteq [G,\gamma_{k-1}(G)]=\gamma_k(G)\subseteq H,
+% \]
+% we obtain that  
+% $xHx^{-1}\subseteq H$ for all $x\in\gamma_{k-1}(G)$,
+% that is, $\gamma_{k-1}(G)\subseteq N_G(H)$. If $N_G(H)=H$, then
+% $\gamma_{k-1}(G)\subseteq H$, a contradiction to the minimality of $k$. 
+% \end{proof}
 
-\begin{lemma}
-\label{lem:normalizador}
-Let $G$ be a finite group and $p$ a prime number dividing $|G|$. 
-If 
-$P\in\Syl_p(G)$, then 
-$N_G(N_G(P))=N_G(P)$. 
-\end{lemma}
+% \begin{lemma}
+% \label{lem:normalizador}
+% Let $G$ be a finite group and $p$ a prime number dividing $|G|$. 
+% If 
+% $P\in\Syl_p(G)$, then 
+% $N_G(N_G(P))=N_G(P)$. 
+% \end{lemma}
 
-\begin{proof}
-Let $H=N_G(P)$. Since $P$ is normal in $H$, $P$ is the only Sylow $p$-subgroup of $H$. 
-To prove that $N_G(H)=H$, it is enough to see that $N_G(H)\subseteq
-H$. Let $g\in N_G(H)$. Since  
-\[
-gPg^{-1}\subseteq gHg^{-1}=H,
-\]
-$gPg^{-1}\in\Syl_p(H)$ and $H$ has only one Sylow $p$-subgroup, 
-$P=gPg^{-1}$.  Hence 
-\[
-g\in N_G(P)=H.\qedhere
-\] 
-\end{proof}
+% \begin{proof}
+% Let $H=N_G(P)$. Since $P$ is normal in $H$, $P$ is the only Sylow $p$-subgroup of $H$. 
+% To prove that $N_G(H)=H$, it is enough to see that $N_G(H)\subseteq
+% H$. Let $g\in N_G(H)$. Since  
+% \[
+% gPg^{-1}\subseteq gHg^{-1}=H,
+% \]
+% $gPg^{-1}\in\Syl_p(H)$ and $H$ has only one Sylow $p$-subgroup, 
+% $P=gPg^{-1}$.  Hence 
+% \[
+% g\in N_G(P)=H.\qedhere
+% \] 
+% \end{proof}
 
 
 

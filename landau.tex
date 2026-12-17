@@ -52,9 +52,7 @@ We start with the following lemma.
     n_j \leq \frac{k+1-j}{1-\left(\frac{1}{n_1}+\cdots+\frac{1}{n_{j-1}}\right)}
   \]
   for all $j \in \{2,\dots,k\}$.
-Let $2\leq j\leq k$. Since $n_p\geq n_j$ for all $p\geq j$, $n_j \geq n_2$, $1 \leq \frac{1}{n_1}+\frac{k-1}{n_2}$ and hence $n_2 \leq \frac{k-1}{1-\frac{1}{n_1}}$. 
-  Now let $3\leq j\leq k$ and assume that the result
-  holds for $j-1$. Since $n_p\geq n_j$ for all $p\geq j$,
+Let $2\leq j\leq k$. Since $n_p\geq n_j$ for all $j\leq p\leq k$,
   \[
 	1 \leq \sum_{i=1}^{j-1}\frac{1}{n_i}+\frac{k-j+1}{n_j},
   \]

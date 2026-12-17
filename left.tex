@@ -19,6 +19,18 @@ Please send comments and corrections to
 
 \maketitle
 
+\section{Introduction}
+
+Let $K$ be a field and let $G$ be a bi-orderable group.
+Then $K[G]$ has no zero divisors and all its units are
+trivial. What happens if the order is only invariant
+under left multiplication? We will see that the same
+conclusion holds.
+
+We will also prove that a finitely generated torsion-free
+group with an abelian normal subgroup and finite cyclic
+quotient is left-orderable.
+
 \section{Left-ordered groups}
 
 \begin{definition}
@@ -51,11 +63,12 @@ Prove that this defines a left order on $G$
 with positive cone $P$.
 \end{exercise}
 
-Left-orderable groups behave nicely with respect to extensions. Let $G$ be a group
-and $N$ be a left-ordered normal subgroup of $G$. If $\pi\colon G\to G/N$ is the 
-canonical map and $G/N$ is left-ordered, then
-$G$ is left-ordered with
-$x<y$ if and only if either $\pi(x)<\pi(y)$ or $\pi(x)=\pi(y)$ and $1<x^{-1}y$. 
+Left-orderable groups behave nicely with respect to extensions. %Let $G$ be a group
+%and $N$ be a left-ordered normal subgroup of $G$. 
+% If $\pi\colon G\to G/N$ is the 
+% canonical map and $G/N$ is left-ordered, then
+% $G$ is left-ordered with
+% $x<y$ if and only if either $\pi(x)<\pi(y)$ or $\pi(x)=\pi(y)$ and $1<x^{-1}y$. 
 
 
 \begin{proposition}
@@ -145,9 +158,18 @@ Now the theorem.
     with image $[x,A]$ and kernel $C_A(x)$). If $\pi\colon G\to G/[x,A]$ is the canonical map, then
     $G/[x,A]=\langle \pi(A),\pi(x)\rangle$ and thus $G/[x,A]$ is abelian, as 
     $[\pi(x),\pi(A)]=\pi([x,A])=1$. Moreover, $G/[x,A]$ is finitely generated, as $G$
-    is finitely generated. Since $(G:A)=n$ and $G$ is torsion-free, it follows that 
-	$1\ne x^n\in A$. Hence $x^n\in C_A(x)$
-	and therefore $\rank C_A(x)\geq1$. Thus
+    is finitely generated. 
+	
+Since $\Z/f(A)$ is a homomorphic image of $G/A$,
+$f(A)$ has finite index in $\Z$. Let $a\in A$ be such
+that $f(a)$ generates $f(A)$. Then every element of
+$A$ is of the form $ba^k$ for some $b\in B$ and $k\in\Z$.
+Since $f(a)\ne0$, $B\cap\langle a\rangle=\{1\}$.
+Thus $A=B\times\langle a\rangle$ and hence
+	%Since $(G:A)=n$ and $G$ is torsion-free, it follows that 
+	%$1\ne x^n\in A$. Hence $x^n\in C_A(x)$
+	%and therefore $\rank C_A(x)\geq1$. 
+	Thus
     \[
     \rank[x,A]=\rank (A/C_A(x))\leq\rank A-1
     \]

@@ -127,13 +127,41 @@ b=\begin{pmatrix}
 \]
 The group $P$ appears in the literature with various names. 
 For us $P$ will be the \emph{Promislow group}. 
-It is easy to check
-that there exists a surjective group homomorphism $G\to P$. 
 
-\begin{exercise}
-\label{xca:Promislow}
-    Prove that $G\simeq P$.   
-\end{exercise}
+\begin{lemma}
+\label{lem:Promislow}
+The group $P$ is torsion-free.
+\end{lemma}
+
+\begin{proof}
+Let $x=a^2$, $y=b^2$, $z=(ab)^2$ and $N=\langle x,y,z\rangle$.
+A direct calculation shows that $x,y,z$ are translations by
+$(1,0,0)$, $(0,1,0)$ and $(0,0,-1)$, respectively.
+Thus $N\simeq\Z^3$. Since conjugation by $a$ and $b$
+only changes signs of coordinates of the translation vectors,
+$N$ is normal in $P$.
+
+Since $a^2,b^2,(ab)^2\in N$, the images of $a$ and $b$
+in $P/N$ commute and have order at most two. Thus
+$P=N\cup aN\cup bN\cup abN$.
+
+Let $n=x^iy^jz^k$, where $i,j,k\in\Z$. Then
+$$
+(an)^2=x^{2i+1},\quad (bn)^2=y^{2j+1},\quad
+(abn)^2=z^{2k+1}.
+$$
+Thus the square of every element outside $N$ is a
+non-trivial element of $N$. Since $N$ is torsion-free,
+so is $P$.
+\end{proof}
+
+%It is easy to check
+%that there exists a surjective group homomorphism $G\to P$. 
+
+% \begin{exercise}
+% \label{xca:Promislow}
+%     Prove that $G\simeq P$.   
+% \end{exercise}
 
 % \begin{sol}{xca:Promislow}
 % Let $f\colon G\to P$ be the above homomorphism.

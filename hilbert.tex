@@ -45,6 +45,9 @@ that $\C$ is uncountable.
 
 \section{Fields of quotients}
 
+Readers familiar with fields of fractions can go
+directly to Exercise~\ref{xca:exists_f_fields}.
+
 Let $A$ be a non-empty set. A subset $R$ of $A\times A$ is called a \emph{relation} on $A$. 
 We say that a relation $R$ on $A$ is an \emph{equivalence relation} if 
 the following properties hold:
@@ -335,16 +338,18 @@ We are ready to prove Hilbert's theorem.
     $\overline{f}_i\colon\C(X_i)\to E$ such that 
     $\overline{f}_i|_{\C[X_i]}=f_i$. Since $\overline{f}_i$ fixes $\C$ pointwise,
     it is a $\C$-linear map. Thus $E$ contains a 
-    field isomorphic to $\C(X_i)$, a contradiction. 
+    field isomorphic to $\C(X_i)$. 
 
     \bigskip
     Note that $\C(X_i)$ and $E$ are complex vector spaces. 
-    Since $E$ contains a countable basis, 
+    Since $E$ is spanned by a countable set,
     every independent subset of $E$ is finite or countably infinite. 
     But $\C(X_i)$ contains an uncountable independent subset:
     \[
         \left\{\frac{1}{X_i-\alpha}:\alpha\in\C\right\}
     \]
+    The image of this set under $\overline{f}_i$ is an
+    uncountable independent subset of $E$, a contradiction.
 
     Conversely, if $a=(a_1,\dots,a_n)\in\C^n$, let $s_a\colon\C[X_1,\dots,X_n]\to\C$ 
     be the evaluation homomorphism, that is $s_a(X_i)=a_i$ for all $i\in\{1,\dots,n\}$. 
