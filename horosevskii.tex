@@ -1,7 +1,7 @@
 \documentclass[12pt]{amsproc}
 \usepackage{mynotes}
 
-\renewcommand{\course}{}
+\renewcommand{\course}{Orders of automorphisms of finite groups}
 
 \title{\course}
 \author{Leandro Vendramin -- Vrije Universiteit Brussel}
@@ -14,12 +14,64 @@ Please send comments and corrections to
 \begin{document}
 
 \begin{abstract}
-	...
+We prove that the order of an automorphism of a finite
+non-trivial group is strictly smaller than the order of
+the group. Along the way, we prove theorems of Zenkov,
+Brodkey and Lucchini.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
+
+Let $G$ be a finite non-trivial group and $\sigma\in\Aut(G)$.
+How large can the order of $\sigma$ be?
+In 1974, Horosevskii~\cite[Theorem~2]{MR347979}
+proved that $|\sigma|<|G|$. The bound is best possible.
+Indeed, if $G$ is cyclic of prime order $p$, then
+$\Aut(G)$ is cyclic of order $p-1$.
+
+The idea is to consider the cyclic group
+$A=\langle\sigma\rangle$ as a subgroup of $G\rtimes A$.
+Note that $|A|=|\sigma|$ and $(G\rtimes A:A)=|G|$.
+A theorem of Lucchini on cyclic subgroups will
+allow us to prove the desired inequality.
+
+The proof presented here follows the book of
+Isaacs~\cite[Section~2D and Corollary~3.3]{MR2426855}.
+
+\section{The Fitting subgroup}
+
+Let $G$ be a finite group. Recall that the
+\emph{Fitting subgroup} $F(G)$ is the largest
+nilpotent normal subgroup of $G$. For a prime
+number $p$, let $O_p(G)$ denote the largest
+normal $p$-subgroup of $G$.
+
+\begin{exercise}
+\label{xca:Fitting}
+Prove the following statements:
+\begin{enumerate}
+    \item $Z(G)\subseteq F(G)$.
+    \item $O_p(G)$ is the only Sylow $p$-subgroup
+    of $F(G)$.
+    \item If $N$ is normal in $G$, then
+    $F(N)=N\cap F(G)$.
+\end{enumerate}
+\end{exercise}
+
+We shall need the following theorem of Baer.
+
+\begin{theorem}[Baer]
+        \index{Baer's theorem}
+        \label{thm:Baer}
+        Let $G$ be a finite group and $H$ be a subgroup of $G$. Then $H\subseteq
+        F(G)$ if and only if $\langle H,xHx^{-1}\rangle$ is nilpotent for all
+        $x\in G$.
+\end{theorem}
+
+For a proof, see~\cite[Theorem~2.12]{MR2426855}
+or my \href{https://raw.githubusercontent.com/vendramin/blurbs/main/fitting.pdf}{note on the Fitting subgroup}.
 
 \section{Zenkov's theorem}
 
@@ -44,11 +96,11 @@ Please send comments and corrections to
 	\[
 		A\cap gBg^{-1}=g^{-1}(A\cap gBg^{-1})g\subseteq A\cap B=M.
 	\]
-	By the minimality of $G$, 
+	By the minimality of $M$, 
     \[
     M=A\cap gBg^{-1}\subseteq Z(G)\subseteq F(G)
     \]
-	by Corollary~\ref{cor:Z(G)subsetF(G)}.
+	by Exercise~\ref{xca:Fitting}.
 
 	Assume now that $G\ne \langle A,gBg^{-1}\rangle$ for all $g\in G$.
 	Let $g\in G$, $H=\langle A,gBg^{-1}\rangle\ne G$ and $C=B\cap H$.
@@ -62,8 +114,8 @@ Please send comments and corrections to
 		M=A\cap B=A\cap C\subseteq F(H).
 	\]
 
-    We now prove that every Sylow $p$-subgroup $P$ of $M$ is contained in $F(G)$. Moreover, 
-    $M\subseteq F(G)$.
+ 	To prove that $M\subseteq F(G)$, it is enough to prove
+	that every Sylow subgroup of $M$ is contained in $F(G)$.
 	If $P\in\Syl_p(M)$, then $P\subseteq M\subseteq F(H)$. Since $O_p(H)$ is 
     the only Sylow $p$-subgroup of $F(H)$, $P\subseteq O_p(H)$. Since 
 	$P\subseteq M\subseteq B$, 
@@ -72,9 +124,16 @@ Please send comments and corrections to
 	\]
 	Thus $O_p(H)(gPg^{-1})$ is a $p$-subgroup of $H$ containing 
 	$\langle P,gPg^{-1}\rangle$. Hence $\langle P,gPg^{-1}\rangle$
-	is nilpotent for all $g\in G$, since it is a $p$-group. By Baer's theorem~\ref{thm:Baer}, 
-    $P\subseteq F(G)$ for all Sylow $p$-subgroup $P$ of $M$. 
+	is nilpotent for all $g\in G$, since it is a $p$-group. By Baer's theorem, 
+    $P\subseteq F(G)$ for every Sylow $p$-subgroup $P$ of $M$. 
 \end{proof}
+
+\begin{exercise}
+    \label{xca:H=G}
+    Let $G$ be a group and $H$ be a subgroup of $G$. If $(xHx^{-1})H=G$ for some
+    $x\in G$, then $H=G$.
+\end{exercise}
+
 
 \begin{corollary}
 	\label{cor:Zenkov}
@@ -83,21 +142,24 @@ Please send comments and corrections to
 \end{corollary}
 
 \begin{proof}
-	Let $g\in G$. We may assume that $G\ne A$. Then $(gAg^{-1})A\ne G$ by Lemma~\ref{lem:H=G}. Since 
+	Let $g\in G$. We may assume that $G\ne A$. Then $(gAg^{-1})A\ne G$ by Exercise~\ref{xca:H=G}. Since 
 	$|gAg^{-1}||A|=|A|^2\geq |A|(G:A)=|G|$, 
 	\[
 		|G|>|gAg^{-1}A|
 		=\frac{|A||gAg^{-1}|}{|A\cap gAg^{-1}|}
 		\geq \frac{|G|}{|A\cap gAg^{-1}|}.
 	\]
-	Hence $A\cap gAg^{-1}\ne\{1\}$ for all $g\in G$. By Zenkov's theorem, 
-    the trivial subgroup is not contained in 
-    the set $\{A\cap gAg^{-1}:g\in G\}$. A minimal subset 
-    of this set then belongs to $F(G)$. 
+	Hence $A\cap gAg^{-1}\ne\{1\}$ for all $g\in G$. 
+	By Zenkov's theorem, there exists $g\in G$ such that
+	$\{1\}\ne A\cap gAg^{-1}\subseteq F(G)$.
+	% By Zenkov's theorem, 
+    % the trivial subgroup is not contained in 
+    % the set $\{A\cap gAg^{-1}:g\in G\}$. A minimal subset 
+    % of this set then belongs to $F(G)$. 
 \end{proof}
 
 \begin{corollary}
-	Let $G=NA$ be a finite group, where $N$ is a normal subgroup of $G$, $A$ is an abelian subgroup of $G$ and 
+	Let $G=NA$ be a non-trivial finite group, where $N$ is a normal subgroup of $G$, $A$ is an abelian subgroup of $G$ and 
 	$C_A(N)=\{1\}$. If $F(N)=\{1\}$, then $|A|<|N|$. 
 \end{corollary}
 
@@ -106,8 +168,8 @@ Please send comments and corrections to
 	\[
     N\cap F(G)=F(N)=\{1\}
     \]
-    by Corollary~\ref{cor:McapF(G)}. Thus $[N,F(G)]=\{1\}$, since 
-	both $N$ and $F(G)$ are normal in $G$. Since 
+    by Exercise~\ref{xca:Fitting}. Thus $[N,F(G)]=\{1\}$, since 
+	both $N$ and $F(G)$ are normal in $G$. Suppose that $|A|\geq |N|$. Since 
 	\[
 	|A|\geq |N|\geq \frac{|N|}{|N\cap A|}=(NA:A)=(G:A),
 	\]
@@ -120,7 +182,7 @@ Please send comments and corrections to
 \begin{theorem}[Brodkey]
 	\index{Brodkey's!theorem}
 	\label{thm:Brodkey}
-	Let $G$ be a finite group such that there exists an abelian $P\in\Syl_p(G)$. Then
+	Let $G$ be a finite group with an abelian $P\in\Syl_p(G)$. Then
     there exist $S,T\in\Syl_p(G)$ such that $S\cap T=O_p(G)$.
 \end{theorem}
 
@@ -178,6 +240,12 @@ Please send comments and corrections to
 
 \section{Lucchini's theorem}
 
+\begin{exercise}
+	\label{xca:G/K_cyclic=>G_abelian}
+    Let $G$ be a group and $K$ be a subgroup of $Z(G)$.
+    Prove that if $G/K$ is cyclic, then $G$ is abelian.
+\end{exercise}
+
 \begin{theorem}[Lucchini]
 	\index{Lucchini's!theorem}
 	\label{thm:Lucchini}
@@ -195,10 +263,11 @@ Please send comments and corrections to
 	\]
 
 	Assume now that $K=\{1\}$. We want to prove that $|A|<(G:A)$. Suppose that 
-	$|A|\geq (G:A)$. Since $A\ne G$, $A\cap F(G)\ne\{1\}$ by Corollary~\ref{cor:Zenkov}. In particular, $F(G)\ne\{1\}$. Let $E$ be a minimal normal subgroup of 
-	such that $E\subseteq F(G)$. By Theorem~\ref{thm:Hirsch}, $E\cap Z(F(G))\ne\{1\}$.  Since 
-	$E\cap Z(F(G))$ is normal in $G$ and $E$ is minimal, $E\cap Z(F(G))=E$, that is 
-	$E\subseteq Z(F(G))$. In particular, $E$ is abelian. By the minimality of 
+	$|A|\geq (G:A)$. Since $A\ne G$, $A\cap F(G)\ne\{1\}$ by Corollary~\ref{cor:Zenkov}. In particular, $F(G)\ne\{1\}$. 
+	Since $F(G)$ is nilpotent, $Z(F(G))\ne\{1\}$.
+	Let $E$ be a minimal normal subgroup of $G$ contained
+	in $Z(F(G))$. In particular, $E$ is abelian.
+	By the minimality of 
 	$E$, there is a prime number $p$ such that $x^p=1$ for all $x\in E$. 
 
 	\begin{claim}
@@ -220,16 +289,16 @@ Please send comments and corrections to
 	contradiction. 
 
 	\medskip
-	Let $p\colon G\to G/E$ the canonical map. By the correspondence theorem,
+	Let $\rho\colon G\to G/E$ be the canonical map. By the correspondence theorem,
 	there exists a normal subgroup $M$ of $G$ such that $E\subseteq M$ and 
-	$p(M)=\Core_{G/E}(p(A))$. Since $EA\ne G$, $p(A)$ is a proper cyclic subgroup 
-	of $p(G)$. Since $p(A)\simeq A/A\cap E\simeq EA/E$ and $p(M)\simeq
+	$\rho(M)=\Core_{G/E}(\rho(A))$. Since $EA\ne G$, $\rho(A)$ is a proper cyclic subgroup 
+	of $\rho(G)$. Since $\rho(A)\simeq A/(A\cap E)\simeq EA/E$ and $\rho(M)\simeq
 	M/E$, the inductive hypothesis implies that 
 	$(EA:M)<(G:EA)$, as 
 	\[
 	\frac{|EA/E|}{|M/E|}
-	=(p(A):p(M))
-	<(p(G):p(A))
+	=(\rho(A):\rho(M))
+	<(\rho(G):\rho(A))
 	=\frac{|G/E|}{|EA/E|}.
 	\]
 
@@ -238,13 +307,13 @@ Please send comments and corrections to
 	\end{claim}
 
 	Since $E\subseteq M$, $EA\subseteq MA$. Conversely, if $m\in M$, 
-	then, since $p(m)\in\Core_{G/E}(p(A))$, we obtain that 
-	$p(m)\in p(A)$. Thus $m\in EA$. 
+	then, since $\rho(m)\in\Core_{G/E}(\rho(A))$, we obtain that 
+	$\rho(m)\in\rho(A)$. Thus $m\in EA$. 
 
 	\medskip
-	Let $B=A\cap M$. Since $(AE:M)<(G:EA)$, 
+	Let $B=A\cap M$. Then 
 	\[
-	(A:B)=|A/A\cap M|=|AM/M|=(EA:M).
+	(A:B)=|A/(A\cap M)|=|AM/M|=(EA:M).
 	\]
 	By the inductive hypothesis, 
 	\begin{equation}
@@ -273,28 +342,35 @@ Please send comments and corrections to
 
 	Suppose that $M$ is abelian. The map $f\colon M\to M$, $m\mapsto
 	m^p$, is a group homomorphism such that $E \subseteq\ker f$. Since $M=EB$,
-	$f(M)\subseteq f(B)\subseteq B\subseteq A$. Since $M$ is normal in $G$,
-	$f(M)$ is normal in $G$. Thus $f(M)=\{1\}$, as $f(M)\subseteq\Core_G(A)=\{1\}$ is the largest normal subgroup of $G$ contained in $A$. In particular, since $B$ is normal in $M=EB$ (because $M$ is normal), $M/B$ is a $p$-group. Since $B\subseteq M$,  $f(B)=\{1\}$. Moreover, since 
-	$B\subseteq A$ is cyclic, ~\eqref{eq:(M:B)leq|B|} implies that  
+	$f(M)\subseteq f(B)\subseteq B\subseteq A$. 
+	Since $f(M)$ is characteristic in $M$ and $M$ is normal
+in $G$, $f(M)$ is normal in $G$. 
+	%Since $M$ is normal in $G$, $f(M)$ is normal in $G$. 
+	Thus $f(M)\subseteq\Core_G(A)=\{1\}$. In particular, since $B$ is normal in $M=EB$ (because $M$ is abelian), $M/B$ is a $p$-group. Since $B\subseteq M$,  $f(B)=\{1\}$. Moreover, since 
+	$B\subseteq A$ is cyclic, Equation~\eqref{eq:(M:B)leq|B|} implies that  
 	$(M:B)<|B|\leq p$. Thus $M=B\subseteq A$ and $M=E=\{1\}$ (because 
-	$M$ is normal in $G$ and $\Core_G(A)=K=\{1\}$ is the largest normal subgroup of $G$ containing $A$), a contradiction. 
+	$M$ is normal in $G$ and $\Core_G(A)=K=\{1\}$ is the largest normal subgroup of $G$ contained in $A$), a contradiction. 
 	
 	\begin{claim}
 		$Z(M)$  is cyclic. 
 	\end{claim}
 
-	Since $M$ is not abelian and $M/E=EB/E\simeq B/E\cap B$ is cyclic,
-	$E\not\subseteq Z(M)$, that is $E\cap
-	Z(M)\subsetneq E$. Thus  
+	Since $M$ is not abelian and
+	$M/E=EB/E\simeq B/(E\cap B)$ is cyclic,
+	it follows from Exercise~\ref{xca:G/K_cyclic=>G_abelian}
+	that $E\not\subseteq Z(M)$, that is
+	$E\cap Z(M)\subsetneq E$.
+	Thus  
 	\begin{equation}
 		\label{equation:EcapZ(M)}
 		E\cap Z(M)=\{1\}
 	\end{equation}
 	by the minimality of $E$. Hence  
 	\[
-	Z(M)=Z(M)/Z(M)\cap E\simeq p(Z(M))\subseteq p(M)=\Core_{G/E}p(A)\subseteq p(A)
+	Z(M)\simeq Z(M)/(Z(M)\cap E)\simeq \rho(Z(M))
+	\subseteq \rho(M)=\Core_{G/E}\rho(A)\subseteq \rho(A)
 	\]
-	and therefore $Z(M)$ is cyclic, since $p(A)$ is cylic. 
+	and therefore $Z(M)$ is cyclic, since $\rho(A)$ is cyclic. 
 
 	\medskip
 	Since $B\subseteq A$ is abelian and $(M:B)<|B|$, $B\cap F(M)\ne\{1\}$ by Corollary~\ref{cor:Zenkov}. Then 
@@ -302,9 +378,9 @@ Please send comments and corrections to
  [E,F(M)]=\{1\},
  \]
  because $E\subseteq
-	Z(F(G))$ and $F(M)\subseteq F(G)$ by Corollary~\ref{cor:McapF(G)}).
+	Z(F(G))$ and $F(M)\subseteq F(G)$ by Exercise~\ref{xca:Fitting}.
 	Hence $B\cap F(M)\subseteq Z(M)$, since $M=BE$, $[B\cap F(M),E]\subseteq
-	[F(M),E]=\{1\}$ and $[B\cap F(M),B]=1$ as $B$ is abelian. Since 
+	[F(M),E]=\{1\}$ and $[B\cap F(M),B]=\{1\}$ as $B$ is abelian. Since 
 	$Z(M)$ is cyclic, $B\cap F(M)$ is characteristic in $Z(M)$. Since 
 	$Z(M)$ is normal in $G$, $\{1\}\ne B\cap F(M)$ is a normal subgroup of $G$
 	contained in $A$, a contradiction. 
@@ -334,11 +410,9 @@ Please send comments and corrections to
     % i=0.
     % \]   
     Since both $K$ and $G$ are normal in $\Gamma$, 
-    \[ 
-    [K,G]\subseteq K\cap G\subseteq A\cap G=\{1\}.
-    \]
+    $[K,G]\subseteq K\cap G\subseteq A\cap G=\{1\}$. 
     Thus  
-    $K\subseteq A\cap C_\Gamma(G)=\{1\}$.
+    $K\subseteq A\cap C_\Gamma(G)=\{1\}$ since $A$ acts faithfully on $G$.
     By Lucchini's theorem, 
     $(A:K)<(\Gamma:A)$, that is
 	\[
