@@ -1,0 +1,297 @@
+\documentclass[12pt]{amsproc}
+\usepackage{mynotes}
+
+\renewcommand{\course}{}
+
+\title{\course}
+\author{Leandro Vendramin -- Vrije Universiteit Brussel}
+\thanks{This version was compiled on \today\ at \currenttime.
+This work is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Please send comments and corrections to
+\href{mailto:Leandro.Vendramin@vub.be}{Leandro.Vendramin@vub.be}.}
+
+\begin{document}
+
+\begin{abstract}
+	...
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\section{Wielandt's solvability theorem}
+
+\begin{lemma}
+	\label{lemma:4Wielandt}
+	Let $G$ be a finite group and $H$ and $K$ be subgroups of $G$ 
+        of coprime indices. Then $G=HK$ and $(H:H\cap K)=(G:K)$.
+\end{lemma}
+
+\begin{proof}
+	Let $D=H\cap K$. Since 
+	\[
+	(G:D)=\frac{|G|}{|H\cap K|}=(G:H)(H:H\cap K),
+	\]
+	$(G:H)$ divides $(G:D)$. Similarly, $(G:K)$ divides 
+	$(G:D)$. Since $(G:H)$ and $(G:K)$ are coprime, $(G:H)(G:K)$
+	divides $(G:D)$. In particular, 
+	\[
+	\frac{|G|}{|H|}\frac{|G|}{|K|}=(G:H)(G:K)\leq (G:D)=\frac{|G|}{|H\cap K|} 
+	\]
+	and hence $|G|=|HK|$. Since 
+ \[
+ |G|=|HK|=|H||K|/|H\cap K|,
+ \]
+ we conclude that 
+	$(G:K)=(H:H\cap K)$.
+\end{proof}
+
+\begin{definition}
+\index{Normal closure}
+Let $G$ be a group and $H$ be a subgroup of $G$. The 
+\emph{normal closure} $H^G$ of $H$ in $G$ is the subgroup 
+$H^G=\langle xHx^{-1}:x\in G\rangle$.
+\end{definition}
+
+\begin{exercise}
+Let $G$ be a group and $H$ a subgroup of $G$. Prove that $H^G$ is normal in $G$ and that 
+$H^G$ is the smallest normal subgroup of $G$ containing $H$. 
+\end{exercise}
+
+% \begin{svgraybox}
+% 	Es trivial demostrar que $H^G$ is normal in $G$.  Sea $N$ un subgrupo
+% 	normal de $G$ tal que $H\subseteq N$. Since $xHx^{-1}\subseteq xNx^{-1}=N$
+% 	para todo $x\in G$, $H\subseteq H^G\subseteq N$. 
+% \end{svgraybox}
+
+\begin{example}
+Let $G=\Alt_4$ and $H=\{\id,(12)(34)\}$. The normal closure of $H$ in $G$
+is 
+ \[
+ H^G=\{\id,(12)(34),(13)(24),(14)(23)\}\simeq C_2\times C_2.
+ \]
+\end{example}
+
+\begin{theorem}[Wielandt's solvability theorem]
+	\label{theorem:Wielandt:solvable}
+    \index{Wielandt's!solvability theorem}
+	Let $G$ be a finite group and $H$, $K$ and $L$ be 
+        subgroups of $G$ with pairwise coprime indices. 
+        If $H$, $K$ and $L$ are solvable, then $G$ is 
+	solvable.
+\end{theorem}
+
+\begin{proof}
+    Let $G$ be a minimal counterexample. Then $G\ne\{1\}$. 
+% 	pues por ejemplo\footnote{El núcleo de la restricción
+% 	$\ker(\pi|_H)=\ker \pi\cap N$ and entonces $\pi(H)\simeq H/N\cap H$.}
+% 	\[
+% 	(\pi(G):\pi(H))=(G/N:H/N\cap H)=(G:NH)
+% 	\]
+% 	divide a $(G:N)$. 
+    There are two cases to consider. 
+    Assume first that $H=\{1\}$. Then 
+    $|G|=(G:H)$ is coprime with $(G:K)$ and thus $G=K$ is solvable. 
+    Assume now that  
+    $H\ne \{1\}$. Let $M$ be a minimal normal subgroup of $H$. By Lemma~\ref{lem:minimal_normal}, 
+    $M$ is a $p$-group for some prime number $p$. 
+    Without loss of generality, we may assume that $p$ does not divide $(G:K)$ (otherwise, if $p$ divides $(G:K)$, then 
+    $p$ does not divide $(G:L)$ and we just need to change $K$ by $L$). 
+    There exists $P\in\Syl_p(G)$ such that $P\subseteq K$. Sylow subgroups are conjugate, so there exists 
+    $g\in G$ such that $M\subseteq
+	gKg^{-1}$. Since $(G:gKg^{-1})=(G:K)$ is coprime with $(G:H)$, Lemma~\ref{lemma:4Wielandt} implies that
+    $G=(gKg^{-1})H$. 
+	
+    We claim that all conjugates of $M$ are in $gKg^{-1}$. 
+    If $x\in G$, write $x=uv$ some some $u\in 
+	gKg^{-1}$ and $v\in H$. Since $M$ is normal in $H$, 
+	\[
+	xMx^{-1}=(uv)M(uv)^{-1}=uMu^{-1}\subseteq gKg^{-1}.
+	\]
+        Let $N=M^G$ be the normal closure of $M$ in $G$. 
+	Then $\{1\}\ne N\subseteq gKg^{-1}$ is solvable, as $gKg^{-1}$ is 
+	solvable. We claim that $G/N$ is solvable. Let 
+         $\pi\colon G\to G/(M^G)$ be the canonical map. Since $H$, $K$ and $L$ are solvable, 
+    the subgroups $\pi(H)$, $\pi(K)$ and $\pi(L)$ of $\pi(G)$ are solvable. By the correspondence theorem, $\pi(H)$, $\pi(K)$ and $\pi(L)$ have pairwise coprime indices. Moreover, $\pi(G)$ is solvable, as
+    $|\pi(G)|<|G|$.  
+        Hence 
+        $G$ is solvable. 
+\end{proof}
+
+\section{Hall's theorem}
+
+\begin{definition}
+\index{$p$-complement}
+Let $G$ be a finite group of order $p^{\alpha}m$, where $p$ is a prime number such that 
+$\gcd(p,m)=1$. A subgroup 
+$H$ of $G$ is said to be a \emph{$p$-complement} if $|H|=m$. 
+\end{definition}
+
+\begin{example}
+Let $G=\Sym_3$. Then $H=\langle (123)\rangle$ is a $2$-complement and 
+$K=\langle (12)\rangle$ is a $3$-complement.
+\end{example}
+
+\begin{theorem}[Hall]
+\label{theorem:Hall:solvable}
+ \index{Hall's theorem}
+Let $G$ be a finite group that admits a $p$-complement for every prime divisor $p$ of $|G|$. 
+Then $G$ is solvable. 
+\end{theorem}
+
+\begin{proof}
+	Let $|G|=p_1^{\alpha_1}\cdots
+	p_k^{\alpha_k}$ with $p_1<\cdots<p_k$ prime numbers. We proceed by induction on $k$. 
+	If $k=1$, then the claim holds, as $G$ is a $p$-group. If $k=2$, the result holds by
+        Burnside's theorem. Assume now that 
+	$k\geq3$. For $j\in\{1,2,3\}$, let $H_j$ be a $p_j$-complement in 
+	$G$. Since $|H_j|=|G|/p_j^{\alpha_j}$, the subgroups $H_j$ have pairwise coprime indices.
+
+	We claim that $H_1$ is solvable. Note that $|H_1|=p_2^{\alpha_2}\cdots
+	p_k^{\alpha_k}$. Let $p$ be a prime number dividing $|H_1|$ and $Q$ be a 
+	$p$-complement in $G$. 
+	Since $(G:H_1)$ and $(G:Q)$ are
+	coprime, Lemma~\ref{lemma:4Wielandt} implies that  
+	\[
+	(H_1:H_1\cap Q)=(G:Q). 
+	\]
+	Then $H_1\cap Q$ is a $p$-complement in $H_1$.  Therefore $H_1$ is
+	solvable by the inductive hypothesis. Similarly, both $H_2$ and 
+	$H_3$ are solvable.
+
+	Since $H_1$, $H_2$ and $H_3$ are solvable of pairwise coprime indices, 
+        the theorem follows from Wielandt's theorem. 
+\end{proof}
+
+\section{Hall's theory for solvable groups}
+
+As an application of the Schur--Zassenhaus theorem, 
+we present Hall's theory of solvable groups. 
+For an elementary presentation, see \cite{MR600654}. 
+
+\begin{definition}
+\index{$\pi$-number}
+\index{$\pi$-group}
+\index{$\pi$-subgroup}
+Let $G$ be a finite group and $\pi$ be a set of prime numbers. We say that 
+$G$ is a \emph{$\pi$-group} if every prime dividing $|G|$ belongs to $\pi$. 
+Similarly, a $\pi$-subgroup of $G$ is a subgroup of $G$ that is also a $\pi$-group.  
+\end{definition}
+
+For a set $\pi$ of prime numbers, 
+we define a $\pi$-number as an integer whose prime divisors 
+belong to $\pi$. The set of prime numbers not belonging to $\pi$ will be denoted 
+as $\pi'$. Thus a $\pi'$-number is an integers not divisible by 
+the prime numbers of $\pi$. 
+
+\begin{definition}
+	\index{Hall!subgroup}
+	Let $G$ be a group and $\pi$ be a set of prime numbers. A subgroup $H$ of $G$ 
+    is a \emph{Hall $\pi$-subgroup} if $H$ is a $\pi$-subgroup of $G$ and 
+    $(G:H)$ is a $\pi'$-number.
+\end{definition}
+
+We now prove that a finite solvable group of order $nm$ with $\gcd(n,m)=1$ 
+always admits a subgroup of order $m$. 
+
+\begin{theorem}[Hall's!existence theorem]
+	\index{Hall!existence theorem}
+ 	\label{theorem:HallE}
+	Let $\pi$ be a set of prime numbers and $G$ be a finite solvable group. 
+    Then $G$ has a Hall $\pi$-subgroup. 
+\end{theorem}
+
+\begin{proof}
+	Assume that $|G|=nm>1$ and $\gcd(n,m)=1$. We want to show that $G$ admits a
+	subgroup of order $m$. We proceed by induction on $|G|$. Let $K$ be a minimal
+	normal subgroup of $G$ and $\pi\colon G\to G/N$ be the canonical map. Since $G$
+	is solvable, $K$ is a $p$-group (Lemma~\ref{lem:minimal_normal}).
+	
+	There are two cases to consider. Assume first that $p$ divides $m$. Since
+	$|G/K|<|G|$, the inductive hypothesis and the correspondence theorem imply that
+	there exists a subgroup $J$ of $G$ containing $K$ such that $\pi(J)$ is a
+	subgroup of 
+    $\pi(G)=G/K$ of order $m/|K|$. Then $J$ has order $m$, as 
+    \[
+	m/|K|=|\pi(J)|=\frac{|J|}{|K\cap J|}=(J:K).
+	\]
+
+	Assume now that $p$ does not divide $m$. By the inductive hypothesis and the
+	correspondence theorem, there exists a subgroup $H$ of $G$ containing $K$ such
+	that $\pi(H)$ is a subgroup of $G/K$ of order $m$. Since $|H|=m|K|$, $K$ is
+	normal in $H$ and $|K|$ is coprime with $|H:K|$, the Schur--Zassenhaus theorem
+	(Theorem~\ref{thm:SchurZassenhaus}) implies that there exists a complement $J$
+	of $K$ in $H$. Hence $J$ is a subgroup of $G$ such that $|J|=m$.
+\end{proof}
+
+\begin{example}
+	The group $\Alt_5$ contains a Hall $\{2,3\}$-subgroups isomorphic to 
+ 	$\Alt_4$.
+\end{example}
+
+\begin{example}
+	The simple group $\PSL_3(2)$ of order $168$ does not contain Hall $\{2,7\}$-subgroups.
+\end{example}
+
+\begin{theorem}[Hall's conjugation theorem]
+	\index{Hall!conjugation theorem}
+	\label{theorem:HallC}
+	Let $G$ be a finite solvable group and $\pi$ be a set of prime numbers. 
+    Then all two Hall $\pi$-subgroups of $G$ are conjugate. 
+\end{theorem}
+
+\begin{proof}
+	We may assume that $G\ne\{1\}$. We proceed by induction on $|G|$.  Let $H$
+	and $K$ be Hall $\pi$-subgroups of $G$. Let $M$ be a minimal normal subgroup of 
+    $G$ and $\pi\colon G\to G/M$ be the canonical map. Since $G$ is solvable, 
+	$M$ is a $p$-group for some prime number $p$ (Lemma~\ref{lem:minimal_normal}). 
+    Since $\pi(H)$ and $\pi(K)$ are both Hall 
+	$\pi$-subgroups of $G/M$, by the inductive hypothesis, 
+    the subgroups $\pi(H)$ and $\pi(K)$ are 
+	conjugate in $G/M$. Thus there exists $g\in G$ such that $gHMg^{-1}=KM$. 
+
+	There are two cases to consider. Assume first that $p\in\pi$. Since $|HM|$ and 
+	$|KM|$ are $\pi$-numbers and $|H|=|K|$ is the largest $\pi$-number dividing $|G|$, 
+    we conclude that $H=HM$ and $K=KM$. In particular, $gHg^{-1}=K$. 
+
+	Assume now that $p\not\in\pi$. Then $K$ admits a complement $M$ in 
+ 	$KM$, as $K\cap M=\{1\}$. We claim that $gHg^{-1}$ complements $M$ in $KM$. Since 
+	$M$ is normal in $G$, 
+ 	\[
+	(gHg^{-1})M=gHMg^{-1}=KM,
+	\]
+	and $gHg^{-1}\cap M=\{1\}$, as $p\not\in\pi$. These complements are conjugate 
+    by the Schur--Zassenhaus theorem~\ref{thm:SchurZassenhaus:conjugation}.
+\end{proof}
+
+\begin{corollary}
+	Let $G$ be a finite group, $N$ a normal subgroup of $G$ and $n=|N|$. 
+ 	Assume that either $N$ of $G/N$ is solvable. 
+    If $|G:N|=m$ is coprime with $n$ and 
+    $m_1$ divide a $m$, then every subgroup of $G$ of order $m_1$ 
+    is contained in some subgroup of order $m$. 
+\end{corollary}
+
+\begin{proof}
+	Let $H$ be a complement of $N$ in $G$. Then $|H|=m$. Let $H_1$
+	be a subgroup of $G$ such that $|H_1|=m_1$. 
+	Since $\gcd(n,m)=1$, $m_1=|H_1|=|H\cap NH_1|$, as 
+	\[
+	\frac{|H||N||H_1|}{|H\cap NH_1|}=
+	\frac{|H||NH_1|}{|H\cap NH_1|}=|H(NH_1)|=|G|=|NH|=|N||H|.
+	\]
+	Since both $H_1$ and $H\cap NH_1$ are complements of $N$ in $NH_1$, and both 
+    groups have orders coprime with $n$, there exists 
+	$g\in G$ such that $H_1=g(H\cap NH_1)g^{-1}$. Thus  
+	$H_1\subseteq gHg^{-1}$ and hence $|gHg^{-1}|=m$. 
+\end{proof}
+
+
+
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}

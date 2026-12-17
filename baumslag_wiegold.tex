@@ -1,0 +1,134 @@
+\documentclass[12pt]{amsproc}
+\usepackage{mynotes}
+
+\renewcommand{\course}{}
+
+\title{\course}
+\author{Leandro Vendramin -- Vrije Universiteit Brussel}
+\thanks{This version was compiled on \today\ at \currenttime.
+This work is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Please send comments and corrections to
+\href{mailto:Leandro.Vendramin@vub.be}{Leandro.Vendramin@vub.be}.}
+
+\begin{document}
+
+\begin{abstract}
+	...
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\section{Nilpotent groups}
+
+\begin{theorem}
+\label{thm:nilpotent:eq}
+Let $G$ be a finite group. The following statements are equivalent:
+\begin{enumerate}
+	\item $G$ is nilpotent. 
+	\item Every Sylow subgroup of $G$ is normal in $G$. 
+	\item $G$ is a direct product of its Sylow subgroups. 
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first prove that $(1)\implies(2)$. Let $P\in\Syl_p(G)$. We aim to prove that $P$ 
+is normal in $G$, that is $N_G(P)=G$. By Lemma \ref{lem:normalizador}, 
+$N_G(N_G(P))=N_G(P)$. Now the normalizer condition (Lemma \ref{lem:normalizadora}) implies that 
+$N_G(P)=G$.
+
+We now prove that $(2)\implies(3)$. Let $p_1,\cdots,p_k$ be the prime factors of 
+$|G|$. For each $i\in\{1,\dots,k\}$, let  $P_i\in\Syl_{p_i}(G)$.
+By assumption, each $P_j$ is normal in $G$.
+
+We claim that $P_1\cdots P_j\simeq P_1\times\cdots\times P_j$ for all $j$.
+The case $j=1$ is trivial. So assume the result holds for some 
+$j\geq 1$. Since 
+\[
+N=P_1\cdots P_j\simeq P_1\times\cdots\times P_j
+\]
+is normal in $G$ and it has order coprime with $|P_{j+1}|$, 
+\[
+N\cap P_{j+1}=\{1\}.
+\]
+Hence 
+\[
+	NP_{j+1}\simeq N\times P_{j+1}\simeq P_1\times\cdots\times P_j\times P_{j+1}, 
+\]
+as $P_{j+1}$ is normal in $G$. 
+Since now $P_1\cdots P_k\simeq P_1\times\cdots\times P_k$ is a subgroup of 
+$G$ of order $|G|$, we conclude that $G=P_1\times\cdots\times P_k$.
+
+Finally, we prove that $(3)\implies(1)$. We just need to note that 
+every 
+$p$-group is nilpotent (Proposition~\ref{pro:nilpotent_pgroups}) and that the direct product
+of nilpotent groups is nilpotent. 
+%(ejercicio~\ref{exercise:HxK_nilpotent}).
+\end{proof}
+
+
+
+\section{The Baumslag--Wiegold theorem}
+
+\begin{exercise}
+\label{xca:nilpotent_equivalencia}
+Let $G$ be a finite group. Prove that the following statements are equivalent:
+\begin{enumerate}
+	\item $G$ is nilpotent.
+	\item Any two elements of coprime order commute. 
+ 	\item Every non-trivial quotient of $G$ has a non-trivial center.
+	\item If $d$ divides $|G|$, then there exists a normal subgroup of $G$ of order $d$. 
+ \end{enumerate}
+\end{exercise}
+
+
+
+The following result can be proved with elementary tools 
+and was discovered 
+in 2014. 
+
+\begin{theorem}[Baumslag--Wiegold]
+\index{Baumslag--Wiegold theorem}
+Let $G$ be a finite group such that $|xy|=|x||y|$ for all $x,y\in G$ of coprime orders. 
+Then $G$ is nilpotent. 
+\end{theorem}
+
+\begin{proof}
+Let $p_1,\dots,p_n$ be the prime factors of $|G|$. For 
+each 
+$i\in\{1,\dots,n\}$, let $P_i\in\Syl_{p_i}(G)$. We first prove that 
+$G=P_1\cdots P_n$. To prove the non-trivial inclusion, we need to show that 
+the map
+\[
+	\psi\colon P_1\times\cdots\times P_n\to G,\quad
+	(x_1,\dots,x_n)\mapsto x_1\cdots x_n
+\]
+is surjective. We first show that $\psi$ is injective: If 
+$\psi(x_1,\dots,x_n)=\psi(y_1,\dots,y_n)$, then 
+\[
+x_1\cdots x_n=y_1\cdots y_n. 
+\]
+If $y_n\ne x_n$, then $x_1\cdots x_{n-1}=(y_1\cdots
+y_{n-1})y_nx_n^{-1}$. Since $x_1\cdots x_{n-1}$ has order coprime with 
+$p_n$ and $y_1\cdots y_{n-1}y_nx_n^{-1}$ has order a multiple of 
+$p_n$, we get a contradiction. Thus  $x_n=y_n$. The same argument shows that 
+$\psi$ is injective. Since $|P_1\times\cdots\times
+P_n|=|G|$, we conclude that $\psi$ is bijective. In particular, 
+$\psi$ is surjective. 
+
+We now prove that each $P_j$ is normal in $G$. Let $j\in\{1,\dots,n\}$ and 
+$x_j\in P_j$. Let $g\in G$ and $y_j=gx_jg^{-1}$.  Since $y_j\in G$,
+we can write $y_j=z_1\cdots z_n$ with $z_k\in P_k$ for all $k$.  Since
+the order of $y_j$ is a power of $p_j$, the element $z_1\cdots
+z_n$ has order a power of $p_j$. Thus $z_k=1$ for all $k\ne j$. Moreover, 
+$y_j=z_j\in P_j$. Since every Sylow subgroup of $G$ is normal in $G$, 
+we conclude that $G$ is nilpotent. 
+\end{proof}
+
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}
