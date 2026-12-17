@@ -25,7 +25,8 @@ the abelian case uses 1-cocycles.
 \section{Introduction}
 
 Let $N$ be a normal subgroup of a finite group $G$.
-Does $N$ admit a complement in $G$? The answer is
+Does $N$ always admit a complement in $G$?
+The answer is
 no. Take for example the subgroup of order two of
 the cyclic group of order four.
 What happens if $|N|$ and $(G:N)$ are coprime?
@@ -313,7 +314,7 @@ we obtain that $xK=yK$. Conversely, if $x^{-1}y\in K$, then, since
 we obtain that $\varphi(y)=x\cdot\varphi(x^{-1})^{-1}$. We conclude that 
 $\varphi(x)=\varphi(y)$.
 
-The second claim now is clear, as $\varphi$ is constant on each coset of $K$ 
+The second claim now is clear, as $\varphi$ is constant on each left coset of $K$ 
 and takes $(G:K)$ different values. 
 \end{proof}
 
@@ -554,7 +555,7 @@ Hence $H$ is a complement of $N$ in $G$.
 %\end{proof}
 
 \begin{proof}
-	Let $G$ be a minimal counterexample to the theorem, that is,there are complements $K_1$ and 
+	Let $G$ be a minimal counterexample to the theorem, that is, there are complements $K_1$ and 
 	$K_2$ of $N$ in $G$ such that $K_1$ and $K_2$ are not conjugate. 
 
 	\begin{claim}
@@ -656,7 +657,7 @@ as $U=U\cap HN=H(U\cap N)$ by Dedekind's lemma.
 	
 	Let $\pi_L\colon G\to G/L$ be the canonical map. Since both 
 	$\pi_L(K_1)$ and $\pi_L(K_2)$ complement $\pi_L(N)$ in $\pi_L(G)$, the minimality of 
-	$|G|$ implies that there exists $g\in G$ such that $\pi_L(gK_1g^{-1})=\pi_L(K_2)$, that is 
+	$|G|$ implies that there exists $g\in G$ such that $\pi_L(gK_1g^{-1})=\pi_L(K_2)$, that is, 
 	there exists $g\in G$ such that $(gK_1g^{-1})L=K_2L$.  Hence $gK_1g^{-1}\cup
 	K_2\subseteq \langle K_2,L\rangle=K_2$, because $L\subseteq K_2$. In conclusion, 
 	$gK_1g^{-1}=K_2$, a contradiction. 
@@ -703,15 +704,15 @@ and $|N|$ and $(G:N)$ are coprime, at least one of these groups has odd order.
 
 \begin{proof}
 	We proceed by induction on $|G|$. If $G$ is a $p$-group, the result clearly holds. So we may assume that $|G|$ is divisible by at least two different prime numbers. 
-    Let $p$ be a prime dividing $|G|$, $N$ be a minimal normal subgroup of $G$ and 
+    Let $N$ be a minimal normal subgroup of $G$ and 
     $\pi\colon G\to G/N$ be the canonical map. Since $G$ is solvable, by Lemma~\ref{lem:minimal_normal}, 
     $N$ is a $q$-group for some prime $q$. Since $G/N$ is solvable, if $p$ divides 
 	$(G:N)$, then, by the inductive hypothesis, $G/N$ has a maximal subgroup 
  	$M_1$ of index a power of $p$. By the correspondence theorem, 
   $M=\pi^{-1}(M_1)$ is a maximal subgroup of $G$ of index a power of $p$. 
-  $p$. If $p$ does not divide $(G:N)$, then $p$ divides $|N|$. Thus 
+  If $p$ does not divide $(G:N)$, then $p$ divides $|N|$. Thus 
 	$N\in\Syl_p(G)$. Since $N$ is normal in $G$ and $|N|$ and $|G/N|$ are coprime, by Theorem~\ref{thm:SchurZassenhaus}, 
-	there exists a complement $K$ of $N$ in $G$, that is $G=NK$ and $N\cap K=\{1\}$. Let 
+	there exists a complement $K$ of $N$ in $G$, that is, $G=NK$ and $N\cap K=\{1\}$. Let 
 	$M$ be a maximal subgroup containing $K$. Then $(G:M)$ is a power of $p$. 
 \end{proof}
 

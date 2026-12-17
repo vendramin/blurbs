@@ -9,6 +9,7 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 |-------|-------|
 | [akizuki.pdf](https://github.com/vendramin/blurbs/blob/main/akizuki.pdf) | Akizuki's theorem on commutative artinian rings |
 | [andrunakievic_rjabuhin.pdf](https://github.com/vendramin/blurbs/blob/main/andrunakievic_rjabuhin.pdf) | The Andrunakievič–Rjabuhin theorem on reduced rings |
+| [baumslag_wiegold.pdf](https://github.com/vendramin/blurbs/blob/main/baumslag_wiegold.pdf) | The Baumslag–Wiegold theorem on finite nilpotent groups |
 | [biorderable.pdf](https://github.com/vendramin/blurbs/blob/main/biorderable.pdf) | Bi-orderable groups |
 | [chermak_delgado.pdf](https://github.com/vendramin/blurbs/blob/main/chermak_delgado.pdf) | The Chermak–Delgado subgroup |
 | [conjugacy.pdf](https://github.com/vendramin/blurbs/blob/main/conjugacy.pdf) | Bounds for the number of conjugacy classes |
@@ -33,6 +34,7 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [rickart.pdf](https://github.com/vendramin/blurbs/blob/main/rickart.pdf) | Rickart's theorem: analytic proof |
 | [scorza.pdf](https://github.com/vendramin/blurbs/blob/main/scorza.pdf) | Scorza's theorem on coset representatives |
 | [schur.pdf](https://github.com/vendramin/blurbs/blob/main/schur.pdf) | Gustafson's theorem and Schur's theorem |
+| [schur_zassenhaus.pdf](https://github.com/vendramin/blurbs/blob/main/schur_zassenhaus.pdf) | The Schur–Zassenhaus theorem on the existence and conjugacy of complements |
 | [skolem_noether.pdf](https://github.com/vendramin/blurbs/blob/main/skolem_noether.pdf) | The Skolem–Noether theorem |
 | [up.pdf](https://github.com/vendramin/blurbs/blob/main/up.pdf) | Groups with the unique product property |
 | [wall.pdf](https://github.com/vendramin/blurbs/blob/main/wall.pdf) | Wall's theorem on maximal subgroups |

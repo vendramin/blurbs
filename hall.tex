@@ -24,6 +24,22 @@ Please send comments and corrections to
 \section{Wielandt's solvability theorem}
 
 \begin{lemma}
+\label{lem:minimal_normal}
+Let $M$ be a minimal normal subgroup of $G$. If $M$ is solvable and finite,
+then $M$ is an elementary abelian $p$-group for some prime number $p$.
+\end{lemma}
+
+\begin{proof}
+Since $M$ is solvable, $[M,M]\subsetneq M$. Moreover, $[M,M]$ is normal in $G$, as
+$[M,M]$ is characteristic in $M$ and $M$ is normal in $G$. Since $M$ is minimal normal,
+$[M,M]=\{1\}$. Hence $M$ is abelian.
+
+Since $M$ is finite, there is a prime number $p$ such that $\{1\}\ne P=\{x\in
+M:x^p=1\}\subseteq M$.  Since $P$ is characteristic in $M$, $P$ is normal in
+$G$. By minimality, $P=M$.
+\end{proof}
+
+\begin{lemma}
 	\label{lemma:4Wielandt}
 	Let $G$ be a finite group and $H$ and $K$ be subgroups of $G$ 
         of coprime indices. Then $G=HK$ and $(H:H\cap K)=(G:K)$.
@@ -196,6 +212,13 @@ the prime numbers of $\pi$.
 We now prove that a finite solvable group of order $nm$ with $\gcd(n,m)=1$ 
 always admits a subgroup of order $m$. 
 
+\begin{theorem}[Schur--Zassenhaus]
+        \index{Schur--Zassenhaus!theorem}
+        \label{thm:SchurZassenhaus}
+        Let $G$ be a finite group and $N$ be a normal subgroup of $G$. If $|N|$ and
+        $(G:N)$ are coprime, then $N$ admits a complement in $G$.
+\end{theorem}
+
 \begin{theorem}[Hall's!existence theorem]
 	\index{Hall!existence theorem}
  	\label{theorem:HallE}
@@ -234,6 +257,15 @@ always admits a subgroup of order $m$.
 \begin{example}
 	The simple group $\PSL_3(2)$ of order $168$ does not contain Hall $\{2,7\}$-subgroups.
 \end{example}
+
+% Agreg
+\begin{theorem}[Schur--Zassenhaus conjugacy theorem]
+        \label{thm:SchurZassenhaus:conjugation}
+    Let $G$ be a finite group and $N$ be a normal subgroup of $G$ such that
+    $|N|$ and
+        $(G:N)$ are coprime. If either $N$ or $G/N$ is solvable, then
+    all complements of $N$ in $G$ are conjugate.
+\end{theorem}
 
 \begin{theorem}[Hall's conjugation theorem]
 	\index{Hall!conjugation theorem}
