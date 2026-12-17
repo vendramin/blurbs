@@ -28,6 +28,7 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [hilbert.pdf](https://github.com/vendramin/blurbs/blob/main/hilbert.pdf) | Hilbert's weak Nullstellensatz |
 | [horosevskii.pdf](https://github.com/vendramin/blurbs/blob/main/horosevskii.pdf) | Orders of automorphisms of finite groups |
 | [hurwitz.pdf](https://github.com/vendramin/blurbs/blob/main/hurwitz.pdf) | Hurwitz's theorem on sum of squares |
+| [isaacs.pdf](https://github.com/vendramin/blurbs/blob/main/isaacs.pdf) | Isaacs' theorem on orbits of automorphism groups |
 | [ito.pdf](https://github.com/vendramin/blurbs/blob/main/ito.pdf) | Ito's factorization theorem |
 | [jacobson.pdf](https://github.com/vendramin/blurbs/blob/main/jacobson.pdf) | Jacobson's commutativity theorem |
 | [kolchin.pdf](https://github.com/vendramin/blurbs/blob/main/kolchin.pdf) | Kolchin's theorem on the group of unipotent matrices |
