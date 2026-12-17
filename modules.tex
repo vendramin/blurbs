@@ -91,21 +91,21 @@ Note that we needed to use
 the word \textit{class} and we cannot simply use 
 sets. This is because there is no set of all sets (assuming this exists will produce a contradiction). We use, however, sets of morphisms between two given objects.
 
-The associative law used in Definition~\ref{defn:category} implies the \emph{general 
-associative law}. For example, the associativity 
-condition implies 
-\[
-    (x_1((x_2x_3)x_4))x_5=(x_1x_2)((x_3x_4)x_5).
-\]
+% The associative law used in Definition~\ref{defn:category} implies the \emph{general 
+% associative law}. For example, the associativity 
+% condition implies 
+% \[
+%     (x_1((x_2x_3)x_4))x_5=(x_1x_2)((x_3x_4)x_5).
+% \]
 
-\begin{bonus}
-\label{xca:Catalan}
-\index{Catalan number}
-    For $n+1$ letters, prove that the number of different possible bracketings is equal to the \emph{Catalan number}
-    \[
-    C_n=\frac{1}{n+1}\binom{2n}{n}.
-    \]
-\end{bonus}
+% \begin{bonus}
+% \label{xca:Catalan}
+% \index{Catalan number}
+%     For $n+1$ letters, prove that the number of different possible bracketings is equal to the \emph{Catalan number}
+%     \[
+%     C_n=\frac{1}{n+1}\binom{2n}{n}.
+%     \]
+% \end{bonus}
 
 \begin{example}
     The category $\Sets$ of sets; the morphisms are
@@ -128,14 +128,14 @@ condition implies
     $\mathrm{Rep}(A)$ of representations of $A$. The morphisms are the $A$-linear maps.
 \end{example}
 
-\begin{example}
-\index{Category!opposite}
-\index{Category!dual}
-    Let $\cC$ be a category. The \emph{opposite category} $\cC^{\op}$ is the category 
-    $\cC$ after reversing the arrows. This means
-    that the morphisms $A\to B$ in $\cC$ correspond
-    to the morphisms $B\to A$ in $\cC^{\op}$. 
-\end{example}
+% \begin{example}
+% \index{Category!opposite}
+% \index{Category!dual}
+%     Let $\cC$ be a category. The \emph{opposite category} $\cC^{\op}$ is the category 
+%     $\cC$ after reversing the arrows. This means
+%     that the morphisms $A\to B$ in $\cC$ correspond
+%     to the morphisms $B\to A$ in $\cC^{\op}$. 
+% \end{example}
 
 \begin{definition}
 \index{Isomorphism}
@@ -149,45 +149,45 @@ A straightforward computation shows that
 isomorphisms in $\Sets$ are bijections. Similarly, 
 isomorphisms in $\Groups$ are group isomorphisms. 
 
-\begin{example}
-\index{Product of categories}
-    Let $\cC$ and $\cD$ be categories. 
-    The \emph{product category} $\cC\times\cD$ 
-    is the category whose objects
-    are pairs $(X,Y)$, where $X\in\cC$ and $Y\in\cD$, 
-and whose morphisms $(X,Y)\to(X',Y')$ are pairs $(f,g)$,
-where $f\in\cC(X,X')$ and $g\in\cD(Y,Y')$.
-Composition is defined componentwise.
-\end{example}
+% \begin{example}
+% \index{Product of categories}
+%     Let $\cC$ and $\cD$ be categories. 
+%     The \emph{product category} $\cC\times\cD$ 
+%     is the category whose objects
+%     are pairs $(X,Y)$, where $X\in\cC$ and $Y\in\cD$, 
+% and whose morphisms $(X,Y)\to(X',Y')$ are pairs $(f,g)$,
+% where $f\in\cC(X,X')$ and $g\in\cD(Y,Y')$.
+% Composition is defined componentwise.
+% \end{example}
 
-Objects of a category need not be sets with some additional
-structure, and morphisms need not be functions!
+% Objects of a category need not be sets with some additional
+% structure, and morphisms need not be functions!
 
-\begin{example}
-    A group is a category $\cC$ with only one object, say $X$, 
-    and in which all morphisms are isomorphisms. In this category, 
-    the morphisms are the elements of the group,  the composition
-    of morphisms is the group operation and the identity map
-    $\id_X$ is the neutral element of the group. 
-\end{example}
+% \begin{example}
+%     A group is a category $\cC$ with only one object, say $X$, 
+%     and in which all morphisms are isomorphisms. In this category, 
+%     the morphisms are the elements of the group,  the composition
+%     of morphisms is the group operation and the identity map
+%     $\id_X$ is the neutral element of the group. 
+% \end{example}
 
-\begin{example}
-The picture 
-\[\begin{tikzcd}
-	X & Y
-	\arrow[from=1-1, to=1-2]
-\end{tikzcd}\]
-represents a category with only two objects, say $X$ and $Y$, 
-and only one
-non-identity morphism $X\to Y$. Here the letters $X$ and $Y$ 
-used for
-our objects play no role whatsoever. We could then 
-draw the category as follows:
-\[\begin{tikzcd}
-	\bullet & \bullet
-	\arrow[from=1-1, to=1-2]
-\end{tikzcd}\]
-\end{example}
+% \begin{example}
+% The picture 
+% \[\begin{tikzcd}
+% 	X & Y
+% 	\arrow[from=1-1, to=1-2]
+% \end{tikzcd}\]
+% represents a category with only two objects, say $X$ and $Y$, 
+% and only one
+% non-identity morphism $X\to Y$. Here the letters $X$ and $Y$ 
+% used for
+% our objects play no role whatsoever. We could then 
+% draw the category as follows:
+% \[\begin{tikzcd}
+% 	\bullet & \bullet
+% 	\arrow[from=1-1, to=1-2]
+% \end{tikzcd}\]
+% \end{example}
 
 \section{Functors}
 
@@ -214,11 +214,11 @@ is defined.
     \end{enumerate}
 \end{example}
 
-\begin{definition}
-    A \emph{contravariant functor} between 
-    the categories $\cC$ and $\cD$ is 
-    a functor $\cC^{\op}\to\cD$. 
-\end{definition}
+% \begin{definition}
+%     A \emph{contravariant functor} between 
+%     the categories $\cC$ and $\cD$ is 
+%     a functor $\cC^{\op}\to\cD$. 
+% \end{definition}
 
 \begin{definition}
     Let $F,H\colon\cC\to\cD$ be functors. A \emph{natural
@@ -283,48 +283,64 @@ The morphisms are the $A$-linear maps.
 \end{proof}
 
 
-\begin{definition}
-    Let $R$ be a commutative ring. A category $\cC$
-    is said to be \emph{$R$-linear} if each $\cC(X,Y)$
-    is an $R$-module and the composition of morphisms
-    is $R$-bilinear.
-\end{definition}
+% \begin{definition}
+%     Let $R$ be a commutative ring. A category $\cC$
+%     is said to be \emph{$R$-linear} if each $\cC(X,Y)$
+%     is an $R$-module and the composition of morphisms
+%     is $R$-bilinear.
+% \end{definition}
 
-\begin{definition}
-\index{Initial object}
-    Let $\cC$ be a category. An object $I\in\cC$ is said to be
-    an \emph{initial object} if for every $X\in\cC$ 
-    there exists a unique morphism $I\to X$. 
-\end{definition}
+% \begin{definition}
+% \index{Initial object}
+%     Let $\cC$ be a category. An object $I\in\cC$ is said to be
+%     an \emph{initial object} if for every $X\in\cC$ 
+%     there exists a unique morphism $I\to X$. 
+% \end{definition}
 
-\index{Terminal object}
-Similarly, one defines a \emph{terminal object} as 
-an initial object of the opposite category. 
-An object is called a \emph{zero object} if it is both
-initial and terminal.
-
-
+% \index{Terminal object}
+% Similarly, one defines a \emph{terminal object} as 
+% an initial object of the opposite category. 
+% An object is called a \emph{zero object} if it is both
+% initial and terminal.
 
 
-Let $\cC$ be a $\Z$-linear category and $X_1,X_2\in\cC$.
-An object $X$ is a \emph{direct sum} of $X_1$ and $X_2$
-if there exist morphisms $i_j\colon X_j\to X$ and
-$p_j\colon X\to X_j$ for $j\in\{1,2\}$ such that
+
+
+% Let $\cC$ be a $\Z$-linear category and $X_1,X_2\in\cC$.
+% An object $X$ is a \emph{direct sum} of $X_1$ and $X_2$
+% if there exist morphisms $i_j\colon X_j\to X$ and
+% $p_j\colon X\to X_j$ for $j\in\{1,2\}$ such that
+% $$
+% p_ji_j=\id_{X_j},\qquad p_1i_2=0,\qquad p_2i_1=0,\qquad
+% i_1p_1+i_2p_2=\id_X.
+% $$
+% We write $X\simeq X_1\oplus X_2$.
+
+% A $\Z$-linear category is called \emph{additive} if it has
+% a zero object and any two objects admit a direct sum.
+
+\begin{corollary}
+\label{cor:matrix_modules}
+Let $K$ be a field. Every $M_n(K)$-module is isomorphic
+to a direct sum of copies of $K^{n\times 1}$.
+\end{corollary}
+
+\begin{proof}
+Let $X$ be an $M_n(K)$-module and let $V=E_{11}X$.
+By the proof of Proposition~\ref{pro:equivalence},
+$X\simeq V^{n\times 1}$. Let $B$ be a basis of $V$.
+Since $V=\bigoplus_{b\in B}Kb$ and $n$ is finite,
 $$
-p_ji_j=\id_{X_j},\qquad p_1i_2=0,\qquad p_2i_1=0,\qquad
-i_1p_1+i_2p_2=\id_X.
+V^{n\times 1}\simeq\bigoplus_{b\in B}(Kb)^{n\times 1}
+\simeq\bigoplus_{b\in B}K^{n\times 1}.
 $$
-We write $X\simeq X_1\oplus X_2$.
-
-A $\Z$-linear category is called \emph{additive} if it has
-a zero object and any two objects admit a direct sum.
+\end{proof}
 
 \section{The Skolem--Noether theorem}
 
 \begin{definition}
-    Let $\cC$ be an additive category. An object $X\in\cC$
-is said to be \emph{indecomposable} if $X\not\simeq 0$ and
-$X$ is not isomorphic to a direct sum of two non-zero objects.
+A module $X$ is said to be \emph{indecomposable} if $X\ne0$
+and $X$ is not isomorphic to a direct sum of two non-zero modules.
 \end{definition}
 
 \begin{theorem}[Skolem--Noether]
@@ -334,10 +350,10 @@ $X$ is not isomorphic to a direct sum of two non-zero objects.
 \end{theorem}
 
 \begin{proof}
-    Up to isomorphism, the category $\Vect_K$ has a unique indecomposable object, namely a one-dimensional $K$-vector space. By Proposition~\ref{pro:equivalence}, 
-    $\lMod{M_n(K)}$ also has only one
-    indecomposable object up to isomorphism, namely 
-    $K^{n\times 1}$. 
+Since $M_n(K)v=K^{n\times 1}$ for all $0\ne v\in K^{n\times 1}$,
+the module $K^{n\times 1}$ is simple and hence indecomposable.
+By Corollary~\ref{cor:matrix_modules}, it is, up to isomorphism,
+the only indecomposable $M_n(K)$-module.
     Let $\alpha$ be a $K$-algebra automorphism 
     of $M_n(K)$. If $X$ is any $M_n(K)$-module, 
     then $X^{\alpha}$, defined as 
@@ -453,7 +469,7 @@ $\R$ preserve the order?
 \end{exercise}
 
 For Exercise~\ref{xca:homs}, 
-use Proposition~\ref{pro:equivalence}
+use Corollary~\ref{cor:matrix_modules}
 to determine the $M_n(K)$-module structures on
 $K^{m\times 1}$.
 

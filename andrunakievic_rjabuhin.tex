@@ -14,10 +14,25 @@ Please send comments and corrections to
 \begin{document}
 
 \begin{abstract}
-We present a proof of the Andrunakievi\v{c}--Rjabuhin theorem.
+Let $R$ be a reduced ring. We prove that for every
+$0\ne x\in R$ there exists an ideal $I$ of $R$ such that
+$x\notin I$ and $R/I$ is a domain.
 \end{abstract}
 
 \maketitle
+
+\section{Introduction}
+
+Let $R$ be a non-zero commutative reduced ring. Since the
+intersection of the prime ideals of $R$ is zero, $R$ is a
+subdirect product of integral domains. What happens if $R$
+is not commutative?
+
+In 1968, Andrunakievi\v{c} and Rjabuhin~\cite{zbMATH03278377}
+proved that the same result holds for arbitrary non-zero
+reduced rings. Here a domain is a non-zero ring without
+zero divisors, possibly non-commutative. For the proof
+we follow Klein~\cite{zbMATH03712145}.
 
 \section{Reduced rings}
 
@@ -174,5 +189,13 @@ is a reduced ideal.
  %   of rings without no non-zero divisors. 
     Prove that every non-zero reduced ring is a subdirect product of domains.
 \end{exercise}
+
+For each $0\ne x\in R$, choose $I_x$ as in
+Theorem~\ref{thm:AndrunakevicRjabuhin}. Prove that the map
+$R\to\prod_{0\ne x\in R}R/I_x$, $r\mapsto(r+I_x)_x$,
+is injective and that each component is surjective.
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
 
 \end{document}
