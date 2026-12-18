@@ -1,0 +1,242 @@
+\documentclass[12pt]{amsproc}
+\usepackage{mynotes}
+
+\renewcommand{\course}{Lagrange's four-square theorem}
+
+\title{\course}
+\author{Leandro Vendramin -- Vrije Universiteit Brussel}
+\thanks{This version was compiled on \today\ at \currenttime.
+This work is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Please send comments and corrections to
+\href{mailto:Leandro.Vendramin@vub.be}{Leandro.Vendramin@vub.be}.}
+
+\begin{document}
+
+\begin{abstract}
+We present an elementary proof of Lagrange's theorem
+that every positive integer is a sum of four squares.
+The proof is based on an identity of Euler and
+the method of infinite descent.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+One of the most interesting results on (certain) polygonal numbers is
+Lagrange's theorem. This theorem has its origins in the work of the Greek
+mathematician Diophantus. This led Bachet, in 1621, while working on a
+translation of one of Diophantus' books, to conjecture (or assert)
+that every number can be written as a sum of at most four squares. The
+first proof of this theorem was given by Lagrange in 1770. For the history of this theorem, see~\cite[Chapter VIII]{MR245500}.
+
+For another proof based on Minkowski's theorem,
+see my note on
+\href{https://github.com/vendramin/blurbs/blob/main/convex.pdf}{convex sets and sums of squares}.
+
+\section{Lagrange's theorem}
+
+\begin{theorem}[Lagrange]
+	\index{Theorem!Lagrange's}
+	\index{Theorem!four-square}
+	\label{thm:Lagrange}
+	Every positive integer is a sum of (at most) four squares.
+\end{theorem}
+
+\begin{proof}
+	Since every integer $>1$ is a product of primes,
+	the identity
+	\begin{equation}
+		\begin{aligned}
+			\label{eq:Euler}
+			(a_1^2+a_2^2+a_3^2+a_4^2)(b_1^2&+b_2^2+b_3^2+b_4^2)\\
+			=(a_1 b_1 &+ a_2 b_2 + a_3 b_3 + a_4 b_4)^2\\
+			&+(a_1 b_2 - a_2 b_1 + a_3 b_4 - a_4 b_3)^2\\
+			&+(a_1 b_3 - a_2 b_4 - a_3 b_1 + a_4 b_2)^2\\
+			&+(a_1 b_4 + a_2 b_3 - a_3 b_2 - a_4 b_1)^2
+		\end{aligned}
+	\end{equation}
+	implies that we only need to prove the theorem for primes.
+	The case $p=2$ is trivial since $2=1^2+1^2+0^2+0^2$. We then
+	need to prove the theorem for every odd prime $p$.
+
+	\begin{claim}
+		There exist $a,b\in\{0,\dots,\frac{p-1}{2}\}$ such that
+		$a^2+b^2+1\equiv0\bmod{p}$.
+	\end{claim}
+
+	To prove the claim we consider the sets
+	\begin{align*}
+		A&=\{a^2:a=0,1,\dots,(p-1)/2\}\subseteq\Z/p,\\
+		B&=\{-b^2-1:b=0,1,\dots,(p-1)/2\}\subseteq\Z/p.
+	\end{align*}
+	Since the elements of $A$ are all distinct modulo $p$ and the
+	elements of $B$ are also all distinct modulo $p$, 
+	\[
+	|A|=|B|=\frac{p+1}{2}.
+	\]
+	Thus $A\cap B\ne\emptyset$ and hence 
+	there are $a,b\in\{0,\dots,(p-1)/2\}$ such that 
+	$a^2\equiv-1-b^2\bmod p$.
+
+	\bigskip 
+	Thanks to the previous claim, we know that there exists an integer
+	$n\geq1$ such that $a^2+b^2+1=np$. Then
+	\[
+		np=a^2+b^2+1=a^2+b^2+1^2+0^2
+	\]
+	is a sum of four squares. Let $m$ be the smallest positive integer
+	such that $mp$ is a sum of four squares, say
+	\[
+		mp=x_1^2+x_2^2+x_3^2+x_4^2.
+	\]
+	Then $1\leq m\leq n<p$. Indeed, if $n\geq p$, since both $a$ and
+	$b$ are $\leq(p-1)/2$, then
+	\[
+	p^2\leq np=a^2+b^2+1\leq2\left(\frac{p-1}{2}\right)^2+1=\frac12(p^2-2p+1)+1,
+	\]
+	which implies that
+	$p^2\leq -2p+3$, a contradiction.
+
+	\begin{claim} 
+		$m=1$.
+	\end{claim}
+	
+	Assume then that $1<m<p$.
+	If $m$ is even, after reordering the $x_i$ if necessary, we may
+	assume that $x_1$ and $x_2$ have the same parity and so do
+	$x_3$ and $x_4$. Then the number
+	\[
+		\frac{m}{2}p=\left(\frac{x_1+x_2}{2}\right)^2
+		+\left(\frac{x_1-x_2}{2}\right)^2
+		+\left(\frac{x_3+x_4}{2}\right)^2
+		+\left(\frac{x_3-x_4}{2}\right)^2
+	\]
+	is a sum of four squares, a contradiction to the minimality of $m$.
+
+	Let $y_1,\dots,y_4$ be such that $x_i\equiv y_i\bmod m$
+	and $-m/2<y_i\leq m/2$ for all $i\in\{1,\dots,4\}$. Since
+	\[
+		y_1^2+\cdots+y_4^2\equiv x_1^2+\cdots+x_4^2=mp\equiv 0\bmod m,
+	\]
+	there exists $r\geq0$ such that $mr=y_1^2+\cdots+y_4^2$.
+
+	We claim that $r\in\{1,\dots,m-1\}$.
+	If $r=0$, then $y_1=y_2=y_3=y_4=0$. Thus $m$ divides each $x_i$
+	and hence $m^2$ divides each $x_i^2$. Hence 
+	\[
+		m^2\mid x_1^2+\cdots+x_4^2=mp,
+	\]
+	a contradiction since $m$ does not divide $p$ and $m\ne1$. Thus $r\geq1$. Moreover,
+	\[
+		mr=y_1^2+\cdots+y_4^2\leq 4\left(\frac{m}{2}\right)^2=m^2
+	\]
+	and hence $r\leq m$. To see that $r\ne m$ it suffices to observe
+	that if $r=m$, then
+	\[
+		m^2=y_1^2+\cdots+y_4^2\leq (m/2)^2+(m/2)^2+(m/2)^2+(m/2)^2=m^2,
+	\]
+	and hence each $y_j$ must take the largest possible value, that is,
+	$y_1=y_2=y_3=y_4=m/2$. In particular, $m$ is even, a contradiction.
+
+	\medskip
+	Identity~\eqref{eq:Euler} allows us to write
+	\[
+		m^2rp=(mp)(mr)=(x_1^2+\cdots+x_4^2)(y_1^2+\cdots+y_4^2)=z_1^2+\cdots+z_4^2.
+	\]
+	Since $x_i\equiv y_i\bmod m$ for all $i\in\{1,\dots,4\}$, it follows that 
+	$z_i\equiv 0\bmod m$ for all $i\in\{1,\dots,4\}$. For example,
+	\[
+	z_1=x_1y_1+x_2y_2+x_3y_3+x_4y_4\equiv x_1^2+x_2^2+x_3^2+x_4^2\equiv 0\bmod m.
+	\]
+	Similarly, $z_i\equiv0\bmod m$ for all $i\in\{2,3,4\}$.
+
+	For each $i\in\{1,\dots,4\}$ let
+	$w_i=z_i/m\in\Z$. Then
+	\[
+		rp=w_1^2+w_2^2+w_3^2+w_4^2,
+	\]
+	a contradiction to the minimality of $m$.
+\end{proof}
+
+Identity~\eqref{eq:Euler} was discovered by Euler. It appears in a letter
+he wrote to Goldbach on May 4, 1748.
+
+\begin{exercise}
+	Prove identity~\eqref{eq:Euler}.
+\end{exercise}
+
+Identity~\eqref{eq:Euler} was rediscovered by Hamilton in 1843 in his
+work on quaternions. A simple and elegant way of proving this identity
+(or another more or less similar one) is based on the fact that the
+determinant is multiplicative and that the following formula holds:
+\[
+	(x_1^2+x_2^2+x_3^2+x_4^2)^2=\det\begin{pmatrix}
+		x_1 & x_2 & x_3 & x_4\\
+		-x_2 & x_1 & -x_4 & x_3\\
+		-x_3 & x_4 & x_1 & -x_2\\
+		-x_4 & -x_3 & x_2 & x_1
+	\end{pmatrix}.
+\]
+A similar identity involving sums of eight squares
+was discovered by Degen around 1818 and independently
+rediscovered by Graves in 1843 and Cayley in 1845.
+
+\begin{exercise}
+	Prove that every number $n>169$ can be written as a sum of exactly
+	five positive squares.
+\end{exercise}
+
+To solve the previous exercise, apply Lagrange's
+theorem to $n-169$ and observe that $169$ can be
+written as a sum of exactly $k$ positive squares
+for each $k\in\{1,2,3,4\}$.
+
+% \index{Formula!Jacobi's}
+% In 1828 Jacobi gave a surprising formula that allows us to compute
+% exactly the number $r_4(n)$ of solutions
+% $(x_1,x_2,x_3,x_4)\in\Z^4$ of the equation
+% $n=x_1^2+x_2^2+x_3^2+x_4^2$, where $n$ is
+% a positive integer:
+% \[
+% 	r_{4}(n)=8(2+(-1)^n)\sum_{\substack{d\mid n\\2\nmid d}}d.
+% \]
+
+\section{Sum of three squares}
+
+\index{Sum!of three squares}
+Not every number can be represented as a sum of three squares. The first
+numbers that require exactly four squares are
+\[
+	7, 15, 23, 28, 31, 39, 47, 55, 60, 63, 71\dots
+\]
+The sequence of such numbers has the code \href{https://oeis.org/A004215}{A004215}.
+
+The following result goes back to Legendre (1798).
+
+\begin{theorem}[Legendre]
+\index{Theorem!Legendre's}
+A positive integer $n$ can be represented as a sum of three
+squares if and only if it is not of the form $n=4^a(8b+7)$ 
+for some non-negative integers $a,b$. 
+\end{theorem}
+
+We will not prove Legendre's theorem, but we will use it to prove
+Lagrange's theorem. If $n$ is a positive integer, we write
+$n=4^{\alpha}m$, where $m$ is an integer not divisible by $4$.
+If $m\equiv k\bmod 8$ for some $k\in\{1,2,3,5,6\}$, then $m$ is
+a sum of three squares and the result follows. Otherwise, $m-1$
+is a sum of three squares and hence $m$ is a sum of four
+squares. Since $n=4^\alpha m$, it follows that $n$
+is a sum of four squares.
+
+\begin{bonus}
+	Prove that every number $n>33$ can be written as a sum of exactly
+	five positive squares.
+\end{bonus}
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}

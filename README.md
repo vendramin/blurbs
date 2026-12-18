@@ -30,6 +30,7 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [ito.pdf](https://github.com/vendramin/blurbs/blob/main/ito.pdf) | Ito's factorization theorem |
 | [jacobson.pdf](https://github.com/vendramin/blurbs/blob/main/jacobson.pdf) | Jacobson's commutativity theorem |
 | [kolchin.pdf](https://github.com/vendramin/blurbs/blob/main/kolchin.pdf) | Kolchin's theorem on groups of unipotent matrices |
+| [lagrange.pdf](https://github.com/vendramin/blurbs/blob/main/lagrange.pdf) | Lagrange's four-square theorem |
 | [landau.pdf](https://github.com/vendramin/blurbs/blob/main/landau.pdf) | Landau's theorem on conjugacy classes |
 | [left.pdf](https://github.com/vendramin/blurbs/blob/main/left.pdf) | Left-orderable groups |
 | [modules.pdf](https://github.com/vendramin/blurbs/blob/main/modules.pdf) | Modules over a matrix algebra |
