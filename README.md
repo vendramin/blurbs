@@ -31,10 +31,11 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [isaacs.pdf](https://github.com/vendramin/blurbs/blob/main/isaacs.pdf) | Isaacs' theorem on orbits of automorphism groups |
 | [ito.pdf](https://github.com/vendramin/blurbs/blob/main/ito.pdf) | Ito's factorization theorem |
 | [jacobson.pdf](https://github.com/vendramin/blurbs/blob/main/jacobson.pdf) | Jacobson's commutativity theorem |
-| [kolchin.pdf](https://github.com/vendramin/blurbs/blob/main/kolchin.pdf) | Kolchin's theorem on the group of unipotent matrices |
+| [kolchin.pdf](https://github.com/vendramin/blurbs/blob/main/kolchin.pdf) | Kolchin's theorem on groups of unipotent matrices |
 | [landau.pdf](https://github.com/vendramin/blurbs/blob/main/landau.pdf) | Landau's theorem on conjugacy classes |
 | [left.pdf](https://github.com/vendramin/blurbs/blob/main/left.pdf) | Left-orderable groups |
 | [modules.pdf](https://github.com/vendramin/blurbs/blob/main/modules.pdf) | Modules over a matrix algebra |
+| [nilpotent.pdf](https://github.com/vendramin/blurbs/blob/main/wedderburn_nilpotent.pdf) | Wedderburn's theorem on nilpotent algebras |
 | [passman.pdf](https://github.com/vendramin/blurbs/blob/main/passman.pdf) | Passman's and Connell's theorems on group algebras | 
 | [rickart.pdf](https://github.com/vendramin/blurbs/blob/main/rickart.pdf) | Rickart's theorem: analytic proof |
 | [scorza.pdf](https://github.com/vendramin/blurbs/blob/main/scorza.pdf) | Scorza's theorem on coset representatives |

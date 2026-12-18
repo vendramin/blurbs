@@ -1,5 +1,9 @@
 \documentclass[12pt]{amsproc}
 \usepackage{mynotes}
+
+\usepackage{xr-hyper}
+\externaldocument[wn:]{wedderburn_nilpotent}[https://github.com/vendramin/blurbs/blob/main/wedderburn_nilpotent.pdf]
+
 \renewcommand{\course}{Kolchin's theorem}
 
 \title{\course}
@@ -14,267 +18,22 @@ Please send comments and corrections to
 \begin{document}
 
 \begin{abstract}
-    This is an elementary exposition of 
-    Kolchin's theorem, mainly 
-    following~\cite{MR1369573}. 
+We prove that every group of unipotent complex matrices
+can be simultaneously triangularized. We also discuss
+a similar result for $p$-subgroups of $\GL_n(p)$.
 \end{abstract}
 
 \maketitle
 
-\section{Wedderburn's theorem}
+\section{Introduction}
 
-Throughout these notes, $K$ denotes a field and all
-algebras are associative, possibly without an identity. 
-Homomorphisms between
-possibly non-unital algebras are linear multiplicative maps and are
-not required to preserve identities, as identities are not
-part of the structure of our objects.
-An ideal of a possibly non-unital $K$-algebra is a $K$-vector
-subspace stable under multiplication on both sides by elements
-of the algebra.
-
-\begin{definition}
-  \index{Nil!element}
-  \index{Nilpotent!element}
-  \index{Nil!algebra}
-  Let $A$ be an algebra (possibly without an identity). An element $a\in A$
-  is said to be \emph{nilpotent} if
-  $a^n=0$ for some $n\geq1$. The algebra $A$ is said to be
-  \emph{nil} if every element $a\in A$ is nilpotent.
-\end{definition}
-
-Nilpotent elements are also called nil elements.
-
-\begin{example}
-  Let $A=M_2(\R)$. Then $a=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ is nilpotent.
-\end{example}
-
-\begin{definition}
-  \index{Algebra!nilpotent}
-  An algebra $A$ is said to be \emph{nilpotent} if there exists
-  $n\geq1$ such that every product
-  $a_1a_2\cdots a_n$
-  of $n$ elements of $A$ is zero.
-\end{definition}
-
-Nilpotent algebras are trivially nil, whereas nil algebras may not be nilpotent.
-
-\begin{exercise}
-  Give an example of an infinite-dimensional nil algebra that is not nilpotent.
-\end{exercise}
-
-A non-zero nil algebra cannot be unital.
-
-\begin{exercise}
-  \label{xca:unit}
-  Let $A$ be a $K$-algebra, possibly without an identity.
-  Construct a unital $K$-algebra $B$ and an ideal $I$ of $B$
-  such that $B/I\simeq K$ and $I\simeq A$.
-  Use the vector space $B=K\oplus A$ with multiplication
-  \[
-    (\lambda,a)(\mu,b)=(\lambda\mu,\lambda b+\mu a+ab).
-  \]
-  Show also that $\dim_K B=1+\dim_K A$ when $A$ is
-  finite-dimensional.
-\end{exercise}
-
-% \begin{proof}[Sketch of the proof]
-%     Let $B=\C\times A$. The multiplication
-%     \[
-%     (\lambda,u)(\mu,v)=(\lambda\mu,\lambda v+\mu u+uv)
-%     \]
-%     turns $B$ into an algebra with identity $(1,0)$. The subset
-%     $I=\{(0,a):a\in A\}$ is an ideal of $B$. Then $I\simeq A$
-%     and $B/I\simeq\C$.
-% \end{proof}
-
-\begin{exercise}
-  Let $A_1,\dots,A_k$ be unital algebras.
-  Prove that the ideals of $A_1\times\cdots\times A_k$
-  are of the form $I_1\times\cdots\times I_k$, where
-  each $I_j$ is an ideal of $A_j$.
-\end{exercise}
-
-% If the algebras are not unital, not true.
-% $E=\C e$ with zero multiplication. Then $E\times E$ has zero multiplication.
-% $I=\{(\lambda e,\lambda e):\lambda\in\C\} is an ideal.
-% If $I=I_1\times I_2$, then coordinate projections are all of $E$
-% but $I\ne E\times E$.
-
-\begin{exercise}
-  \label{xca:matrices_unit}
-  Prove that the non-zero ideals of
-  $\prod_{i=1}^k M_{n_i}(\C)$ are unital algebras.
-  Their identities need not coincide with that of the product.
-\end{exercise}
-
-
-We need some basic properties of the \emph{Jacobson
-radical} of finite-dimensional algebras. 
-
-\begin{exercise}
-For a non-zero finite-dimensional unital algebra
-$A$, the Jacobson radical is defined as
-\[
-  J(A)=\bigcap\{\Ann_A(S):S\text{ simple $A$-module}\}.
-\]
-Prove that $J(A)$ is nilpotent, that it contains every
-nilpotent ideal and that $A/J(A)$ is semisimple.
-\end{exercise}
-
-\begin{proposition}
-  Let $A$ be a non-zero finite-dimensional complex algebra, possibly without
-  an identity. If $A$ has no non-zero nilpotent ideals, then $A$ has an
-  identity.
-  %  Let $A$ be non-zero algebra (possibly without one). If $A$
-  %  does not have non-zero nilpotent
-  %  ideals, then $A$ is a unitary algebra.
-\end{proposition}
-
-\begin{proof}
-  % Let $B$ be a unital algebra such that there exists
-  % an ideal $I$ of $B$ with $B/I\simeq\C$ and $I\simeq A$
-  % (see Exercise \ref{xca:unit}). Let $J$ be
-  Let $B=\C\oplus A$ be as in Exercise~\ref{xca:unit}.
-Identify $A$ with the ideal $I=\{0\}\oplus A$ of $B$.
-Then $B/I\simeq\C$. Let $J$ be
-  a nilpotent ideal of $B$. Since $J\cap I\subseteq I$ is a nilpotent
-  ideal of $A$,
-  $J\cap I=\{0\}$. Thus
-  \[
-    J\simeq J/(J\cap I)\simeq (I+J)/I
-  \]
-  is a nilpotent ideal of $B/I\simeq\C$. Thus $J=\{0\}$
-  and hence $B$ is semisimple. By the Artin--Wedderburn theorem,
-  $B\simeq\prod_{i=1}^k M_{n_i}(\C)$. Since $A$ is isomorphic to an ideal of
-  $B$, Exercise \ref{xca:matrices_unit} shows
-  that $A$ is a unital algebra.
-\end{proof}
-
-% What if the dimension is infinite?
-% Take A=X\C[X] with the usual polynomial multiplication
-% $A$ is not unital: $eX=X$ implies $e=1$
-% $A$ has no non-zero nilpotent ideals: Let $I$ be non-zero and nilpotent, say
-% $I^k=\{0\}$. For $0\ne f\in I$,
-% $f^j\ne 0$ for all $j$ and in particular $f^k\in I^k=\{0\}$.
-
-Now we prove another nice result of Wedderburn:
-
-\begin{theorem}[Wedderburn]
-  \label{thm:Wedderburn_nilpotent}
-  \index{Wedderburn's theorem!nilpotent algebras}
-  Let $A$ be a finite-dimensional complex 
-  algebra. If $A$ is spanned
-  by nilpotent elements, then $A$ is nilpotent.
-\end{theorem}
-
-We shall need a lemma.
-
-\begin{lemma}
-  For $n\geq1$, $M_n(\C)$ does not have a basis of nilpotent matrices.
-\end{lemma}
-
-\begin{proof}
-  If $\{A_1,\dots,A_{n^2}\}$ is a basis of
-  $M_n(\C)$ consisting of nilpotent matrices,
-  then there exist $\lambda_1,\dots,\lambda_{n^2}\in\C$ such that
-  \begin{equation}
-    \label{eq:nilpotent}
-    E_{11}=\begin{pmatrix}
-      1&0&\cdots&0\\
-      0&0&\cdots&0\\
-      \vdots&\vdots&\ddots&\vdots\\
-      0&0&\cdots&0
-    \end{pmatrix}
-    =\sum_{i=1}^{n^2}\lambda_iA_i.
-  \end{equation}
-  Note $\trace(A_i)=0$ for all $i\in\{1,\dots,n^2\}$, as
-  every $A_i$ is nilpotent.
-  Apply trace to \eqref{eq:nilpotent} to
-  obtain that $1=\trace(E_{11})=\sum\lambda_i\trace(A_i)=0$, a contradiction.
-\end{proof}
-
-
-% The exercise will be solved later in more generality.
-% See Theorems~\ref{thm:Jnilpotente}
-% and~\ref{thm:J(R/J)=0}.
-
-%  Because $\dim A<\infty$, the sequence
-%  $$\dim(J(A)) \ge \dim(J(A)^2) \ge \dim(J(A)^3) \ge \dots$$
-% stabilizes. In particular, there is $k$ where $J(A)^k = J(A)^{k+1}$. Let $I=J(A)^k$.
-%  Since $I \subseteq J(A)$,
-%  $J(A) \cdot I = I$
-%  By Nakayama's Lemma, if $J(A) \cdot I = I$ for a finitely generated $A$-module $I$, then $I=0$.
-
-\begin{exercise}
-For a possibly non-unital finite-dimensional $K$-algebra $A$, let $B=K\oplus
-A$ be the unital algebra of Exercise~\ref{xca:unit}. Identify $A$ with the
-ideal $0\oplus A$ of $B$ and let
-\[
-  J(A)=A\cap J(B).
-\]
-Prove that the same three properties hold for $J(A)$.
-\end{exercise}
-
-Now we prove Wedderburn's theorem. Note that
-the theorem can be extended to any algebraically closed field. We
-state and prove Wedderburn's theorem in the case of complex numbers
-to simplify the presentation.
-
-\begin{proof}[Proof of Theorem \ref{thm:Wedderburn_nilpotent}]
-  We proceed by induction on $\dim A$.
-  If $A=\{0\}$, the result is immediate.
-  If $\dim A=1$, then
-  there exists a nilpotent element $a\in A$ such that
-  $\{a\}$ is a basis of $A$. Then $A$ is nilpotent. In fact,
-  since $a^r=0$ for some $r$,
-  \[
-    (\lambda_1a)(\lambda_2a)\cdots(\lambda_ra)=(\lambda_1\lambda_2\cdots\lambda_r)a^r=0
-  \]
-  for all $\lambda_1,\lambda_2,\dots,\lambda_r\in\C$. Thus $A^r=\{0\}$.
-  Assume now that $\dim A>1$. Since $J(A)$ is nilpotent, $J(A)^n=\{0\}$
-  for some $n$.
-
-  If $J(A)=A$, the result trivially holds.
-
-  Assume first that $J(A)\ne\{0\}$. 
-  Since $A/J(A)$ is spanned by nilpotent elements and
-  $\dim A/J(A)<\dim A$, it follows from the inductive
-  hypothesis that $A/J(A)$ is nilpotent,
-  say $(A/J(A))^m=\{0\}$. Let 
-  \[
-    \pi\colon A\to A/J(A)
-  \]
-  be the canonical map and
-  $N=nm$. We claim that $A^N=\{0\}$. Let $a_1,\dots,a_N\in A$. Write
-  $a_1\cdots a_N=x_1\dots x_n$ for some $x_1,\dots,x_n\in A$. For example,
-  \begin{align*}
-    x_1&=a_1a_2\cdots a_m,\\
-    x_2&=a_{m+1}a_{m+2}\cdots a_{2m},\\
-       &\vdots
-  \end{align*}
-  Since
-  \[
-    \pi(x_1)=\pi(a_1a_2\cdots a_m)=\pi(a_1)\pi(a_2)\cdots\pi(a_m)=0,
-  \]
-  it follows that $x_1\in J(A)$. Similarly,
-  $x_j\in J(A)$
-  for every $j\in\{1,\dots,n\}$. Thus,
-  \[
-    a_1a_2\cdots a_N=x_1x_2\cdots x_n\in J(A)^n=\{0\}.
-  \]
-  Thus $A$ is nilpotent.
-
-  Assume now that $J(A)=\{0\}$. Then 
-  $A$ is semisimple. By Artin--Wedderburn,
-  \[ 
-  A\simeq\prod_{i=1}^k M_{n_i}(\C).
-  \]
-  Projecting onto
-the first factor, we obtain that $M_{n_1}(\C)$ is
-spanned by nilpotent matrices. Hence it has a basis
-of nilpotent matrices, a contradiction to the previous lemma.
-\end{proof}
+Every unipotent complex matrix can be triangularized.
+What happens if we consider a group of unipotent matrices?
+Can we triangularize all its elements simultaneously?
+By a theorem of Kolchin, the answer is yes. The key is
+to find a non-zero vector fixed by every element of the
+group. For the proof we follow Alperin and
+Bell~\cite[Section~5]{MR1369573}.
 
 \section{Kolchin's theorem}
 \label{Kolchin}
@@ -378,7 +137,12 @@ as its characteristic polynomial is $(X-1)^2$.
   each $g\in G$ is unipotent.
 \end{definition}
 
-Now an application of Wedderburn's theorem:
+We shall need the following result of Wedderburn.
+If a finite-dimensional complex algebra $A$, possibly
+without an identity, is spanned by nilpotent elements,
+then $A^m=\{0\}$ for some $m\geq1$.
+For a proof, see Theorem~\ref{wn:thm:Wedderburn_nilpotent}
+of my \href{https://github.com/vendramin/blurbs/blob/main/wedderburn_nilpotent.pdf}{note on nilpotent algebras}.
 
 \begin{proposition}
   \label{pro:unipotent}
