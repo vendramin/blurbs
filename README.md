@@ -18,13 +18,11 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [convex.pdf](https://github.com/vendramin/blurbs/blob/main/convex.pdf) | Convex sets and sum of squares |
 | [cyclic.pdf](https://github.com/vendramin/blurbs/blob/main/cyclic.pdf) | Burnside's theorem on cyclic numbers |
 | [dedekind.pdf](https://github.com/vendramin/blurbs/blob/main/dedekind.pdf) | Dedekind-finite rings |
-| [dihedral.pdf](https://github.com/vendramin/blurbs/blob/main/dihedral.pdf) | Irreducible characters of dihedral groups |
 | [fitting.pdf](https://github.com/vendramin/blurbs/blob/main/fitting.pdf) | The Fitting subgroup and Baer's theorem |
 | [fourier.pdf](https://github.com/vendramin/blurbs/blob/main/fourier.pdf) | Fourier analysis on finite groups |
 | [frobenius.pdf](https://github.com/vendramin/blurbs/blob/main/frobenius.pdf) | Frobenius' theorem on real division algebras |
 | [gardam.pdf](https://github.com/vendramin/blurbs/blob/main/gardam.pdf) | Gardam's theorem on units |
 | [hall.pdf](https://github.com/vendramin/blurbs/blob/main/hall.pdf) | Hall's theorems on solvable groups |
-| [herstein.pdf](https://github.com/vendramin/blurbs/blob/main/herstein.pdf) | Herstein's theorem on maximal subgroups |
 | [hilbert.pdf](https://github.com/vendramin/blurbs/blob/main/hilbert.pdf) | Hilbert's weak Nullstellensatz |
 | [horosevskii.pdf](https://github.com/vendramin/blurbs/blob/main/horosevskii.pdf) | Orders of automorphisms of finite groups |
 | [hurwitz.pdf](https://github.com/vendramin/blurbs/blob/main/hurwitz.pdf) | Hurwitz's theorem on sum of squares |
