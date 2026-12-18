@@ -19,10 +19,26 @@ Please send comments and corrections to
 
 \maketitle
 
-\section{Bi-ordered groups}
+\section{Introduction}
 
-%Based on Example~\ref{example:k[Z]} we will study 
-%some properties of groups. 
+Let $K$ be a field and $G$ be a torsion-free group. Does
+$K[G]$ have zero divisors? Does $K[G]$ admit non-trivial
+units? These are two famous problems of Kaplansky.
+
+If $G=\Z$, then $K[G]\simeq K[X,X^{-1}]$ and both
+questions have a negative answer. The key observation
+is that we can use the usual ordering of $\Z$ to look
+at the smallest and largest exponents occurring in
+a Laurent polynomial.
+
+What happens if $G$ admits a total order compatible
+with multiplication? In this note, we shall see that
+both questions have a negative answer for bi-orderable
+groups. We shall also prove that torsion-free abelian
+groups and finitely generated free groups are
+bi-orderable.
+
+\section{Bi-ordered groups}
 
 Recall that a \emph{total order} is a partial order in which any two elements are comparable. This
 means that a total order is a binary relation $\leq$ on some set $X$ 
@@ -34,7 +50,11 @@ the following properties:
     \item $x\leq y$ and $y\leq x$ imply $x=y$.
     \item $x\leq y$ or $y\leq x$. 
 \end{enumerate}
+
+We write $x<y$ if $x\leq y$ and $x\ne y$.
+
 A set equipped with a total order is a \emph{totally ordered set}. 
+
 
 \begin{definition}
     \index{Group!bi-orderable}
@@ -44,6 +64,7 @@ A set equipped with a total order is a \emph{totally ordered set}.
     and $zx<zy$ for all $x,y,z\in G$.
     Such an order is called a \emph{bi-order}.
 \end{definition}
+
 
 A group equipped with a bi-order is said to be
 \emph{bi-ordered}.
@@ -99,9 +120,13 @@ Bi-orderability need not be preserved under extensions.
 \end{proposition}
 
 \begin{proof}
-	If $x,y\in P$ and $z\in G$, then, since $1<x$ and $1<y$, it follows that 
-	$1<xy$.  Thus $1=z1z^{-1}<zxz^{-1}$. 
-	Applying the same argument to $z^{-1}$ gives the reverse inclusion. 
+If $x,y\in P$, then $1<x<xy$ and hence $xy\in P$.
+Moreover, if $z\in G$, then
+\[
+1=z1z^{-1}<zxz^{-1}.
+\]
+Thus $zPz^{-1}\subseteq P$. Applying the same argument
+to $z^{-1}$ gives the reverse inclusion.
 	It remains to prove the second claim.  
 	If $g\in G$, then $g=1$ or $g>1$ or $g<1$. Note that $g<1$ if and only if 
 	$1<g^{-1}$, so the claim follows. 
@@ -175,9 +200,11 @@ Let $G=\langle x,y:yxy^{-1}=x^{-1}\rangle$. Prove the following statements:
 	and $x=y^{-1}x^{-1}y\in P$, a contradiction.
 \end{example}
 
-Bi-orderable groups provide 
-an answer to Kaplansky's unit problem.
-%(see Question \ref{question:units}).
+Recall that a unit of $K[G]$ is said to be \emph{trivial}
+if it is of the form $\lambda g$, where
+$\lambda\in K\setminus\{0\}$ and $g\in G$.
+We write $J(K[G])$ for the Jacobson radical of $K[G]$.
+
 
 \begin{theorem}
 	\label{thm:BO}
@@ -199,15 +226,24 @@ an answer to Kaplansky's unit problem.
 	\]
 	for all $i,j$. Moreover, $g_1h_1=g_ih_j$ if and only if $i=j=1$. The
 	coefficient of $g_1h_1$ in $\alpha\beta$ is $a_1b_1\ne 0$. In particular, 
-	$\alpha\beta\ne0$. If $\alpha\beta=\beta\alpha=1$, then the coefficient of
-	$g_mh_n$ in $\alpha\beta$ is $a_mb_n$. Hence $m=n=1$ and therefore 
+	$\alpha\beta\ne0$. Similarly, the coefficient of $g_mh_n$ in $\alpha\beta$
+is $a_mb_n\ne0$. If $\alpha\beta=\beta\alpha=1$, then
+\[
+g_1h_1=1=g_mh_n.
+\]
+Since $g_1h_1=g_ih_j$ if and only if $i=j=1$,
+we conclude that $m=n=1$. Therefore 
 	$\alpha=a_1g_1$ and $\beta=b_1h_1$ with $a_1b_1=b_1a_1=1$ in $K$ and $g_1h_1=1$
-	in $G$. Suppose $G$ is non-trivial. Since it is  torsion-free,
+	in $G$. Suppose $G\ne\{1\}$. Since it is  torsion-free,
 	it is infinite. If $0\ne\alpha\in J(K[G])$,
 	choose $g\notin\operatorname{supp}(\alpha)$.
-	Then $1-g^{-1}\alpha$ is a non-trivial unit,
-	a contradiction.
+Since $g^{-1}\alpha\in J(K[G])$, the element
+$1-g^{-1}\alpha$ is a unit. Moreover, since
+$1\notin\operatorname{supp}(g^{-1}\alpha)$,
+this unit is non-trivial, a contradiction.
 \end{proof}
+
+\section{Levi's theorem}
 
 \begin{theorem}[Levi]
 	\label{thm:Levi}
@@ -273,10 +309,11 @@ an answer to Kaplansky's unit problem.
 	By Proposition~\ref{pro:biordenableP2}, 
 	$P^*=P\setminus\{0\}$ is the positive cone of a bi-order in $A$. 
 	In fact, $P^*$ is closed under addition, as $x,y\in
-	P^*$ implies that $x+y\in P$ and $x+y=0$ implies $x=y=0$, as $x=-y\in P$. Moreover,
-	$A=P^*\cup -P^*\cup\{0\}$ (disjoint union), as 
-	the second claim states that $x\not\in P^*$ implies 
-	$-x\in P$. 
+	P^*$ implies that $x+y\in P$ and $x+y=0$ implies $x=y=0$, as $x=-y\in P$. Moreover, by the second claim, if $0\ne x\in A$,
+then $x\in P^*$ or $-x\in P^*$. Since $P\cap(-P)=\{0\}$,
+\[
+A=P^*\cup(-P^*)\cup\{0\}\quad\text{(disjoint union)}.\qedhere
+\]
 \end{proof}
 
 %Our proof of Passman's theorem (see Theorem \ref{thm:Passman}) 
@@ -301,19 +338,227 @@ an answer to Kaplansky's unit problem.
 \end{exercise}
 
 \begin{exercise}
-    Let $G$ be a group that admits 
-    a sequence 
-    \[
-    \{1\}=G_0\subseteq G_1\subseteq\cdots\subseteq G_n=G
-    \]
-    such that
-    each $G_k$ is normal in $G_{k+1}$ and each quotient $G_{k+1}/G_k$ is 
-    torsion-free abelian. Prove that if $G$ is nilpotent, then $G$ is bi-orderable.  
+Let $G$ be a group that admits a central series
+\[
+\{1\}=G_0\subseteq G_1\subseteq\cdots\subseteq G_n=G
+\]
+such that each quotient $G_{k+1}/G_k$ is torsion-free.
+Prove that $G$ is bi-orderable.
 \end{exercise}
 
 \begin{exercise}
-    Prove that torsion-free nilpotent groups are bi-orderable. 
+Prove that torsion-free nilpotent groups are bi-orderable.
 \end{exercise}
+
+% For the previous exercise, show that if $G$ is a torsion-free nilpotent group,
+% then $G/Z(G)$ is torsion-free.
+
+\section{The Magnus embedding}
+
+Our goal is to prove that every finitely generated free
+group is bi-orderable. The idea is to embed the free
+group into a group of formal power series, where a
+bi-order can be defined by comparing coefficients.
+
+In this section, $n$ denotes a positive integer and
+\[
+R=\Z\langle\!\langle X_1,\dots,X_n\rangle\!\rangle
+\]
+denotes the ring of formal power series in the non-commuting
+variables $X_1,\dots,X_n$ with integer coefficients.
+
+Every element of $R$ can be written
+uniquely as 
+\[
+	f=f_0+f_1+f_2+\cdots,
+\]
+where $f_k$ is a homogeneous polynomial of degree $k$ with
+integer coefficients (possibly zero). Addition
+is defined componentwise and 
+multiplication by the formula
+\[
+	(fg)_k=\sum_{i=0}^kf_ig_{k-i}
+	=f_0g_k+f_1g_{k-1}+\cdots+f_kg_0.
+\]
+For example, if $n\geq2$, then
+\[
+(1+X_1)(1+X_2)=1+X_1+X_2+X_1X_2.
+\]
+
+The map
+\[
+\varepsilon\colon R\to\Z,\quad f\mapsto f_0,
+\]
+is called the \emph{augmentation map}. Let
+\[
+I=\ker\varepsilon=\{f\in R:f_0=0\}.
+\]
+
+\begin{exercise}
+\label{xca:augmentation}
+Prove that $\varepsilon$ is a surjective ring homomorphism
+and hence $I$ is an ideal of $R$. Moreover, prove that
+\[
+1+I=\{1+f:f\in I\}
+\]
+is a group under multiplication.
+\end{exercise}
+
+The ideal $I$ is called the \emph{augmentation ideal} of $R$. 
+The group $1+I$ is called 
+the group of \emph{normalized units} of $R$. 
+
+\begin{example}
+Suppose that $n=2$ and write $X=X_1$ and $Y=X_2$.
+Since
+\begin{align*}
+&(1-X)^{-1}=1+X+X^2+\cdots,\\
+&(1-Y)^{-1}=1+Y+Y^2+\cdots,
+\end{align*}
+we obtain
+\begin{align*}
+(1-X)^{-1}(1-Y)^{-1}
+&=1+X+Y+X^2+XY+Y^2+\cdots,\\
+(1-Y)^{-1}(1-X)^{-1}
+&=1+X+Y+X^2+YX+Y^2+\cdots.
+\end{align*}
+These elements are distinct, since $XY\ne YX$. 
+\end{example}
+
+Assume that $X_1<\cdots<X_n$. 
+We order the monomials first by degree and then lexicographically.
+For example, if $n=2$ and
+$X=X_1$ and $Y=X_2$, then
+\[
+1<X<Y<X^2<XY<YX<Y^2<X^3<X^2Y<\cdots.
+\]
+
+Let $f,g\in 1+I$ be distinct. We write $f<g$ if the
+first non-zero coefficient of $g-f$ with respect to the
+above ordering of the monomials is positive.
+
+\begin{example}
+Suppose that $n=2$. 	
+Let $X_1<X_2$. Then
+\[
+1<1+X_2<1+X_1<1+X_1+X_2.
+\]
+Moreover,
+\[
+(1-X_2)^{-1}(1-X_1)^{-1}<(1-X_1)^{-1}(1-X_2)^{-1},
+\]
+since the smallest monomial at which the two series differ
+is $X_1X_2$, whose coefficients are $0$ and $1$, respectively.
+\end{example}
+
+\begin{lemma}
+\label{lem:1+I_BO}
+The above ordering defines a bi-order on $1+I$.
+\end{lemma}
+
+\begin{proof}
+Since there are only finitely many monomials of each
+degree, every non-zero series admits a smallest monomial
+with non-zero coefficient. Thus $<$ is a strict total order. Let $f,g,h\in 1+I$
+be such that $f<g$. Write $h=1+u$, where $u\in I$. Then
+\[
+hg-hf=(g-f)+u(g-f).
+\]
+Since every monomial occurring in $u(g-f)$ has degree
+strictly greater than the lowest degree occurring in $g-f$,
+the smallest monomial occurring in $g-f$ and its coefficient
+remain unchanged. Thus $hf<hg$. Similarly, since
+\[
+gh-fh=(g-f)+(g-f)u,
+\]
+we obtain $fh<gh$.
+\end{proof}
+
+Let $F_n$ be the free group on $x_1,\dots,x_n$.
+By the universal property of free groups, there exists
+a unique group homomorphism
+\[
+\varphi\colon F_n\to 1+I,\quad x_i\mapsto 1+X_i.
+\]
+We shall prove that $\varphi$ is injective.
+Before proving this, let us consider an example.
+
+\begin{example}
+Suppose that $n=2$ and let $w=x_1^2x_2^{-1}x_1^3$.
+Then
+\[
+\varphi(w)=(1+X_1)^2(1+X_2)^{-1}(1+X_1)^3.
+\]
+We claim that the coefficient of $X_1X_2X_1$ in
+$\varphi(w)$ is $2(-1)3=-6$. Indeed,
+\begin{align*}
+\varphi(w)
+&=(1+2X_1+X_1^2)\\
+&\quad (1-X_2+X_2^2-X_2^3+\cdots)\\
+&\quad (1+3X_1+3X_1^2+X_1^3).
+\end{align*}
+The only way to obtain $X_1X_2X_1$ is to multiply
+$2X_1$ from the first factor, $-X_2$ from the second
+and $3X_1$ from the third. In particular,
+$\varphi(w)\ne1$.
+\end{example}
+
+\begin{theorem}[Magnus]
+\label{thm:Magnus}
+The homomorphism $\varphi\colon F_n\to 1+I$ is injective.
+\end{theorem}
+
+\begin{proof}
+Let $w\in F_n\setminus\{1\}$. Write
+\[
+w=x_{i_1}^{a_1}\cdots x_{i_r}^{a_r},
+\]
+where $r\geq1$, $a_1,\dots,a_r$ are non-zero integers
+and $i_j\ne i_{j+1}$ for all $1\leq j<r$. Then
+\[
+\varphi(w)=(1+X_{i_1})^{a_1}\cdots(1+X_{i_r})^{a_r}.
+\]
+Note that for every $a\in\Z$,
+\[
+(1+X_i)^a=1+aX_i+\text{terms of degree at least two}.
+\]
+For $a<0$, this follows from
+\[
+(1+X_i)^{-1}=1-X_i+X_i^2-\cdots.
+\]
+Every monomial obtained by expanding $\varphi(w)$ is of the form
+\[
+X_{i_1}^{b_1}\cdots X_{i_r}^{b_r},
+\]
+where $b_1,\dots,b_r$ are non-negative integers.
+Suppose that
+\[
+X_{i_1}^{b_1}\cdots X_{i_r}^{b_r}
+=X_{i_1}\cdots X_{i_r}.
+\]
+Since the right-hand side contains no two consecutive
+equal variables, $b_j\leq1$ for every $j$.
+Moreover, comparing degrees, we obtain
+\[
+b_1+\cdots+b_r=r.
+\]
+Thus $b_1=\cdots=b_r=1$. It follows that the coefficient
+of $X_{i_1}\cdots X_{i_r}$ in $\varphi(w)$ is precisely
+$a_1\cdots a_r\ne0$. Hence $\varphi(w)\ne1$. Thus $\varphi$ is injective.
+\end{proof}
+
+The homomorphism $\varphi$ is known as the
+\emph{Magnus embedding}.
+
+\begin{corollary}
+Every finitely generated free group is bi-orderable.
+\end{corollary}
+
+\begin{proof}
+The trivial group is bi-orderable. Assume that $n\geq1$. 
+By Magnus's theorem, $F_n$ is isomorphic to a subgroup
+of $1+I$, which is bi-orderable by Lemma~\ref{lem:1+I_BO}.
+\end{proof}
 
 \bibliographystyle{abbrv}
 \bibliography{refs}
