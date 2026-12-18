@@ -91,7 +91,7 @@ $H$ in $G$. For each $g \in G$, there exists $m\geq1$ and there exist $s_{1},\do
 
 
 \begin{lemma}
-	\label{lem:normal_complement}
+	\label{lem:conjugacy_in_normalizer}
 	Let $G$ be a finite group and let $p$ be a prime dividing the order of $G$. Let $P\in\Syl_p(G)$. If $g,h\in C_G(P)$ are conjugate in $G$, then they are conjugate in $N_G(P)$.
 \end{lemma}
 
@@ -140,7 +140,7 @@ since $\pi(K)\leq G/N$. Thus $\pi(K)$ is trivial and so $K=N$,
 	\[
 	\nu(g)=\prod_{i=1}^m s_i^{-1}g^{n_i}s_i.
 	\]
-	Since $P$ is abelian, $P\subseteq C_G(P)$. By Lemma~\ref{lem:normal_complement}, 
+	Since $P$ is abelian, $P\subseteq C_G(P)$. By Lemma~\ref{lem:conjugacy_in_normalizer}, 
     there exist elements $c_i\in N_G(P)$ such that 
 	\[
 	s_i^{-1}g^{n_i}s_i=c_i^{-1}g^{n_i}c_i.
@@ -184,15 +184,20 @@ since $\pi(K)\leq G/N$. Thus $\pi(K)$ is trivial and so $K=N$,
 % 	Since $P$ is abelian, $P\subseteq Z(C_G(P))=Z(N_G(P))$. Burnside's theorem~\ref{theorem:Burnside:normal_complement} then implies that $G$ is $p$-nilpotent.
 % \end{proof}
 
-\begin{exercise}
-	Let $G$ be a finite group such that all its Sylow subgroups are cyclic. Then $G$ is solvable.
-\end{exercise}
+% \begin{exercise}
+% 	Let $G$ be a finite group such that all its Sylow subgroups are cyclic. Then $G$ is solvable.
+% \end{exercise}
 
-Let us prove something stronger:
+% Let us prove something stronger:
+
+Recall that a group $G$ is said to be \emph{super-solvable}
+if it admits a series from $G$ to $\{1\}$ with cyclic
+factors such that each term is normal in $G$.
 
 \begin{proposition}
 	\label{pro:Sylow_cyclic:solvable}
-	Let $G$ be a finite group such that all its Sylow subgroups are cyclic. Then $G$ is super-solvable.   
+	Then $G$ admits a series of characteristic subgroups
+	with cyclic factors. In particular, $G$ is super-solvable.
 \end{proposition}
 
 \begin{proof}
@@ -246,7 +251,7 @@ on the
 	\[
 		\nu(x)=\prod_{i=1}^m s_i^{-1}x^{n_i}s_i.
 	\]
-	Since $P$ is abelian, $P\subseteq C_G(P)$. Then $x^{n_i}$ and $s_i^{-1}x^{n_i}s_i$ are conjugate in $N_G(P)$ by Lemma~\ref{lem:normal_complement}. Since $x^{n_i}$ is central in $N_G(P)$ and $[G,G]\subseteq\ker\nu$, it follows that $x=1$ since $1=\nu(x)=x^{(G:P)}$ and $x\in P$.
+	Since $P$ is abelian, $P\subseteq C_G(P)$. Then $x^{n_i}$ and $s_i^{-1}x^{n_i}s_i$ are conjugate in $N_G(P)$ by Lemma~\ref{lem:conjugacy_in_normalizer}. Since $x^{n_i}$ is central in $N_G(P)$ and $[G,G]\subseteq\ker\nu$, it follows that $x=1$ since $1=\nu(x)=x^{(G:P)}$ and $x\in P$.
 \end{proof}
 
 \begin{corollary}
