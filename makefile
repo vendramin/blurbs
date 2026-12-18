@@ -1,6 +1,7 @@
 # make                 Build all notes
 # make hilbert         Build hilbert.pdf (make hilbert.pdf works too)
 # make clean           Remove temporary files, keeping the PDFs
+# make book            Build book/blurbs.pdf: all notes in one PDF with contents
 # make distclean       Also remove the PDFs of the notes
 
 # Skip shared inputs (e.g. mystuff.tex) and filenames containing spaces.
@@ -9,7 +10,7 @@ NOTES   := $(SOURCES:.tex=)
 PDFS    := $(SOURCES:.tex=.pdf)
 
 # Let latexmk track changes to the notes, style files and bibliography.
-.PHONY: all clean distclean $(NOTES) $(PDFS)
+.PHONY: all book clean distclean $(NOTES) $(PDFS)
 all: $(PDFS)
 
 ifneq ($(SOURCES),)
@@ -18,15 +19,21 @@ $(NOTES): %: %.pdf
 $(PDFS): %.pdf: %.tex
 	latexmk -pdf -synctex=1 -interaction=nonstopmode -halt-on-error -file-line-error "$<"
 
-# Cross-references between notes: if a note says
-#   \useblurb{zipper}  (or \externaldocument[zipper:]{zipper})
-# then it needs zipper.aux, so zipper.pdf must be built first.
-xrdeps = $(patsubst %,%.pdf,$(shell sed -nE 's/^[^%]*\\(externaldocument(\[[^]]*\])?|useblurb)\{([^}]*)\}.*/\3/p' "$(1)"))
+# For \externaldocument[prefix:]{name}[url], build name.pdf first.
+# This lets latexmk create name.aux before the referring note is compiled.
+xrdeps = $(shell sed -nE 's/^[[:space:]]*\\externaldocument[^{}%]*\{([^}]+)\}.*/\1.pdf/p' "$(1)")
 $(foreach src,$(SOURCES),$(eval $(src:.tex=.pdf): $(call xrdeps,$(src))))
+
+# All notes in one PDF (book/blurbs.pdf), in the order of the README table.
+book: $(PDFS)
+	python3 make_book.py
+	latexmk -pdf -outdir=book -interaction=nonstopmode -halt-on-error book/blurbs.tex
 
 clean:
 	latexmk -c -bibtex-cond1 $(foreach src,$(SOURCES),"$(src)")
+	-[ -f book/blurbs.tex ] && latexmk -c -outdir=book book/blurbs.tex
 
 distclean: clean
 	$(RM) $(foreach pdf,$(PDFS),"./$(pdf)")
+	$(RM) -r book
 endif
