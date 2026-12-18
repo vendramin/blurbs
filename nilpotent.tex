@@ -36,10 +36,10 @@ Alperin and Bell~\cite[Section~13, Theorem~27]{MR1369573}.
 Throughout these notes, $K$ denotes a field and all
 algebras are associative, possibly without an identity. 
 Homomorphisms between
-possibly non-unital algebras are linear multiplicative maps and are
+possibly non-unitary algebras are linear multiplicative maps and are
 not required to preserve identities, as identities are not
 part of the structure of our objects.
-An ideal of a possibly non-unital $K$-algebra is a $K$-vector
+An ideal of a possibly non-unitary $K$-algebra is a $K$-vector
 subspace stable under multiplication on both sides by elements
 of the algebra.
 
@@ -73,12 +73,12 @@ Nilpotent algebras are trivially nil, whereas nil algebras may not be nilpotent.
   Give an example of an infinite-dimensional nil algebra that is not nilpotent.
 \end{exercise}
 
-A non-zero nil algebra cannot be unital.
+A non-zero nil algebra cannot be unitary.
 
 \begin{exercise}
   \label{xca:unit}
   Let $A$ be a $K$-algebra, possibly without an identity.
-  Construct a unital $K$-algebra $B$ and an ideal $I$ of $B$
+  Construct a unitary $K$-algebra $B$ and an ideal $I$ of $B$
   such that $B/I\simeq K$ and $I\simeq A$.
   Use the vector space $B=K\oplus A$ with multiplication
   \[
@@ -99,13 +99,13 @@ A non-zero nil algebra cannot be unital.
 % \end{proof}
 
 \begin{exercise}
-  Let $A_1,\dots,A_k$ be unital algebras.
+  Let $A_1,\dots,A_k$ be unitary algebras.
   Prove that the ideals of $A_1\times\cdots\times A_k$
   are of the form $I_1\times\cdots\times I_k$, where
   each $I_j$ is an ideal of $A_j$.
 \end{exercise}
 
-% If the algebras are not unital, not true.
+% If the algebras are not unitary, not true.
 % $E=\C e$ with zero multiplication. Then $E\times E$ has zero multiplication.
 % $I=\{(\lambda e,\lambda e):\lambda\in\C\} is an ideal.
 % If $I=I_1\times I_2$, then coordinate projections are all of $E$
@@ -114,7 +114,7 @@ A non-zero nil algebra cannot be unital.
 \begin{exercise}
   \label{xca:matrices_unit}
   Prove that the non-zero ideals of
-  $\prod_{i=1}^k M_{n_i}(\C)$ are unital algebras.
+  $\prod_{i=1}^k M_{n_i}(\C)$ are unitary algebras.
   Their identities need not coincide with that of the product.
 \end{exercise}
 
@@ -123,7 +123,7 @@ We need some basic properties of the \emph{Jacobson
 radical} of finite-dimensional algebras. 
 
 \begin{exercise}
-For a non-zero finite-dimensional unital algebra
+For a non-zero finite-dimensional unitary algebra
 $A$, the Jacobson radical is defined as
 \[
   J(A)=\bigcap\{\Ann_A(S):S\text{ simple $A$-module}\}.
@@ -133,8 +133,8 @@ nilpotent ideal and that $A/J(A)$ is semisimple.
 \end{exercise}
 
 \begin{exercise}
-For a possibly non-unital finite-dimensional $K$-algebra $A$,
-let $B=K\oplus A$ be the unital algebra of
+For a possibly non-unitary finite-dimensional $K$-algebra $A$,
+let $B=K\oplus A$ be the unitary algebra of
 Exercise~\ref{xca:unit}. Identify $A$ with the
 ideal $0\oplus A$ of $B$ and let
 $$
@@ -155,7 +155,7 @@ nilpotent ideal of $A$.
 \end{proposition}
 
 \begin{proof}
-  % Let $B$ be a unital algebra such that there exists
+  % Let $B$ be a unitary algebra such that there exists
   % an ideal $I$ of $B$ with $B/I\simeq\C$ and $I\simeq A$
   % (see Exercise \ref{xca:unit}). Let $J$ be
   Let $B=\C\oplus A$ be as in Exercise~\ref{xca:unit}.
@@ -171,12 +171,12 @@ Then $B/I\simeq\C$. Let $J$ be
   and hence $B$ is semisimple. By the Artin--Wedderburn theorem,
   $B\simeq\prod_{i=1}^k M_{n_i}(\C)$. Since $A$ is isomorphic to an ideal of
   $B$, Exercise \ref{xca:matrices_unit} shows
-  that $A$ is a unital algebra.
+  that $A$ is a unitary algebra.
 \end{proof}
 
 % What if the dimension is infinite?
 % Take A=X\C[X] with the usual polynomial multiplication
-% $A$ is not unital: $eX=X$ implies $e=1$
+% $A$ is not unitary: $eX=X$ implies $e=1$
 % $A$ has no non-zero nilpotent ideals: Let $I$ be non-zero and nilpotent, say
 % $I^k=\{0\}$. For $0\ne f\in I$,
 % $f^j\ne 0$ for all $j$ and in particular $f^k\in I^k=\{0\}$.

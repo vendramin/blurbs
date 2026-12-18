@@ -136,10 +136,10 @@ acting on $G$. If $\gcd(|G|,k(G)c(G))=1$, then $[G,G]=Z(G)$.
 	\]
 \end{proof}
 
-\begin{exercise}
-    Let $p$ be a prime number and $G$ be a finite group with $p$ conjugacy classes. 
-    Prove that either $Z(G)\subseteq[G,G]$ or $|G|=p$. 
-\end{exercise}
+% \begin{exercise}
+%     Let $p$ be a prime number and $G$ be a finite group with $p$ conjugacy classes. 
+%     Prove that either $Z(G)\subseteq[G,G]$ or $|G|=p$. 
+% \end{exercise}
 
 % \begin{proof}
 %   Hacemos actuar a $G$ en $G$ por conjugación.  Como cada elemento de $C=Z(G)$
@@ -147,6 +147,20 @@ acting on $G$. If $\gcd(|G|,k(G)c(G))=1$, then $[G,G]=Z(G)$.
 %   tiene orden $p$. Si no, $|C|$ es coprimo con $p$ y luego $C\subseteq
 %   N=[G,G]$.
 % \end{proof}
+
+\begin{corollary}
+    Let $p$ be a prime number and $G$ be a finite group
+    with $p$ conjugacy classes.
+    Then either $Z(G)\subseteq[G,G]$ or $|G|=p$.
+\end{corollary}
+
+\begin{proof}
+    Since each element of $Z(G)$ forms a conjugacy class,
+    $|Z(G)|\leq p$. If $|Z(G)|=p$, then $G=Z(G)$ and
+    $|G|=p$. Otherwise $|Z(G)|$ and $p$ are coprime
+    and the result follows from
+    Corollary~\ref{cor:Z(G)subset[G,G]}.
+\end{proof}
 
 \section{Applications}
 
@@ -220,8 +234,9 @@ statement.
     such that $zx=gxg^{-1}$. Thus $z=[g,x]$.
 \end{proof}
 
-The hypothesis is not vacuous: $D_8$ and $Q_8$ both have $k(G)=5$, and indeed
-$Z(G)=[G,G]$ in both cases.  
+For example, if $G$ is the dihedral group of order eight
+or the quaternion group $Q_8$, then $k(G)=5$ and
+$Z(G)=[G,G]$.
 
 The following result appears in
 \cite[Corollary~9]{MR4374487}.
@@ -420,18 +435,18 @@ $(C:N)=|f(C)|=|\{\pi(x)^n:x\in H\}|$.
   Theorem~\ref{thm:Isaacs}.
 \end{proof}
 
-Two colourings of $n$ beads give the same necklace
+Two colorings of $n$ beads give the same necklace
 if one is obtained from the other by a rotation.
 For bracelets we also allow reflections.
 
 For each divisor $d$ of $n$, there are $\varphi(n/d)$
 rotations of order $n/d$. Each has $d$ cycles and
-hence fixes $m^d$ colourings with $m$ colours.
+hence fixes $m^d$ colorings with $m$ colors.
 The formula in 1) below follows from
 Cauchy--Frobenius--Burnside's formula.
 
 The $S_n$-orbits are determined by the number
-of beads of each colour. Thus there are as many
+of beads of each color. Thus there are as many
 orbits as non-negative integer solutions of
 $x_1+\cdots+x_m=n$, that is, $\binom{m+n-1}{n}$.
 
@@ -440,8 +455,8 @@ $x_1+\cdots+x_m=n$, that is, $\binom{m+n-1}{n}$.
   Let $m,n\geq2$.  Then $m/\gcd(m,n)$ divides each of
   \begin{enumerate}
     \item $\displaystyle\frac1n\sum_{d\mid n}\varphi(n/d)\,m^{d}$, the number of
-      necklaces with $n$ beads in $m$ colours;
-    \item the number of bracelets with $n$ beads in $m$ colours;
+      necklaces with $n$ beads in $m$ colors;
+    \item the number of bracelets with $n$ beads in $m$ colors;
     \item $\displaystyle\binom{m+n-1}{n}$.
   \end{enumerate}
 \end{corollary}

@@ -1,6 +1,11 @@
 \documentclass[12pt]{amsproc}
 \usepackage{mynotes}
 
+\usepackage{xr-hyper}
+\externaldocument[ar:]{andrunakievic_rjabuhin}[https://github.com/vendramin/blurbs/blob/main/andrunakievic_rjabuhin.pdf]
+\externaldocument[transfer:]{transfer}[https://github.com/vendramin/blurbs/blob/main/transfer.pdf]
+\externaldocument[gardam:]{gardam}[https://github.com/vendramin/blurbs/blob/main/gardam.pdf]
+
 \renewcommand{\course}{Passman's theorem}
 
 \title{\course}
@@ -59,6 +64,8 @@ The following question is usually attributed to Kaplansky.
 \end{question}
 
 Question \ref{question:units} was negatively answered by Gardam~\cite{MR4334981}.
+See also Theorem~\ref{gardam:thm:Gardam}
+of my note on \href{https://github.com/vendramin/blurbs/blob/main/gardam.pdf}{Gardam's theorem}.
 
 % \begin{graybox}
 %   \project
@@ -102,9 +109,12 @@ The structure of
 reduced rings is described by the 
 Andrunakievi\v{c}--Rjabuhin
 theorem. It states
-that a ring is reduced if and only if
+that a non-zero ring is reduced if and only if
 it is a subdirect product of domains. See
 \cite[3.20.5]{MR2015465} for a proof. 
+See also the exercise following
+Theorem~\ref{ar:thm:AndrunakevicRjabuhin} of my note on the
+\href{https://github.com/vendramin/blurbs/blob/main/andrunakievic_rjabuhin.pdf}{Andrunakievi\v{c}--Rjabuhin theorem}.
 
 \begin{question}[Reduced group algebras]
 	\label{question:reduced}
@@ -278,6 +288,9 @@ in Proposition \ref{pro:FCabeliano}.
         If $G$ is a group such that $Z(G)$ has finite index $n$, then
         $(gh)^n=g^nh^n$ for all $g,h\in G$.
 \end{exercise}
+
+For a proof, see Proposition~\ref{transfer:pro:center}
+of my note on the\href{https://github.com/vendramin/blurbs/blob/main/transfer.pdf}{transfer map}.
 
 \begin{proposition}
 	\label{pro:FCabeliano}
@@ -545,95 +558,6 @@ support of $\alpha$, $\pi_H (g^{-1}\alpha)\ne0$.
 \section{Two theorems of Connell} 
 \label{section:Connell}
 
-% Connell's theorem gives a full answer to the natural
-% question in the case where $K$ is of characteristic zero. 
-
-%\begin{lemma}
-%	\label{lemma:Dfg}
-%	Sea $H$ un subgrupo finitamente generado de $\Delta(G)$.
-%	\begin{enumerate}
-%		\item $(G:C_G(H))$ es finito.
-%		\item $(H:Z(H))$ es finito.
-%		\item $[H,H]$ es finito.
-%		\item Si $H_0$ es el conjunto de elementos de torsión de $H$, $H_0$ es
-%			un subgrupo normal finito de $H$ y $H/H_0$ es finitamente generado,
-%			abeliano y libre de torsión.
-%	\end{enumerate}
-%\end{lemma}
-%
-%\begin{proof}
-%	Veamos la primera afirmación: Si $H=\langle
-%	h_1,\dots,h_n\rangle\subseteq\Delta(G)$, entonces $(G:C_G(h_i))$ es finito
-%	para todo $i\in\{1,\dots,n\}$. Como $C_G(H)=\cap_{i=1}^nC_G(h_i)$, se
-%	concluye que $(G:C_G(H))$ es finito.
-%
-%	Para demostrar la segunda afirmación basta observar que $Z(H)=H\cap C_G(H)$
-%	y luego $(H:Z(H))\leq(G:C_G(H)<\infty$. % necesito dos lemas
-%
-%	La tercera afirmación es consecuencia de la segunda gracias a un teorema de
-%	Schur.
-%
-%	Por último, demostremos la cuarta afirmación.  El grupo $H/[H,H]$ es
-%	abeliano y finitamente generado y luego, sus elementos de torsión forman un
-%	grupo finito. Como $[H,H]$ es finito, $[H,H]$ es un subgrupo normal de
-%	$H_0$. Vamos a demostrar que la torsión de $H/[H,H]$ es igual a
-%	$H_0/[H,H]$. La inclusión $\supseteq$ es trivial. Veamos entonces que vale
-%	$\subseteq$: so $(x[H,H])^k=1$, entonces $x^k\in[H,H]$. Luego $(x^k)^m=1$ y
-%	luego $x\in H_0$. Tenemos entonces que 
-%	\[
-%		H/[H,H]\simeq\Z^r\times\operatorname{tor}(H/[H,H])\simeq\Z^r\times H_0/[H,H]
-%	\]
-%	y luego $H/H_0$ es finitamente generado, abeliano y libre de torsión.
-%
-%\end{proof}
-%
-%\begin{lemma}
-%	\label{lemma:K[abelian]}
-%	Si $G$ un grupo abeliano finitamente generado y sin torsión, entonces
-%	$K[G]$ es un dominio. 
-%\end{lemma}
-%
-%\begin{proof}
-%	Por el teorema
-%	de estructura de grupos abelianos finitamente generados podemos escribir
-%	$G=\langle x_1\rangle\times\cdots\langle x_n\rangle$, donde
-%	$\langle x_j\rangle\simeq\Z$ para todo $j\in\{1,\dots,n\}$. Todo elemento
-%	de $G$ se escribe unívocamente como $x_1^{m_1}\cdots x_n^{m_n}$ y
-%	luego la función 
-%	\[
-%		\iota\colon K[X_1,\dots,X_n]\to K[G],\quad
-%		X_j\mapsto x_j,
-%	\]
-%	es un
-%	morfismo de anillos inyectivo. Si $\alpha\in K[G]$, entonces existe
-%	$m\in\N$ suficientemente grande tal que $\iota((X_1\cdots X_n)^m)\alpha\in
-%	\iota(K[X_1,\dots,X_n])\simeq K[X_1,\dots,X_n]$. Luego $K[G]\subseteq
-%	K(X_1,\dots,X_n)$ y $K[G]$ es un dominio.
-%\end{proof}
-
-%\begin{lemma}
-%	Si $G$ es un grupo, entonces
-%	$\Delta(G)/\Delta^+(G)$ es abeliano y libre de torsión.
-%%	Valen las siguientes afirmaciones:
-%%	\begin{enumerate}
-%%		%\item $\Delta^+(G)$ está generado por los subgrupos normales finitos de $G$.
-%%		\item 
-%%		\item Si $\Delta^+(G)=1$, entonces $K[\Delta(G)]$ es un dominio.
-%%	\end{enumerate}
-%\end{lemma}
-%
-%\begin{proof}
-%%	Demostremos la primera afirmación. 
-%	Sean $y_1,\dots,y_n\in\Delta(G)$ y sea $L=\langle y_1,\dots,y_n\rangle$.
-%	Como $[L,L]$ es finito por el lema~\ref{lemma:Dfg}, $[L,L]\subseteq\Delta^+(G)$. Luego
-%	$\Delta(G)/\Delta^+(G)$ es abeliano y libre de torsión.
-%%
-%%	Para demostrar la segunda afirmación basta observar que si $\Delta^+(G)=1$
-%%	entonces, por el primer ítem, $\Delta(G)$ es abeliano, finitamente generado
-%%	y libre de torsión. Luego $K[\Delta(G)]$ es un dominio por el
-%%	lema~\ref{lemma:K[abelian]}. 
-%\end{proof}
-
 If $S$ is a finite subset of a group $G$, then we define 
 $\widehat{S}=\sum_{x\in S}x$. 
 
@@ -665,6 +589,9 @@ If $G$ is a group, let
         conjugation. If there exists $n\geq1$ such that $x^n=1$ for all $x\in X$, then
         $\langle X\rangle$ is a finite subgroup of $G$.
 \end{exercise}
+
+For a proof, see Theorem~\ref{transfer:thm:Dietzmann}
+of my note on the \href{https://github.com/vendramin/blurbs/blob/main/transfer.pdf}{transfer map}.
 
 \begin{proposition}
 	\label{lem:DcharG}
@@ -699,8 +626,8 @@ To prove Connell's theorem we need a lemma.
 \end{proof}
 
 \index{Ring!prime}
-Recall that a non-zero ring $R$ is said to be \emph{prime} 
-if for $x,y\in R$ such that $xRy=\{0\}$ it follows that $x=0$ or $y=0$. Prime rings
+Recall that a non-zero ring $R$ is said to be \emph{prime}
+if $AB\ne\{0\}$ for all non-zero ideals $A$ and $B$ of $R$.Prime rings
 are non-commutative analogs of domains. 
 
 \begin{theorem}[Connell]

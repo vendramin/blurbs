@@ -448,7 +448,7 @@ $K\ne\{1\}$ and hence $K\simeq\Z$, as $K\subseteq H$.
 	Assume first that $\epsilon=1$. Since $K\subseteq Z(G)$, let
 	$\nu\colon G\to K$ be the transfer homomorphism. By
 	Proposition~\ref{pro:center} (more precisely, 
-	by Exercise \ref{xca:K_central}), $\nu(g)=g^n$, where $n=(G:K)$. Since
+	by Exercise \ref{xca:K_central}), $\nu(g)=g^m$, where $m=(G:K)$. Since
 	$G$ has no torsion, $\nu$ is injective. Thus
 	$G\simeq\Z$ because it is isomorphic to a subgroup of $K$.
 
@@ -456,8 +456,11 @@ $K\ne\{1\}$ and hence $K\simeq\Z$, as $K\subseteq H$.
 	$K\simeq\Z$ is abelian, $K\subseteq N$. The result proved in the previous paragraph 
 	applied to $\epsilon|_N=1$ implies that $N\simeq\Z$, as 
 	$N$ contains a finite-index subgroup isomorphic to $\Z$. Let $g\in G\setminus N$. 
-	Since $N$ is normal in $G$, $G$ acts by conjugation on $N$ and hence 
-	there exists a group homomorphism $c_g\in\Aut(N)\simeq\{-1,1\}$. Since
+	Since $N$ is normal in $G$, conjugation by $g$ induces
+	an automorphism $c_g$ of $N$.
+	%Since $N$ is normal in $G$, $G$ acts by conjugation on $N$ and hence 
+	%there exists a group homomorphism $c_g\in\Aut(N)\simeq\{-1,1\}$. 
+	Since
 	$K\subseteq N$ and $g$ acts non-trivially on $K$, 
 	\[
 	c_g(n)=gng^{-1}=n^{-1}
@@ -587,7 +590,7 @@ We conclude the section with some results similar to Schur's theorem.
 	\[
 		|H/Z(H)|=|H/\bigcap_{i=1}^{2k} C_H(h_i)|\leq\prod_{i=1}^{2k} (H:C_H(h_i))\leq |C|^{2k}.
 	\]
-	Since $H/Z(H)$ is finite, $[H,H]$ is finite. Hence  
+	Since $H/Z(H)$ is finite, $[H,H]$ is finite by Schur's theorem~\ref{thm:Schur}. Hence  
 	$[G,G]=\langle C\rangle\subseteq [H,H]$ 
 	is a finite group. 
 \end{proof}

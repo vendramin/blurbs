@@ -1,6 +1,9 @@
 \documentclass[12pt]{amsproc}
 \usepackage{mynotes}
 
+\usepackage{xr-hyper}
+\externaldocument[schur_zassenhaus:]{schur_zassenhaus}[https://github.com/vendramin/blurbs/blob/main/schur_zassenhaus.pdf]
+
 \renewcommand{\course}{Berkovich's theorem on subgroups of minimal index}
 
 \title{\course}
@@ -225,10 +228,13 @@ then $M$ is an elementary abelian $p$-group for some prime number $p$.
 
 \begin{proof}
 	We proceed by induction on $|G|$.
-	If $|G|$ is a prime power, the claim is clear. Assume that $|G|\geq6$ and let $M$ be a maximal subgroup of $G$. 
+	If $|G|$ is a prime power, the claim is clear. 
+    %Assume that $|G|\geq6$ and let 
+    Let $M$ be a maximal subgroup of $G$. 
         Let $N$ be a minimal normal subgroup of $G$ and $\pi\colon G\to G/N$ the canonical map. 
-	If $N=G$, then $N=G$ is a $p$-group and we are done. Assume then that 
-	$N\ne G$. Since $M\subseteq NM\subseteq G$,
+	%If $N=G$, then $N=G$ is a $p$-group and we are done. Assume then that 
+	%$N\ne G$. 
+    Since $M\subseteq NM\subseteq G$,
 	either $M=NM$ or $NM=G$ (by the maximality of $M$).  If 
 	$M=NM\supseteq N$, then $\pi(M)$ is a maximal subgroup of $\pi(G)=G/N$. Hence 
 	\[
@@ -606,8 +612,9 @@ Assume that $N\simeq\Z$. Let $H$ be a proper non-trivial subgroup of $N$. Since
 $H$ is characteristic in $N$, $H$ is normal in $G$. Since 
 $M\subseteq HM\subseteq NM=G$, the maximality of $M$ implies that either $HM=M$ or 
 $HM=G$. Since $HM=M$ implies $H\subseteq M\cap N=\{1\}$,
-it follows that $HM=G$. If $n\in N\setminus H$, then $n=hm$ for some 
-$h\in H$ and $m\in M$. Then $h=n$, as $h^{-1}n\in N\cap M=\{1\}$, a contradiction. 
+it follows that $HM=G$. If $x\in N\setminus H$, then $x=hm$ for some
+$h\in H$ and $m\in M$. Then $h=x$, as
+$h^{-1}x\in N\cap M=\{1\}$, a contradiction.
 % We now prove the third claim. Since $G$ is super-solvable, 
 % there exists a sequence
 % 	\[
@@ -646,21 +653,24 @@ $h\in H$ and $m\in M$. Then $h=n$, as $h^{-1}n\in N\cap M=\{1\}$, a contradictio
     subgroup $M$ of $G$ of index a power of $p$. 
 \end{theorem}
 
-\begin{proof}
-	We proceed by induction on $|G|$. If $G$ is a $p$-group, the result clearly holds. So we may assume that $|G|$ is divisible by at least two different prime numbers. 
-    Let $N$ be a minimal normal subgroup of $G$ and 
-    $\pi\colon G\to G/N$ be the canonical map. Since $G$ is solvable, by Exercise~\ref{xca:minimal_normal}, 
-    $N$ is a $q$-group for some prime $q$. Since $G/N$ is solvable, if $p$ divides 
-	$(G:N)$, then, by the inductive hypothesis, $G/N$ has a maximal subgroup 
- 	$M_1$ of index a power of $p$. By the correspondence theorem, 
-  $M=\pi^{-1}(M_1)$ is a maximal subgroup of $G$ of index a power of $p$. 
-  If $p$ does not divide $(G:N)$, then $p$ divides
-$|N|$ and hence $p=q$. Thus 
-	$N\in\Syl_p(G)$. Since $N$ is normal in $G$ and $|N|$ and $|G/N|$ are coprime, by the 
-	\href{https://github.com/vendramin/blurbs/blob/main/schur_zassenhaus.pdf}{Schur--Zassenhaus theorem},
-	there exists a complement $K$ of $N$ in $G$, that is, $G=NK$ and $N\cap K=\{1\}$. Let 
-	$M$ be a maximal subgroup containing $K$. Then $(G:M)$ is a power of~$p$. 
-\end{proof}
+This is Theorem~\ref{schur_zassenhaus:thm:solvable_maximal}
+of my note on the \href{https://github.com/vendramin/blurbs/blob/main/schur_zassenhaus.pdf}{Schur--Zassenhaus theorem}.
+
+% \begin{proof}
+% 	We proceed by induction on $|G|$. If $G$ is a $p$-group, the result clearly holds. So we may assume that $|G|$ is divisible by at least two different prime numbers. 
+%     Let $N$ be a minimal normal subgroup of $G$ and 
+%     $\pi\colon G\to G/N$ be the canonical map. Since $G$ is solvable, by Exercise~\ref{xca:minimal_normal}, 
+%     $N$ is a $q$-group for some prime $q$. Since $G/N$ is solvable, if $p$ divides 
+% 	$(G:N)$, then, by the inductive hypothesis, $G/N$ has a maximal subgroup 
+%  	$M_1$ of index a power of $p$. By the correspondence theorem, 
+%   $M=\pi^{-1}(M_1)$ is a maximal subgroup of $G$ of index a power of $p$. 
+%   If $p$ does not divide $(G:N)$, then $p$ divides
+% $|N|$ and hence $p=q$. Thus 
+% 	$N\in\Syl_p(G)$. Since $N$ is normal in $G$ and $|N|$ and $|G/N|$ are coprime, by the 
+% 	\href{https://github.com/vendramin/blurbs/blob/main/schur_zassenhaus.pdf}{Schur--Zassenhaus theorem},
+% 	there exists a complement $K$ of $N$ in $G$, that is, $G=NK$ and $N\cap K=\{1\}$. Let 
+% 	$M$ be a maximal subgroup containing $K$. Then $(G:M)$ is a power of~$p$. 
+% \end{proof}
 
 \begin{definition}
 	\index{Group!lagrangian}
