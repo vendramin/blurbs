@@ -122,6 +122,19 @@ A non-zero nil algebra cannot be unital.
 We need some basic properties of the \emph{Jacobson
 radical} of finite-dimensional algebras. 
 
+
+\begin{exercise}
+Prove that $J(A)$ is nilpotent and contains every
+nilpotent ideal of $A$.
+% For a possibly non-unital finite-dimensional $K$-algebra $A$, let $B=K\oplus
+% A$ be the unital algebra of Exercise~\ref{xca:unit}. Identify $A$ with the
+% ideal $0\oplus A$ of $B$ and let
+% \[
+%   J(A)=A\cap J(B).
+% \]
+% Prove that the same three properties hold for $J(A)$.
+\end{exercise}
+
 \begin{exercise}
 For a non-zero finite-dimensional unital algebra
 $A$, the Jacobson radical is defined as
@@ -133,6 +146,7 @@ nilpotent ideal and that $A/J(A)$ is semisimple.
 \end{exercise}
 
 \begin{proposition}
+\label{pro:identity}
   Let $A$ be a non-zero finite-dimensional complex algebra, possibly without
   an identity. If $A$ has no non-zero nilpotent ideals, then $A$ has an
   identity.
@@ -216,15 +230,6 @@ We shall need a lemma.
 %  $J(A) \cdot I = I$
 %  By Nakayama's Lemma, if $J(A) \cdot I = I$ for a finitely generated $A$-module $I$, then $I=0$.
 
-\begin{exercise}
-For a possibly non-unital finite-dimensional $K$-algebra $A$, let $B=K\oplus
-A$ be the unital algebra of Exercise~\ref{xca:unit}. Identify $A$ with the
-ideal $0\oplus A$ of $B$ and let
-\[
-  J(A)=A\cap J(B).
-\]
-Prove that the same three properties hold for $J(A)$.
-\end{exercise}
 
 Now we prove Wedderburn's theorem. Note that
 the theorem can be extended to any algebraically closed field. We
@@ -234,18 +239,16 @@ to simplify the presentation.
 \begin{proof}[Proof of Theorem \ref{thm:Wedderburn_nilpotent}]
   We proceed by induction on $\dim A$.
   If $A=\{0\}$, the result is immediate.
-  If $\dim A=1$, then
-  there exists a nilpotent element $a\in A$ such that
-  $\{a\}$ is a basis of $A$. Then $A$ is nilpotent. In fact,
-  since $a^r=0$ for some $r$,
-  \[
-    (\lambda_1a)(\lambda_2a)\cdots(\lambda_ra)=(\lambda_1\lambda_2\cdots\lambda_r)a^r=0
-  \]
-  for all $\lambda_1,\lambda_2,\dots,\lambda_r\in\C$. Thus $A^r=\{0\}$.
-  Assume now that $\dim A>1$. Since $J(A)$ is nilpotent, $J(A)^n=\{0\}$
-  for some $n$.
-
-  If $J(A)=A$, the result trivially holds.
+%   If $\dim A=1$, then
+%   there exists a nilpotent element $a\in A$ such that
+%   $\{a\}$ is a basis of $A$. Then $A$ is nilpotent. In fact,
+%   since $a^r=0$ for some $r$,
+%   \[
+%     (\lambda_1a)(\lambda_2a)\cdots(\lambda_ra)=(\lambda_1\lambda_2\cdots\lambda_r)a^r=0
+%   \]
+%   for all $\lambda_1,\lambda_2,\dots,\lambda_r\in\C$. Thus $A^r=\{0\}$.
+%   Assume now that $A\ne\{0\}$. Since $J(A)$ is nilpotent, $J(A)^n=\{0\}$
+%   for some $n$.
 
   Assume first that $J(A)\ne\{0\}$. 
   Since $A/J(A)$ is spanned by nilpotent elements and
@@ -275,8 +278,10 @@ to simplify the presentation.
   \]
   Thus $A$ is nilpotent.
 
-  Assume now that $J(A)=\{0\}$. Then 
-  $A$ is semisimple. By Artin--Wedderburn,
+Assume now that $J(A)=\{0\}$. Since $J(A)$ contains every
+nilpotent ideal of $A$, $A$ has no non-zero nilpotent ideals.
+By Proposition~\ref{pro:identity}, $A$ has an identity.
+Thus $A\simeq A/J(A)$ is semisimple. By Artin--Wedderburn,
   \[ 
   A\simeq\prod_{i=1}^k M_{n_i}(\C).
   \]
