@@ -73,50 +73,50 @@ If $G$ is finite, by the fundamental counting principle,
 |HgK|=(L:L_g)=\frac{|H\times K|}{|H\cap gKg^{-1}|}=\frac{|H||K|}{|H\cap gKg^{-1}|}.
 \]
 
-We need a lemma. 
+% We need a lemma. 
 
-\begin{lemma}
-\label{lem:Miller}
-    Let $G$ be a finite group, $x\in G$, and $H$ and $K$ be subgroups of $G$. Then
-    \[
-    \#\{zK:zK\subseteq HxK\}=(H:xKx^{-1}\cap H).
-    \]
-\end{lemma}
+% \begin{lemma}
+% \label{lem:Miller}
+%     Let $G$ be a finite group, $x\in G$, and $H$ and $K$ be subgroups of $G$. Then
+%     \[
+%     \#\{zK:zK\subseteq HxK\}=(H:xKx^{-1}\cap H).
+%     \]
+% \end{lemma}
 
-\begin{proof}
-    Let $L=xKx^{-1}\cap H$ and 
-    \[
-    \varphi\colon H/L\to\{yK:yK\subseteq HxK\},\quad 
-    hL\mapsto hxK.
-    \]
+% \begin{proof}
+%     Let $L=xKx^{-1}\cap H$ and 
+%     \[
+%     \varphi\colon H/L\to\{yK:yK\subseteq HxK\},\quad 
+%     hL\mapsto hxK.
+%     \]
 
-    The map $\varphi$ is well-defined. If $hL=h_1L$, then $h^{-1}h_1\in L$. Thus 
-    $h^{-1}h_1=xkx^{-1}$ for some $k\in K$. This means that
-    \[
-    (h_1x)^{-1}(hx)=x^{-1}h_1^{-1}hx=k^{-1}\in K,
-    \]
-    that is $\varphi(hL)=hxK=h_1xK=\varphi(h_1L)$. 
+%     The map $\varphi$ is well-defined. If $hL=h_1L$, then $h^{-1}h_1\in L$. Thus 
+%     $h^{-1}h_1=xkx^{-1}$ for some $k\in K$. This means that
+%     \[
+%     (h_1x)^{-1}(hx)=x^{-1}h_1^{-1}hx=k^{-1}\in K,
+%     \]
+%     that is $\varphi(hL)=hxK=h_1xK=\varphi(h_1L)$. 
 
-    The map $\varphi$ is surjective: If $zK$ is such that $zK\subseteq HxK$, then 
-    $z=hxk$ for some $h\in H$ and $k\in K$. In particular, 
-    $zK=hxK$. Now $\varphi(hL)=hxK=zK$.
+%     The map $\varphi$ is surjective: If $zK$ is such that $zK\subseteq HxK$, then 
+%     $z=hxk$ for some $h\in H$ and $k\in K$. In particular, 
+%     $zK=hxK$. Now $\varphi(hL)=hxK=zK$.
 
-    The map $\varphi$ is injective: If $hxK=h_1xK$, then 
-    $x^{-1}h_1^{-1}hx\in K$. Moreover, 
-    \[ 
-    h_1^{-1}h\in xKx^{-1}\cap H=L.
-    \] 
-    Thus $h_1L=hL$. 
-\end{proof}
+%     The map $\varphi$ is injective: If $hxK=h_1xK$, then 
+%     $x^{-1}h_1^{-1}hx\in K$. Moreover, 
+%     \[ 
+%     h_1^{-1}h\in xKx^{-1}\cap H=L.
+%     \] 
+%     Thus $h_1L=hL$. 
+% \end{proof}
 
-\begin{exercise}
-\label{xca:Miller}
-    Let $G$ be a finite group, $H$ and $K$ be subgroups of $G$, and $x\in G$. Prove 
-    that 
-    \[
-    \#\{Hy:Hy\subseteq HxK\}=(K:x^{-1}Hx\cap K).
-    \]
-\end{exercise}
+% \begin{exercise}
+% \label{xca:Miller}
+%     Let $G$ be a finite group, $H$ and $K$ be subgroups of $G$, and $x\in G$. Prove 
+%     that 
+%     \[
+%     \#\{Hy:Hy\subseteq HxK\}=(K:x^{-1}Hx\cap K).
+%     \]
+% \end{exercise}
 
 \begin{theorem}[Scorza]
 \index{Scorza's theorem}
@@ -173,8 +173,19 @@ for the right cosets of $H$ and the left cosets of $K$ is
 \]
 \end{corollary}
 
+Note that $m_x$ and $k_x$ depend only on the double
+coset $HxK$. Indeed, if $x'=hxk$ for some $h\in H$
+and $k\in K$, then
+\[
+H\cap x'K(x')^{-1}=h(H\cap xKx^{-1})h^{-1}.
+\]
+
 \begin{proof}
-Fix $x\in X$ and write
+Fix $x\in X$. Since
+\[
+|HxK|=\frac{|H||K|}{m_x}=k_x|K|=k_x|H|,
+\]
+we may write
 \[
 HxK=\bigcup_{i=1}^{k_x}Hy_i
 =\bigcup_{j=1}^{k_x}z_jK,
@@ -289,6 +300,142 @@ the left cosets of $H$.
   \]
 \end{exercise}
 
+\section{Hall's marriage theorem}
+
+Suppose that $n$ people apply for several jobs. Under
+what conditions can we assign a different job to each
+person so that everyone gets a job they applied for?
+
+The following result was proved by Hall in 1935.
+We present the proof of Halmos and Vaughan~\cite{MR33330}.
+
+\begin{theorem}[Hall]
+Let $T_1,\dots,T_n$ be finite sets. There exist pairwise
+distinct elements $t_1,\dots,t_n$ such that $t_i\in T_i$
+for all $i$ if and only if
+\[
+\left|\bigcup_{i\in I}T_i\right|\geq |I|
+\]
+for every non-empty subset $I$ of $\{1,\dots,n\}$.
+\end{theorem}
+
+\begin{proof}
+The necessity of the condition is clear. To prove the
+converse, we proceed by induction on $n$. The case $n=1$
+is trivial. Assume that $n>1$. There are two cases
+to consider.
+
+Suppose first that
+\[
+\left|\bigcup_{i\in I}T_i\right|\geq |I|+1
+\]
+for every non-empty proper subset $I$ of $\{1,\dots,n\}$.
+Choose $t_n\in T_n$. Then the sets
+\[
+T_1\setminus\{t_n\},\dots,T_{n-1}\setminus\{t_n\}
+\]
+satisfy Hall's condition. The result follows from
+the inductive hypothesis.
+
+Suppose now that there exists a non-empty proper subset
+$I$ of $\{1,\dots,n\}$ such that
+\[
+\left|\bigcup_{i\in I}T_i\right|=|I|.
+\]
+Without loss of generality, we may assume that
+$I=\{1,\dots,k\}$. Let $T=T_1\cup\cdots\cup T_k$.
+By the inductive hypothesis, there exist pairwise
+distinct elements $t_1,\dots,t_k$ such that $t_i\in T_i$
+for all $i\in I$.
+
+We claim that the sets
+\[
+T_{k+1}\setminus T,\dots,T_n\setminus T
+\]
+satisfy Hall's condition. Indeed, if
+$\emptyset\ne J\subseteq\{k+1,\dots,n\}$, then
+\[
+k+|J|\leq
+\left|T\cup\bigcup_{j\in J}T_j\right|
+=k+\left|\bigcup_{j\in J}(T_j\setminus T)\right|.
+\]
+Now the result follows from the inductive hypothesis.
+\end{proof}
+
+\begin{proof}[Second proof of Scorza's theorem]
+Let $n=(G:H)=(G:K)$ and write
+\[
+G=\bigcup_{i=1}^n Hx_i=\bigcup_{j=1}^n y_jK,
+\]
+where the unions are disjoint. For each
+$i\in\{1,\dots,n\}$, let
+\[
+T_i=\{j:Hx_i\cap y_jK\ne\emptyset\}.
+\]
+Let $I$ be a non-empty subset of $\{1,\dots,n\}$ and
+let $J=\bigcup_{i\in I}T_i$. Since
+\[
+\bigcup_{i\in I}Hx_i\subseteq\bigcup_{j\in J}y_jK
+\]
+and the unions are disjoint, we obtain
+\[
+|I||H|\leq |J||K|.
+\]
+Since $|H|=|K|$, it follows that $|I|\leq |J|$.
+
+By Hall's theorem, there exists $\sigma\in\Sym_n$
+such that $\sigma(i)\in T_i$ for all $i$.
+For each $i$, choose
+\[
+g_i\in Hx_i\cap y_{\sigma(i)}K.
+\]
+Then $\{g_1,\dots,g_n\}$ is the desired common complete
+set of representatives.
+\end{proof}
+
+\begin{example}
+Let
+\[
+T_1=T_2=\{a,b\},\quad T_3=\{a,c,d\},\quad
+T_4=\{b,d,e\},\quad T_5=\{c,e\}.
+\]
+It is easily checked that these sets satisfy Hall's condition.
+Let us see how both cases of the proof of Hall's theorem
+appear in this example.
+
+Since $|T_1\cup T_2|=2$, we are in the second case.
+Choose $t_1=a$ and $t_2=b$. Let $T=T_1\cup T_2$. Then
+\[
+T_3\setminus T=\{c,d\},\quad
+T_4\setminus T=\{d,e\},\quad
+T_5\setminus T=\{c,e\}.
+\]
+Note that each of these sets has two elements and the
+union of any two of them has three elements. Thus we
+are now in the first case. We may choose any element
+of $T_5\setminus T$, say $t_5=c$. Since
+\[
+T_3\setminus(T\cup\{c\})=\{d\},\quad
+T_4\setminus(T\cup\{c\})=\{d,e\},
+\]
+we may choose $t_3=d$ and $t_4=e$. Thus
+\[
+t_1=a,\quad t_2=b,\quad t_3=d,\quad t_4=e,\quad t_5=c
+\]
+are pairwise distinct and $t_i\in T_i$ for all
+$i\in\{1,\dots,5\}$.
+\end{example}
+
+\begin{exercise}
+Let $X$ be a finite set and let
+\[
+X=A_1\cup\cdots\cup A_n=B_1\cup\cdots\cup B_n
+\]
+be two partitions of $X$ into subsets of the same
+cardinality. Prove that there exists a subset of $X$
+that intersects each $A_i$ and each $B_j$ in exactly
+one element.
+\end{exercise}
 
 \bibliographystyle{abbrv}
 \bibliography{refs}
