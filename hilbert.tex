@@ -227,6 +227,7 @@ be the canonical map. Since the composition
 \C\hookrightarrow \C[X_1,\dots,X_n]\xrightarrow{\pi} E
 \]
 is an injective ring homomorphism, 
+we identify $\C$ with its image in $E$. Hence
 the previous exercise 
 implies that 
 $E$ is a complex vector space. 
@@ -372,21 +373,30 @@ countable set.
     % The image of this set under $\overline{f}_i$ is an
     % uncountable independent subset of $E$, a contradiction.
 
-    If $a=(a_1,\dots,a_n)\in\C^n$, let $s_a\colon\C[X_1,\dots,X_n]\to\C$ 
-    be the evaluation homomorphism, that is $s_a(X_i)=a_i$ for all $i\in\{1,\dots,n\}$. If $a\ne b$, say $a_i\ne b_i$, then $X_i-a_i\in\ker s_a$
-    but $X_i-a_i\notin\ker s_b$.
-    Since $s_a$ is surjective, 
-    \[ 
-    \C[X_1,\dots,X_n]/\ker s_a\simeq\C
-    \]
-    is a field. Thus $\ker s_a$ 
-    is a maximal ideal of $\C[X_1,\dots,X_n]$. It is an exercise to show that 
-    $\ker s_a=(X_1-a_1,\dots,X_n-a_n)$. 
+Going back to our maximal ideal $M$,
+$\ker f_i=(X_i-a_i)$ for a unique $a_i\in\C$.
+Thus $(X_1-a_1,\dots,X_n-a_n)\subseteq M$.
+Since the ideal on the left is maximal, equality holds.
+
+If $a\ne b$, say $a_i\ne b_i$, then
+$X_i-a_i\in(X_1-a_1,\dots,X_n-a_n)$
+but $X_i-a_i\notin(X_1-b_1,\dots,X_n-b_n)$.
+
+    % If $a=(a_1,\dots,a_n)\in\C^n$, let $s_a\colon\C[X_1,\dots,X_n]\to\C$ 
+    % be the evaluation homomorphism, that is $s_a(X_i)=a_i$ for all $i\in\{1,\dots,n\}$. If $a\ne b$, say $a_i\ne b_i$, then $X_i-a_i\in\ker s_a$
+    % but $X_i-a_i\notin\ker s_b$.
+    % Since $s_a$ is surjective, 
+    % \[ 
+    % \C[X_1,\dots,X_n]/\ker s_a\simeq\C
+    % \]
+    % is a field. Thus $\ker s_a$ 
+    % is a maximal ideal of $\C[X_1,\dots,X_n]$. It is an exercise to show that 
+    % $\ker s_a=(X_1-a_1,\dots,X_n-a_n)$. 
     
-    Going back to our maximal ideal $M$, 
-    $\ker f_i=(X_i-a_i)$ for a unique $a_i\in\C$.
-    Thus $\ker s_a\subseteq M$, where $a=(a_1,\dots,a_n)$.
-    Since $\ker s_a$ is maximal, $\ker s_a=M$.
+    % Going back to our maximal ideal $M$, 
+    % $\ker f_i=(X_i-a_i)$ for a unique $a_i\in\C$.
+    % Thus $\ker s_a\subseteq M$, where $a=(a_1,\dots,a_n)$.
+    % Since $\ker s_a$ is maximal, $\ker s_a=M$.
 \end{proof}
 
 % \begin{proof}
@@ -405,7 +415,6 @@ countable set.
 % \end{proof}
 
 \subsection*{Acknowledgments}
-Daniel Perrucci. 
 
 %I thank Daniel Perrucci 
 %for useful comments and suggestions.
