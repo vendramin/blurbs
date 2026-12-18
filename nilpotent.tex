@@ -122,19 +122,6 @@ A non-zero nil algebra cannot be unital.
 We need some basic properties of the \emph{Jacobson
 radical} of finite-dimensional algebras. 
 
-
-\begin{exercise}
-Prove that $J(A)$ is nilpotent and contains every
-nilpotent ideal of $A$.
-% For a possibly non-unital finite-dimensional $K$-algebra $A$, let $B=K\oplus
-% A$ be the unital algebra of Exercise~\ref{xca:unit}. Identify $A$ with the
-% ideal $0\oplus A$ of $B$ and let
-% \[
-%   J(A)=A\cap J(B).
-% \]
-% Prove that the same three properties hold for $J(A)$.
-\end{exercise}
-
 \begin{exercise}
 For a non-zero finite-dimensional unital algebra
 $A$, the Jacobson radical is defined as
@@ -143,6 +130,18 @@ $A$, the Jacobson radical is defined as
 \]
 Prove that $J(A)$ is nilpotent, that it contains every
 nilpotent ideal and that $A/J(A)$ is semisimple.
+\end{exercise}
+
+\begin{exercise}
+For a possibly non-unital finite-dimensional $K$-algebra $A$,
+let $B=K\oplus A$ be the unital algebra of
+Exercise~\ref{xca:unit}. Identify $A$ with the
+ideal $0\oplus A$ of $B$ and let
+$$
+J(A)=A\cap J(B).
+$$
+Prove that $J(A)$ is nilpotent and contains every
+nilpotent ideal of $A$.
 \end{exercise}
 
 \begin{proposition}
@@ -247,8 +246,8 @@ to simplify the presentation.
 %     (\lambda_1a)(\lambda_2a)\cdots(\lambda_ra)=(\lambda_1\lambda_2\cdots\lambda_r)a^r=0
 %   \]
 %   for all $\lambda_1,\lambda_2,\dots,\lambda_r\in\C$. Thus $A^r=\{0\}$.
-%   Assume now that $A\ne\{0\}$. Since $J(A)$ is nilpotent, $J(A)^n=\{0\}$
-%   for some $n$.
+   Assume now that $A\ne\{0\}$. Since $J(A)$ is nilpotent, $J(A)^n=\{0\}$
+   for some $n$.
 
   Assume first that $J(A)\ne\{0\}$. 
   Since $A/J(A)$ is spanned by nilpotent elements and
