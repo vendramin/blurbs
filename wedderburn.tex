@@ -96,7 +96,7 @@ is a non-trivial idempotent of the algebra $M_2(\R)$ of real $2\times 2$ matrice
     Prove that $eAe\subseteq fAf$ if and only if $ef=e=fe$.
 \end{exercise}
 
-For the proof of Wedderburn's theorem we shall need some lemmas. 
+For the proof of Wedderburn's theorem we shall need the following lemma.
 
 \begin{lemma}[Brauer]
 \label{lem:Brauer}
@@ -122,7 +122,6 @@ if $x\in K$, then
 \]
 
 Note that $L$ is a left ideal of $A$. Moreover, $L\ne K$ (otherwise, 
-if $L=K$, then 
 \[
 \{0\}\ne Ku=\{0\},
 \]
@@ -253,6 +252,13 @@ We conclude that
 $A\simeq\End_D(K)\simeq M_r(D)$ for some $r\geq1$. 
 \end{proof}
 
+\begin{exercise}
+    Let $A=M_n(D)$, where $D$ is a division algebra.
+    Let $e\in A$ be an idempotent such that $Ae$ is
+    a minimal left ideal of $A$.
+    Prove that $e$ is conjugate to $e_{11}$.
+\end{exercise}
+
 \section{The Artin--Wedderburn theorem}
 
 \begin{definition}
@@ -307,7 +313,8 @@ Artin--Wedderburn theorem. We shall need a lemma.
     $M$ is maximal, either $K+M=M$ or $K+M=A$. If $K+M=M$, then $K\subseteq
     K+M=M$ and hence $K=K\cap M=\{0\}$, a contradiction. Thus $K+M=A$. Let $e\in
     K$ and $f\in M$ be such that $1=e+f$. If $k\in K$, then $kf=fk=0$, as $K$
-    is an ideal and $K\cap M=\{0\}$. In particular, 
+    and $M$ are ideals
+    and $K\cap M=\{0\}$. In particular, 
     \[
     k=k1=ke+kf=ke,\quad 
     k=1k=ek+fk=ek.
@@ -352,7 +359,7 @@ Artin--Wedderburn theorem. We shall need a lemma.
     $M$ contains non-zero idempotents. 
     Let $e\in M$ be a non-zero idempotent
     such that $Ae$ has maximal dimension. Since $M$ is proper, $e\ne 1$. We claim that 
-    $e-1\in K$, that is $M(1-e)=\{0\}$. If not, 
+    $1-e\in K$, that is, $M(1-e)=\{0\}$. If not, 
     since $M(1-e)$ is a left ideal of $A$,  
     there exists a non-zero idempotent $f\in M(1-e)$  
     by Lemma~\ref{lem:idempotents}. 
@@ -386,7 +393,7 @@ Artin--Wedderburn theorem. We shall need a lemma.
     simple and $A\simeq K\times M$. 
 
     Note that $M$ is semiprime. Indeed, since $K$ and $M$ are ideals of $A$
-    with $K\cap M=\{0\}$, we have $KM\subseteq K\cap M=\{0\}$ and $MK=\{0\}$;
+    with $K\cap M=\{0\}$, it follows that $KM\subseteq K\cap M=\{0\}$ and $MK=\{0\}$;
     hence every ideal $I$ of $M$ satisfies 
     \[
       AI=(K+M)I=MI\subseteq I
