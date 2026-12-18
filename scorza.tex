@@ -1,7 +1,7 @@
 \documentclass[12pt]{amsproc}
 \usepackage{mynotes}
 
-\renewcommand{\course}{Scorza's theorem on coset representatives}
+\renewcommand{\course}{Scorza's theorem and Hall's marriage theorem}
 
 \title{\course}
 \author{Leandro Vendramin -- Vrije Universiteit Brussel}
@@ -14,33 +14,41 @@ Please send comments and corrections to
 \begin{document}
 
 \begin{abstract}
-We use double cosets to prove that if $H$ and $K$ are
-subgroups of the same index in a finite group $G$, then
-there exists a common complete set of representatives for
-the right cosets of $H$ and the left cosets of $K$.
+We present two proofs of Scorza's theorem on common
+representatives of cosets, one using double cosets and
+the other using Hall's marriage theorem. We also obtain
+a formula for the number of such sets of representatives.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-Let $H$ be a subgroup of a finite group $G$. Can we choose
-a complete set of representatives for the right cosets of
-$H$ that is also a complete set of representatives for the
-left cosets of $H$?
-This is clear if $H$ is normal in $G$. What happens in
-general? 
+\section{Introduction}
 
-In 1910 Miller~\cite{zbMATH02632830} proved that the
-answer is always affirmative.
-In 1927 Scorza~\cite{zbMATH02581104} proved a more general
-result. We may take the right cosets of $H$ and the left
-cosets of another subgroup $K$, provided that $H$ and $K$
-have the same index in $G$.
+Let $H$ be a subgroup of a finite group $G$. Can we choose
+a complete set of representatives for the right cosets
+of $H$ that is also a complete set of representatives
+for the left cosets of $H$? This is clear if $H$ is
+normal in $G$. What happens in general?
+
+In 1910 Miller~\cite{zbMATH02632830} proved that the answer
+is always affirmative. In 1927 Scorza~\cite{zbMATH02581104}
+proved a more general result. We may take the right cosets
+of $H$ and the left cosets of another subgroup $K$, provided
+that $H$ and $K$ have the same index in $G$.
+
+How many such sets of representatives are there? We shall
+see that the answer can be given in terms of double cosets.
+
+We also present a second proof of Scorza's theorem
+using Hall's marriage theorem. As we shall see, this proof
+works in a much more general setting.
 
 What happens if $G$ is infinite? The result still holds
 if $H$ and $K$ have the same finite index in $G$.
-See Ore~\cite[Theorem~4.3]{zbMATH03150029}. For another proof and historical information, see~\cite{zbMATH06428011}.
+See Ore~\cite[Theorem~4.3]{zbMATH03150029}. For another
+proof and historical information, see~\cite{zbMATH06428011}.
 
 \section{Double cosets}
 \index{Double cosets}
@@ -290,15 +298,15 @@ the left cosets of $H$.
 % 	each double coset gives the desired representatives.
 % \end{proof}
 
-\begin{exercise}[Miller]
-\label{xca:Hall:cosets}
-  Let $G$ be a finite group and $H$ be a subgroup of $G$
-  of index $n$. Use Hall's marriage theorem to prove
-  that there exist $x_1,\dots,x_n\in G$ such that
-  \[
-    G=\bigcup_{i=1}^n Hx_i=\bigcup_{i=1}^n x_iH\qquad\text{(disjoint unions)}.
-  \]
-\end{exercise}
+% \begin{exercise}[Miller]
+% \label{xca:Hall:cosets}
+%   Let $G$ be a finite group and $H$ be a subgroup of $G$
+%   of index $n$. Use Hall's marriage theorem to prove
+%   that there exist $x_1,\dots,x_n\in G$ such that
+%   \[
+%     G=\bigcup_{i=1}^n Hx_i=\bigcup_{i=1}^n x_iH\qquad\text{(disjoint unions)}.
+%   \]
+% \end{exercise}
 
 \section{Hall's marriage theorem}
 
@@ -394,12 +402,19 @@ set of representatives.
 \end{proof}
 
 \begin{example}
-Let
+Let us check that these sets satisfy Hall's condition.
+Note that $T_1=T_2=\{a,b\}$ and
 \[
-T_1=T_2=\{a,b\},\quad T_3=\{a,c,d\},\quad
-T_4=\{b,d,e\},\quad T_5=\{c,e\}.
+T_3\setminus\{a,b\}=\{c,d\},\quad
+T_4\setminus\{a,b\}=\{d,e\},\quad
+T_5\setminus\{a,b\}=\{c,e\}.
 \]
-It is easily checked that these sets satisfy Hall's condition.
+Clearly, both families satisfy Hall's condition.
+Thus, if $I\subseteq\{1,\dots,5\}$, then
+\[
+\left|\bigcup_{i\in I}T_i\right|
+\geq |I\cap\{1,2\}|+|I\cap\{3,4,5\}|=|I|.
+\]
 Let us see how both cases of the proof of Hall's theorem
 appear in this example.
 

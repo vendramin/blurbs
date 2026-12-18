@@ -36,9 +36,9 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [nilpotent.pdf](https://github.com/vendramin/blurbs/blob/main/nilpotent.pdf) | Wedderburn's theorem on nilpotent algebras |
 | [passman.pdf](https://github.com/vendramin/blurbs/blob/main/passman.pdf) | Passman's and Connell's theorems on group algebras | 
 | [rickart.pdf](https://github.com/vendramin/blurbs/blob/main/rickart.pdf) | Rickart's theorem: analytic proof |
-| [scorza.pdf](https://github.com/vendramin/blurbs/blob/main/scorza.pdf) | Scorza's theorem on coset representatives |
+| [scorza.pdf](https://github.com/vendramin/blurbs/blob/main/scorza.pdf) | Scorza's theorem on coset representatives and Hall's marriage theorem |
 | [schur.pdf](https://github.com/vendramin/blurbs/blob/main/schur.pdf) | Gustafson's theorem and Schur's theorem |
-| [schur_zassenhaus.pdf](https://github.com/vendramin/blurbs/blob/main/schur_zassenhaus.pdf) | The Schur–Zassenhaus theorem on the existence and conjugacy of complements |
+| [schur_zassenhaus.pdf](https://github.com/vendramin/blurbs/blob/main/schur_zassenhaus.pdf) | The Schur–Zassenhaus theorem on complements |
 | [skolem_noether.pdf](https://github.com/vendramin/blurbs/blob/main/skolem_noether.pdf) | The Skolem–Noether theorem |
 | [transfer.pdf](https://github.com/vendramin/blurbs/blob/main/transfer.pdf) | The transfer map and Schur's commutator theorem |
 | [up.pdf](https://github.com/vendramin/blurbs/blob/main/up.pdf) | Groups with the unique product property |
