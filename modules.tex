@@ -55,11 +55,8 @@ Yaghoub Sharifi's
 \href{https://ysharifi.wordpress.com}{blog}.
 
 
-\section{Categories}
+\section{Categories and functors}
 
-\begin{definition}
-    \index{Category}    
-    \label{defn:category}
     A \emph{category} $\cC$ is a class of elements, called 
 	\textbf{objects}, together with a set
     $\cC(A,B)$ of \textbf{morphisms} 
@@ -76,122 +73,37 @@ Yaghoub Sharifi's
 			$\id_A\circ g=g$ for all $f\in\cC(A,B)$ and 
 			$g\in\cC(B,A)$.
 	\end{enumerate}
-\end{definition}
 
 Usually we write $X\in\cC$ to mean that
 $X$ is an object of the category $\cC$. 
 
-Definition~\ref{defn:category}, where the morphisms 
-between two objects form a set, is the definition 
-of a \emph{locally small category}. In this note, 
-our categories 
-will always be locally small. 
-
-Note that we needed to use
-the word \textit{class} and we cannot simply use 
-sets. This is because there is no set of all sets (assuming this exists will produce a contradiction). We use, however, sets of morphisms between two given objects.
-
-% The associative law used in Definition~\ref{defn:category} implies the \emph{general 
-% associative law}. For example, the associativity 
-% condition implies 
-% \[
-%     (x_1((x_2x_3)x_4))x_5=(x_1x_2)((x_3x_4)x_5).
-% \]
-
-% \begin{bonus}
-% \label{xca:Catalan}
-% \index{Catalan number}
-%     For $n+1$ letters, prove that the number of different possible bracketings is equal to the \emph{Catalan number}
-%     \[
-%     C_n=\frac{1}{n+1}\binom{2n}{n}.
-%     \]
-% \end{bonus}
 
 \begin{example}
-    The category $\Sets$ of sets; the morphisms are
-    arbitrary maps. 
+    Some examples of categories are the following.
+    \begin{enumerate}
+        \item The category $\Sets$ of sets.
+        The morphisms are arbitrary maps.
+        \item The categories $\Groups$ and $\Rings$.
+        The morphisms are the homomorphisms.
+        \item Let $K$ be a field. The category $\Vect_K$
+        of $K$-vector spaces. The morphisms are
+        the $K$-linear transformations.
+        \item Let $A$ be an algebra. The category
+        $\mathrm{Rep}(A)$ of representations of $A$.
+        The morphisms are the $A$-linear maps.
+    \end{enumerate}
 \end{example}
 
-\begin{example}
-    The categories $\Groups$ and 
-    $\Rings$; the morphisms are the homomorphisms. 
-\end{example}
 
-\begin{example}
-    Let $K$ be a field. The category $\Vect_K$ 
-    of $K$-vector spaces; the morphisms are 
-    the $K$-linear transformations. 
-\end{example}
-
-\begin{example}
-    Let $A$ be an algebra. The category 
-    $\mathrm{Rep}(A)$ of representations of $A$. The morphisms are the $A$-linear maps.
-\end{example}
-
-% \begin{example}
-% \index{Category!opposite}
-% \index{Category!dual}
-%     Let $\cC$ be a category. The \emph{opposite category} $\cC^{\op}$ is the category 
-%     $\cC$ after reversing the arrows. This means
-%     that the morphisms $A\to B$ in $\cC$ correspond
-%     to the morphisms $B\to A$ in $\cC^{\op}$. 
-% \end{example}
-
-\begin{definition}
-\index{Isomorphism}
     Let $\cC$ be a category. A morphism $f\in\cC(A,B)$ 
     is an \emph{isomorphism} if there exists 
     $g\in\cC(B,A)$ such that $gf=\id_A$ and 
     $fg=\id_B$. 
-\end{definition}
 
 A straightforward computation shows that 
 isomorphisms in $\Sets$ are bijections. Similarly, 
 isomorphisms in $\Groups$ are group isomorphisms. 
 
-% \begin{example}
-% \index{Product of categories}
-%     Let $\cC$ and $\cD$ be categories. 
-%     The \emph{product category} $\cC\times\cD$ 
-%     is the category whose objects
-%     are pairs $(X,Y)$, where $X\in\cC$ and $Y\in\cD$, 
-% and whose morphisms $(X,Y)\to(X',Y')$ are pairs $(f,g)$,
-% where $f\in\cC(X,X')$ and $g\in\cD(Y,Y')$.
-% Composition is defined componentwise.
-% \end{example}
-
-% Objects of a category need not be sets with some additional
-% structure, and morphisms need not be functions!
-
-% \begin{example}
-%     A group is a category $\cC$ with only one object, say $X$, 
-%     and in which all morphisms are isomorphisms. In this category, 
-%     the morphisms are the elements of the group,  the composition
-%     of morphisms is the group operation and the identity map
-%     $\id_X$ is the neutral element of the group. 
-% \end{example}
-
-% \begin{example}
-% The picture 
-% \[\begin{tikzcd}
-% 	X & Y
-% 	\arrow[from=1-1, to=1-2]
-% \end{tikzcd}\]
-% represents a category with only two objects, say $X$ and $Y$, 
-% and only one
-% non-identity morphism $X\to Y$. Here the letters $X$ and $Y$ 
-% used for
-% our objects play no role whatsoever. We could then 
-% draw the category as follows:
-% \[\begin{tikzcd}
-% 	\bullet & \bullet
-% 	\arrow[from=1-1, to=1-2]
-% \end{tikzcd}\]
-% \end{example}
-
-\section{Functors}
-
-\begin{definition}
     Let $\cC$ and $\cD$ be categories. A functor $F\colon\cC\to\cD$ 
     consists of a map 
     $\operatorname{ob}(\cC)\to\operatorname{ob}(\cD)$, $X\mapsto F(X)$, and 
@@ -200,9 +112,11 @@ isomorphisms in $\Groups$ are group isomorphisms.
 \]
 for each pair of objects $X,Y\in\cC$, such that
 $F(\id_X)=\id_{F(X)}$ for all $X$ and
-$F(g\circ f)=F(g)\circ F(f)$ whenever $g\circ f$
+\[
+F(g\circ f)=F(g)\circ F(f)
+\]
+whenever $g\circ f$
 is defined.
-\end{definition}
 
 \begin{example}
     The following are examples of \emph{forgetful functors}:
@@ -214,13 +128,7 @@ is defined.
     \end{enumerate}
 \end{example}
 
-% \begin{definition}
-%     A \emph{contravariant functor} between 
-%     the categories $\cC$ and $\cD$ is 
-%     a functor $\cC^{\op}\to\cD$. 
-% \end{definition}
 
-\begin{definition}
     Let $F,H\colon\cC\to\cD$ be functors. A \emph{natural
     isomorphism} from $F$ to $H$ is a family of isomorphisms
     $\eta_X\colon F(X)\to H(X)$, one for each $X\in\cC$,
@@ -229,9 +137,7 @@ is defined.
     H(f)\circ\eta_X=\eta_Y\circ F(f)
     $$
     for all $f\in\cC(X,Y)$. In this case we write $F\simeq H$.
-\end{definition}
 
-\begin{definition}
     Two categories $\cC$ and $\cD$ are \emph{equivalent} if
     there exist functors $F\colon\cC\to\cD$ and
     $H\colon\cD\to\cC$ such that
@@ -240,7 +146,6 @@ is defined.
     $$
     where $\id_{\cC}$ and $\id_{\cD}$ are the identity functors. 
     In this case we write $\cC\simeq\cD$.
-\end{definition}
 
 \section{Modules over a matrix algebra}
 
@@ -330,10 +235,10 @@ Let $X$ be an $M_n(K)$-module and let $V=E_{11}X$.
 By the proof of Proposition~\ref{pro:equivalence},
 $X\simeq V^{n\times 1}$. Let $B$ be a basis of $V$.
 Since $V=\bigoplus_{b\in B}Kb$ and $n$ is finite,
-$$
+\[
 V^{n\times 1}\simeq\bigoplus_{b\in B}(Kb)^{n\times 1}
-\simeq\bigoplus_{b\in B}K^{n\times 1}.
-$$
+\simeq\bigoplus_{b\in B}K^{n\times 1}.\qedhere
+\]
 \end{proof}
 
 \section{The Skolem--Noether theorem}
