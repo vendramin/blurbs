@@ -97,14 +97,13 @@ $X$ is an object of the category $\cC$.
 
     Let $\cC$ be a category. A morphism $f\in\cC(A,B)$ 
     is an \emph{isomorphism} if there exists 
-    $g\in\cC(B,A)$ such that $gf=\id_A$ and 
-    $fg=\id_B$. 
+    $g\in\cC(B,A)$ such that $g\circ f=\id_A$ and $f\circ g=\id_B$.
 
 A straightforward computation shows that 
 isomorphisms in $\Sets$ are bijections. Similarly, 
 isomorphisms in $\Groups$ are group isomorphisms. 
 
-    Let $\cC$ and $\cD$ be categories. A functor $F\colon\cC\to\cD$ 
+    Let $\cC$ and $\cD$ be categories. A \emph{functor} $F\colon\cC\to\cD$ 
     consists of a map 
     $\operatorname{ob}(\cC)\to\operatorname{ob}(\cD)$, $X\mapsto F(X)$, and 
     a map \[
@@ -184,7 +183,7 @@ The morphisms are the $A$-linear maps.
     X\to H(F(X)),\quad
     x\mapsto(E_{11}x,\dots,E_{1n}x)^T.
     $$
-    Both isomorphisms are natural.
+    Both isomorphisms are natural. Why?
 \end{proof}
 
 
