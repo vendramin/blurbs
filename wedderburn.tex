@@ -20,6 +20,12 @@ the Artin--Wedderburn theorem.
 
 \maketitle
 
+\section{Introduction}
+
+Let $D$ be a division algebra and $A=M_n(D)$. How can we recover $D$ and $n$ from the algebra $A$? Let $e=e_{11}$. Then $eAe\simeq D$ and $Ae$ is a (right) $n$-dimensional vector space over $eAe$. Moreover, left multiplication induces an isomorphism
+$A\simeq\End_{eAe}(Ae)$.
+We will prove that every finite-dimensional simple algebra arises in precisely this way.
+
 \section{Wedderburn's theorem}
 
 In this note, all algebras are associative
@@ -58,10 +64,7 @@ with the usual convention that the empty sum is equal to zero.
     \end{enumerate}
 \end{exercise}
 
-\begin{definition}
-An algebra $A$ is said to be \emph{semiprime} if $I^2\ne\{0\}$ for every
-non-zero ideal $I$ of~$A$.	
-\end{definition}
+
 
 \begin{definition}
 A non-zero left ideal $I$ of $A$ is \emph{minimal} if 
@@ -252,8 +255,10 @@ $A\simeq\End_D(K)\simeq M_r(D)$ for some $r\geq1$.
 
 \section{The Artin--Wedderburn theorem}
 
-Before going into the Artin--Wedderburn theorem, 
-we need some preliminaries. 
+\begin{definition}
+An algebra $A$ is said to be \emph{semiprime} if $I^2\ne\{0\}$ for every
+non-zero ideal $I$ of~$A$.	
+\end{definition}
 
 \begin{lemma}
     \label{lem:idempotents}
