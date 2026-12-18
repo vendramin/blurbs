@@ -147,35 +147,137 @@ We need a lemma.
     where the unions are disjoint. 
     Since $|H|=|K|$, by applying cardinality, it follows that $k=l$. To prove the theorem
     it is enough to show that each $Hy_i$ intersects every $z_jK$. 
-    
-    Note that for each $i\in\{1,\dots,k\}$ there exists $j\in\{1,\dots,k\}$ such that
-    $Hy_i\cap z_jK\ne\emptyset$. 
-    Without loss of generality, we may assume (reordering if needed) that 
-    $Hy_1\cap z_jK\ne\emptyset$ if and only if $1\leq j\leq m$, where $1\leq m\leq k$. Then
-    \[
-    Hy_1\subseteq\bigcup_{j=1}^mz_jK. 
-    \]
-    Then
-    \[
-    Hy_1K\subseteq\bigcup_{j=1}^mz_jK\subseteq \bigcup_{j=1}^kz_jK=HxK.
-    \]
-    Since $Hy_1K$ and $HxK$ are double cosets with non-empty intersection, 
-    they are equal. Thus 
-    \[
-    |HxK|=|Hy_1K|\leq \sum_{j=1}^m|z_jK|=m|K|.
-    \]
-    By Lemma~\ref{lem:Miller}, 
-    \[
-    k=\#\{z_jK:z_jK\subseteq HxK\}=(H:xKx^{-1}\cap H). 
-    \]
-    Therefore
-    \[
-    k|K|=\frac{|H||K|}{|H\cap xKx^{-1}|}=|HxK|\leq m|K|
-    \]
-    and hence $k=m$. Since $Hy_1$ was arbitrary, we may choose
-	$w_i\in Hy_i\cap z_iK$ for each $i$. Doing this for
-	each double coset gives the desired representatives.
+    Let $i,j\in\{1,\dots,k\}$. Since $y_i,z_j\in HxK$,
+it follows that $Hy_iK=HxK=Hz_jK$. In particular,
+$z_j=hy_iu$ for some $h\in H$ and $u\in K$. Thus
+\[
+hy_i=z_ju^{-1}\in Hy_i\cap z_jK.
+\]
+Hence we may choose $w_i\in Hy_i\cap z_iK$ for each
+$i$. Doing this for each double coset gives the desired
+representatives.
 \end{proof}
+
+\begin{corollary}
+Let $G$ be a finite group and $H$ and $K$ be subgroups
+of $G$ of the same index. Let $X$ be a complete set
+of representatives of the $(H,K)$-double cosets of $G$.
+For each $x\in X$, let
+\[
+m_x=|H\cap xKx^{-1}|,\qquad k_x=(H:H\cap xKx^{-1}).
+\]
+Then the number of common complete sets of representatives
+for the right cosets of $H$ and the left cosets of $K$ is
+\[
+\prod_{x\in X}k_x!m_x^{k_x}.
+\]
+\end{corollary}
+
+\begin{proof}
+Fix $x\in X$ and write
+\[
+HxK=\bigcup_{i=1}^{k_x}Hy_i
+=\bigcup_{j=1}^{k_x}z_jK,
+\]
+where the unions are disjoint.
+
+We claim that $|Hy_i\cap z_jK|=m_x$ for all $i,j$.
+Indeed, write $Hy_i=Hxv$ and $z_jK=uxK$ for some
+$u\in H$ and $v\in K$. Then
+\[
+Hy_i\cap z_jK
+=Hxv\cap uxK
+=u(Hx\cap xK)v
+=u(H\cap xKx^{-1})xv.
+\]
+Thus $|Hy_i\cap z_jK|=m_x$.
+
+To choose a common complete set of representatives
+inside $HxK$, we first choose a permutation
+$\sigma\in\Sym_{k_x}$ and then an element
+\[
+w_i\in Hy_i\cap z_{\sigma(i)}K
+\]
+for each $i\in\{1,\dots,k_x\}$. Conversely, every
+common complete set of representatives inside $HxK$
+determines a unique such permutation and a unique
+choice of the elements $w_i$. Thus there are
+$k_x!m_x^{k_x}$ possibilities.
+Since the choices in distinct double cosets are
+independent, the result follows.
+\end{proof}
+
+\begin{example}
+Let $G=\Sym_3$ and $H=K=\langle(12)\rangle$.
+There are two double cosets:
+\[
+H=\{\id,(12)\},\qquad
+H(13)H=\{(13),(23),(123),(132)\}.
+\]
+Thus we may take $X=\{\id,(13)\}$. Since
+\[
+H\cap (13)H(13)^{-1}
+=\langle(12)\rangle\cap\langle(23)\rangle
+=\{\id\},
+\]
+we obtain
+\[
+m_1=2,\quad k_1=1,\quad m_{(13)}=1,\quad k_{(13)}=2.
+\]
+Hence the number of common complete sets of
+representatives is
+\[
+1!\cdot 2^1\cdot 2!\cdot 1^2=4.
+\]
+In fact, these sets are
+\[
+\begin{aligned}
+&\{\id,(13),(23)\}, &&\{(12),(13),(23)\},
+&&\{\id,(123),(132)\}, &&\{(12),(123),(132)\}.
+\end{aligned}
+\]
+\end{example}
+
+Since there are $2^3=8$ complete sets of representatives
+for the right cosets of $H$, exactly half of them are also
+complete sets of representatives for the left cosets of $H$.
+
+\begin{exercise}
+Let $H$ be a subgroup of a finite group $G$.
+Prove that $H$ is normal in $G$ if and only if every
+complete set of representatives for the right cosets
+of $H$ is also a complete set of representatives for
+the left cosets of $H$.
+\end{exercise}
+
+%     Note that for each $i\in\{1,\dots,k\}$ there exists $j\in\{1,\dots,k\}$ such that
+%     $Hy_i\cap z_jK\ne\emptyset$. 
+%     Without loss of generality, we may assume (reordering if needed) that 
+%     $Hy_1\cap z_jK\ne\emptyset$ if and only if $1\leq j\leq m$, where $1\leq m\leq k$. Then
+%     \[
+%     Hy_1\subseteq\bigcup_{j=1}^mz_jK. 
+%     \]
+%     Then
+%     \[
+%     Hy_1K\subseteq\bigcup_{j=1}^mz_jK\subseteq \bigcup_{j=1}^kz_jK=HxK.
+%     \]
+%     Since $Hy_1K$ and $HxK$ are double cosets with non-empty intersection, 
+%     they are equal. Thus 
+%     \[
+%     |HxK|=|Hy_1K|\leq \sum_{j=1}^m|z_jK|=m|K|.
+%     \]
+%     By Lemma~\ref{lem:Miller}, 
+%     \[
+%     k=\#\{z_jK:z_jK\subseteq HxK\}=(H:xKx^{-1}\cap H). 
+%     \]
+%     Therefore
+%     \[
+%     k|K|=\frac{|H||K|}{|H\cap xKx^{-1}|}=|HxK|\leq m|K|
+%     \]
+%     and hence $k=m$. Since $Hy_1$ was arbitrary, we may choose
+% 	$w_i\in Hy_i\cap z_iK$ for each $i$. Doing this for
+% 	each double coset gives the desired representatives.
+% \end{proof}
 
 \begin{exercise}[Miller]
 \label{xca:Hall:cosets}
