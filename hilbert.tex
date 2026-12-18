@@ -15,7 +15,7 @@ Please send comments and corrections to
 
 \begin{abstract}
     We present an elementary proof of Hilbert's weak
-    Nullstellensatz using fields of fractions and
+    Nullstellensatz using %fields of fractions and
     a dimension argument from linear algebra. The proof is based on 
     Artin's algebra book~\cite{MR1129886}.
 \end{abstract}
@@ -43,6 +43,7 @@ to this question. A nice feature of the proof we present
 here is that it uses a little linear algebra and the fact
 that $\C$ is uncountable.
 
+\iffalse
 \section{Fields of quotients}
 
 Readers familiar with fields of fractions can go
@@ -198,7 +199,7 @@ for all $r\in R$ and $s\in S$.
     ring homomorphism $\overline{f}\colon F(R)\to E$ such that 
     $\overline{f}|_{R}=f$. 
 \end{exercise}
-
+\fi
 \section{Hilbert's weak Nullstellensatz}
 
 % lecture 22
@@ -272,35 +273,35 @@ $E$ is a complex vector space.
     $V=\cup_{n\geq1}V_n$. 
 \end{proof}
 
-Let $\C(X)$ be the field of fractions of $\C[X]$. 
+%Let $\C(X)$ be the field of fractions of $\C[X]$. 
 
-\begin{lemma}
-    $\C(X)$ is a complex vector space 
-    and $\{(X-\alpha)^{-1}:\alpha\in\C\}$ is an independent set. 
-\end{lemma}
+% \begin{lemma}
+%     $\C(X)$ is a complex vector space 
+%     and $\{(X-\alpha)^{-1}:\alpha\in\C\}$ is an independent set. 
+% \end{lemma}
 
-\begin{proof}
-    If $\sum_{j=1}^k\lambda_j(X-\alpha_j)^{-1}=0$ with
-    all the elements $\alpha_1,\dots,\alpha_k\in\C$ different 
-    and  
-    $\lambda_1,\dots,\lambda_k\in\C$ then 
-    \begin{multline*}
-        0 = \lambda_1(X-\alpha_2)\cdots(X-\alpha_k)
-        +\lambda_2(X-\alpha_1)(X-\alpha_3)\cdots(X-\alpha_k)+\cdots
-        \\\cdots+\lambda_k(X-\alpha_1)\cdots(X-\alpha_{k-1}).
-    \end{multline*}
-    If $X=\alpha_1$, then 
-    $\lambda_1(\alpha_1-\alpha_2)\cdots(\alpha_1-\alpha_k)=0$. Since $\alpha_i\ne\alpha_j$ for all $i\ne j$, 
-    it follows that 
-    $(\alpha_1-\alpha_2)\cdots(\alpha_1-\alpha_k)\ne0$. Thus 
-    $\lambda_1=0$. Similarly, 
-    if $X=\alpha_i$, then $\lambda_i=0$. Hence
-    the set 
-    \[
-    \left\{\frac{1}{X-\alpha}:\alpha\in\C\right\}
-    \]
-    is independent. 
-\end{proof}
+% \begin{proof}
+%     If $\sum_{j=1}^k\lambda_j(X-\alpha_j)^{-1}=0$ with
+%     all the elements $\alpha_1,\dots,\alpha_k\in\C$ different 
+%     and  
+%     $\lambda_1,\dots,\lambda_k\in\C$ then 
+%     \begin{multline*}
+%         0 = \lambda_1(X-\alpha_2)\cdots(X-\alpha_k)
+%         +\lambda_2(X-\alpha_1)(X-\alpha_3)\cdots(X-\alpha_k)+\cdots
+%         \\\cdots+\lambda_k(X-\alpha_1)\cdots(X-\alpha_{k-1}).
+%     \end{multline*}
+%     If $X=\alpha_1$, then 
+%     $\lambda_1(\alpha_1-\alpha_2)\cdots(\alpha_1-\alpha_k)=0$. Since $\alpha_i\ne\alpha_j$ for all $i\ne j$, 
+%     it follows that 
+%     $(\alpha_1-\alpha_2)\cdots(\alpha_1-\alpha_k)\ne0$. Thus 
+%     $\lambda_1=0$. Similarly, 
+%     if $X=\alpha_i$, then $\lambda_i=0$. Hence
+%     the set 
+%     \[
+%     \left\{\frac{1}{X-\alpha}:\alpha\in\C\right\}
+%     \]
+%     is independent. 
+% \end{proof}
 
 \begin{exercise}
 \label{xca:C[X]maximal_ideals}
@@ -332,34 +333,57 @@ We are ready to prove Hilbert's theorem.
         $\ker f_i\ne\{0\}$. 
     \end{claim}
 
-    If not, $f_i\colon \C[X_i]\to E$ is an injective ring
-    homomorphism. By Exercise \ref{xca:exists_f_fields}, there exists
-    a unique injective ring homomorphism 
-    $\overline{f}_i\colon\C(X_i)\to E$ such that 
-    $\overline{f}_i|_{\C[X_i]}=f_i$. Since $\overline{f}_i$ fixes $\C$ pointwise,
-    it is a $\C$-linear map. Thus $E$ contains a 
-    field isomorphic to $\C(X_i)$. 
+    % If not, $f_i\colon \C[X_i]\to E$ is an injective ring
+    % homomorphism. By Exercise \ref{xca:exists_f_fields}, there exists
+    % a unique injective ring homomorphism 
+    % $\overline{f}_i\colon\C(X_i)\to E$ such that 
+    % $\overline{f}_i|_{\C[X_i]}=f_i$. Since $\overline{f}_i$ fixes $\C$ pointwise,
+    % it is a $\C$-linear map. Thus $E$ contains a 
+    % field isomorphic to $\C(X_i)$. 
 
-    \bigskip
-    Note that $\C(X_i)$ and $E$ are complex vector spaces. 
-    Since $E$ is spanned by a countable set,
-    every independent subset of $E$ is finite or countably infinite. 
-    But $\C(X_i)$ contains an uncountable independent subset:
-    \[
-        \left\{\frac{1}{X_i-\alpha}:\alpha\in\C\right\}.
-    \]
-    The image of this set under $\overline{f}_i$ is an
-    uncountable independent subset of $E$, a contradiction.
+    If not, $f_i$ is injective. Let $t=\pi(X_i)$. For every
+$\alpha\in\C$, $t-\alpha=f_i(X_i-\alpha)\ne0$, so $t-\alpha$
+is invertible in the field $E$. We claim that the set
+\[
+\left\{(t-\alpha)^{-1}:\alpha\in\C\right\}\subseteq E
+\]
+is linearly independent. Suppose that
+$\sum_{j=1}^k\lambda_j(t-\alpha_j)^{-1}=0$, where
+$\alpha_1,\dots,\alpha_k\in\C$ are pairwise distinct and
+$\lambda_1,\dots,\lambda_k\in\C$. Multiplying by
+$(t-\alpha_1)\cdots(t-\alpha_k)$ we obtain $f_i(g)=0$, where
+\[
+g=\sum_{j=1}^k\lambda_j\prod_{l\ne j}(X_i-\alpha_l)\in\C[X_i].
+\]
+Since $f_i$ is injective, $g=0$. Evaluating $g$ at $\alpha_j$
+gives $\lambda_j\prod_{l\ne j}(\alpha_j-\alpha_l)=0$, so
+$\lambda_j=0$. Thus $E$ has an uncountable independent subset.
+This contradicts the previous lemmas, as $E$ is spanned by a
+countable set.
 
-    Conversely, if $a=(a_1,\dots,a_n)\in\C^n$, let $s_a\colon\C[X_1,\dots,X_n]\to\C$ 
-    be the evaluation homomorphism, that is $s_a(X_i)=a_i$ for all $i\in\{1,\dots,n\}$. 
+    % \bigskip
+    % Note that $\C(X_i)$ and $E$ are complex vector spaces. 
+    % Since $E$ is spanned by a countable set,
+    % every independent subset of $E$ is finite or countably infinite. 
+    % But $\C(X_i)$ contains an uncountable independent subset:
+    % \[
+    %     \left\{\frac{1}{X_i-\alpha}:\alpha\in\C\right\}.
+    % \]
+    % The image of this set under $\overline{f}_i$ is an
+    % uncountable independent subset of $E$, a contradiction.
+
+    If $a=(a_1,\dots,a_n)\in\C^n$, let $s_a\colon\C[X_1,\dots,X_n]\to\C$ 
+    be the evaluation homomorphism, that is $s_a(X_i)=a_i$ for all $i\in\{1,\dots,n\}$. If $a\ne b$, say $a_i\ne b_i$, then $X_i-a_i\in\ker s_a$
+    but $X_i-a_i\notin\ker s_b$.
     Since $s_a$ is surjective, 
     \[ 
     \C[X_1,\dots,X_n]/\ker s_a\simeq\C
     \]
     is a field. Thus $\ker s_a$ 
     is a maximal ideal of $\C[X_1,\dots,X_n]$. It is an exercise to show that 
-    $\ker s_a=(X_1-a_1,\dots,X_n-a_n)$. Going back to our maximal ideal $M$, 
+    $\ker s_a=(X_1-a_1,\dots,X_n-a_n)$. 
+    
+    Going back to our maximal ideal $M$, 
     $\ker f_i=(X_i-a_i)$ for a unique $a_i\in\C$.
     Thus $\ker s_a\subseteq M$, where $a=(a_1,\dots,a_n)$.
     Since $\ker s_a$ is maximal, $\ker s_a=M$.
