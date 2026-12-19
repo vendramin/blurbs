@@ -33,6 +33,7 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [lagrange.pdf](https://github.com/vendramin/blurbs/blob/main/lagrange.pdf) | Lagrange's four-square theorem |
 | [landau.pdf](https://github.com/vendramin/blurbs/blob/main/landau.pdf) | Landau's theorem on conjugacy classes |
 | [left.pdf](https://github.com/vendramin/blurbs/blob/main/left.pdf) | Left-orderable groups |
+| [mckay.pdf](https://github.com/vendramin/blurbs/blob/main/mckay.pdf) | From Cauchy's theorem to quadratic reciprocity |
 | [modules.pdf](https://github.com/vendramin/blurbs/blob/main/modules.pdf) | Modules over a matrix algebra |
 | [nilpotent.pdf](https://github.com/vendramin/blurbs/blob/main/nilpotent.pdf) | Wedderburn's theorem on nilpotent algebras |
 | [passman.pdf](https://github.com/vendramin/blurbs/blob/main/passman.pdf) | Passman's and Connell's theorems on group algebras | 
