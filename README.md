@@ -49,6 +49,48 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [wedderburn.pdf](https://github.com/vendramin/blurbs/blob/main/wedderburn.pdf) | A short proof of Wedderburn's theorem |
 | [zipper.pdf](https://github.com/vendramin/blurbs/blob/main/zipper.pdf) | Subnormality and Wielandt's zipper theorem |
 
+## The collection
+
+`make book` collects the notes into `book/blurbs.pdf`. 
+
+#### Options:
+
+```
+make book TITLE="Short notes on algebra"   # another title (default: Blurbs)
+make book INDEX=1                          # add an index by subject at the end
+make book EXCLUDE="convex mckay"           # leave out these notes
+make book SUBJECT="math.GR math.RA"        # only the notes of these subjects
+```
+Options can be combined, e.g. `make book SUBJECT=math.GR EXCLUDE=convex INDEX=1
+TITLE="Blurbs on groups"`. `SUBJECT` takes subjects of `TAGS` (see below; `GR` is
+short for `math.GR`), and a note in any of them goes into the book; by default
+the book has all notes. `EXCLUDE` always wins: an excluded note is left out
+whatever its subjects. Names in both can be separated by spaces or commas. The
+notes left are numbered 1,2,3,... in the order of the table.
+
+#### Index by subject
+
+With `INDEX=1`, the book ends with the notes grouped by subject, taken from the
+file `TAGS`. 
+```
+math.GR:
+burnside
+hall
+
+math.RA:
+wedderburn
+```
+Subjects are [arXiv math classes](https://arxiv.org/archive/math) 
+and appear with their arXiv names, e.g. "Group
+Theory (math.GR)". 
+For a subject of your own, give its name after the colon, e.g. `orderable:
+Orderable groups`.
+Subjects appear in the order of TAGS; subjects without notes
+are left out. 
+The index only lists the notes in the book, under all their subjects, so in a
+book made with `SUBJECT=math.GR` a note cross-listed in math.RA also appears
+under Rings and Algebras. 
+
 ## License
 
 The notes (`.tex` and `.pdf` files) are licensed under a

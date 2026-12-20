@@ -14,16 +14,52 @@ of the notes' headers. The running numbers start at 1 on the first page of
 the first note; the title page and the contents are numbered i, ii, ...
 The same numbers are used in the contents and as PDF page labels.
 
+Index by subject (optional, with -i): at the end of the book, the notes
+grouped by subject, as listed in the file TAGS. Each subject starts with a
+line "code:", followed by the names of its notes, one per line, without
+extension. A note may appear under several subjects. Blank lines and lines
+starting with # are ignored. Example:
+
+    math.GR:
+    burnside
+    hall
+
+    math.RA:
+    wedderburn
+
+Codes of arXiv math classes (math.GR, math.RA, ...) are shown with their
+arXiv names, e.g. "Group Theory (math.GR)". For a subject of your own, give
+its name after the colon, e.g. "orderable: Orderable groups"; this also
+overrides the arXiv name. Subjects appear in the order of TAGS, and the
+notes of a subject in the order of the book. Subjects without notes are
+left out.
+
+Choosing the notes: by default the book has every note of the README table.
+With -s, only the notes of the given subjects of TAGS (a note in any of
+them is included); with -x, the given notes are left out, whatever the
+subjects. The notes left are numbered 1, 2, 3, ... in the order of the
+table, and the index by subject only lists them (under all their subjects
+in TAGS, so cross-listed notes still show up under their other subjects).
+
 Usage (from the repository root, after the notes are built):
     make book
     make book TITLE="Short notes on algebra"
+    make book INDEX=1
+    make book EXCLUDE="convex mckay"
+    make book SUBJECT="math.GR math.RA"
 or
-    python3 make_book.py [-t TITLE]
+    python3 make_book.py [-t TITLE] [-i] [-x NOTES] [-s SUBJECTS]
     latexmk -pdf -outdir=book book/blurbs.tex
 
 Options:
-    -t, --title TITLE   Title of the collection (default: Blurbs).
-                        It may contain LaTeX, e.g. -t 'Notes on \\(p\\)-groups'.
+    -t, --title TITLE     Title of the collection (default: Blurbs).
+                          It may contain LaTeX, e.g. -t 'Notes on \\(p\\)-groups'.
+    -i, --index           Add the index by subject, from the file TAGS.
+    -x, --exclude NOTES   Leave out these notes (names separated by spaces
+                          or commas, without extension).
+    -s, --subject CODES   Only the notes of these subjects of TAGS (codes
+                          separated by spaces or commas; GR is short for
+                          math.GR). Default: all notes.
 """
 import argparse
 import os
@@ -32,14 +68,53 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(ROOT, "book")
+TAGS_FILE = os.path.join(ROOT, "TAGS")
 ROW = re.compile(r"^\|\s*\[([\w-]+)\.pdf\]\([^)]*\)\s*\|\s*(.+?)\s*\|\s*$")
+SUBJECT = re.compile(r"^(\S+?)\s*:\s*(.*)$")
+
+# arXiv subject classes in mathematics: https://arxiv.org/archive/math
+ARXIV_MATH = {
+    "math.AC": "Commutative Algebra",
+    "math.AG": "Algebraic Geometry",
+    "math.AP": "Analysis of PDEs",
+    "math.AT": "Algebraic Topology",
+    "math.CA": "Classical Analysis and ODEs",
+    "math.CO": "Combinatorics",
+    "math.CT": "Category Theory",
+    "math.CV": "Complex Variables",
+    "math.DG": "Differential Geometry",
+    "math.DS": "Dynamical Systems",
+    "math.FA": "Functional Analysis",
+    "math.GM": "General Mathematics",
+    "math.GN": "General Topology",
+    "math.GR": "Group Theory",
+    "math.GT": "Geometric Topology",
+    "math.HO": "History and Overview",
+    "math.IT": "Information Theory",
+    "math.KT": "K-Theory and Homology",
+    "math.LO": "Logic",
+    "math.MG": "Metric Geometry",
+    "math.MP": "Mathematical Physics",
+    "math.NA": "Numerical Analysis",
+    "math.NT": "Number Theory",
+    "math.OA": "Operator Algebras",
+    "math.OC": "Optimization and Control",
+    "math.PR": "Probability",
+    "math.QA": "Quantum Algebra",
+    "math.RA": "Rings and Algebras",
+    "math.RT": "Representation Theory",
+    "math.SG": "Symplectic Geometry",
+    "math.SP": "Spectral Theory",
+    "math.ST": "Statistics Theory",
+}
 
 PREAMBLE = r"""\documentclass[12pt]{amsproc}
 \usepackage{mynotes}
 \usepackage{pdfpages}
 
-\pdfstringdefDisableCommands{\def\({}\def\){}\def\blurbnumber#1{#1. }}
-\hypersetup{linktoc=all,bookmarksnumbered,
+\pdfstringdefDisableCommands{\def\({}\def\){}\def\blurbnumber#1{#1. }%
+  \def\blurbnonumber{}}
+\hypersetup{linktoc=all,bookmarksnumbered,bookmarksdepth=2,
   pdftitle={@TITLE@},pdfauthor={Leandro Vendramin}}
 
 % One contents line per note: number, title, dotted leader, page.
@@ -55,6 +130,8 @@ PREAMBLE = r"""\documentclass[12pt]{amsproc}
    \leaders\hbox{$\m@th\mkern\@dotsep mu\hbox{.}\mkern\@dotsep mu$}\hfill
    \nobreak\hb@xt@\@pnumwidth{\hfil\footnotesize#2}\par}}
 \newcommand*\blurbnumber[1]{\hb@xt@2em{#1.\hfil}}
+% Same indentation, no number (for the index line in the contents).
+\newcommand*\blurbnonumber{\hb@xt@2em{\hfil}}
 % Pages of the notes, as in collected papers: each note keeps its own page
 % numbers, and the running page number of the collection goes in the top
 % right corner of the paper, above and to the right of the notes'
@@ -83,11 +160,32 @@ PREAMBLE = r"""\documentclass[12pt]{amsproc}
     \includepdf[pages=2-,picturecommand={\globalpagenumber},
       pagecommand={\thispagestyle{empty}}]{#3.pdf}%
   \fi}
-% Contents heading in the same green as the section titles of the notes.
-\renewcommand\contentsnamefont{\color{green!30!black}\normalfont\bfseries}
+% Contents heading in the same teal as the section titles of the notes.
+\renewcommand\contentsnamefont{\color{mnTeal}\normalfont\bfseries}
 \renewcommand\tableofcontents{%
   \pdfbookmark[1]{\contentsname}{contents}%
   \@starttoc{toc}\contentsname}
+% Index by subject: a heading like the contents heading, one block per
+% subject, and contents-like lines that link to the notes.
+\newcommand\subjectindexname{Index by subject}
+\newenvironment{subjectindex}{%
+  \clearpage\phantomsection
+  \addtocontents{toc}{\protect\addvspace{.5\linespacing}}%
+  \addcontentsline{toc}{blurb}{\protect\blurbnonumber\subjectindexname}%
+  \par\removelastskip\vskip\z@skip
+  \@startsection{}\@M\z@{\linespacing\@plus\linespacing}%
+    {.5\linespacing}{\centering\contentsnamefont}{\subjectindexname}}{}
+% \blurbsubject{name}{code}: heading of a subject, with a bookmark.
+\newcommand\blurbsubject[2]{%
+  \par\addvspace{.9\linespacing\@plus.3\linespacing}%
+  \pdfbookmark[2]{#1 (#2)}{subject:#2}%
+  {\noindent\normalfont\bfseries\color{mnTeal}#1%
+   \enspace{\mdseries\small\color{mnMuted}(#2)}\par}%
+  \nobreak\vskip.3\linespacing}
+% \subjectentry{number}{title}{file}: a line of the index.
+\newcommand\subjectentry[3]{%
+  \l@blurb{\hyperref[note:#3]{\blurbnumber{#1}#2}}{\pageref{note:#3}}%
+  \penalty100 }
 \makeatother
 
 \renewcommand{\course}{@TITLE@}
@@ -111,11 +209,95 @@ PREAMBLE = r"""\documentclass[12pt]{amsproc}
 """
 
 
+def to_latex(title):
+    """README titles use $...$ for maths; write it as \\(...\\)."""
+    return re.sub(r"\$([^$]*)\$", r"\\(\1\\)", title)
+
+
+def read_tags(path, notes):
+    """Read TAGS: a list of (code, name, [notes]) in the order of the file.
+
+    Stops with an error for a malformed line or an unknown code without a
+    name; warns about notes that are not in the README table.
+    """
+    if not os.path.exists(path):
+        sys.exit("No TAGS file: the index by subject and the choice of subjects need one (see make_book.py).")
+    subjects = {}  # code -> [name, [notes]], in the order of the file
+    current = None  # code of the subject being read; "" after a bad code
+    errors, unknown = [], []
+    with open(path, encoding="utf-8") as f:
+        for lineno, line in enumerate(f, 1):
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            m = SUBJECT.match(line)
+            if m:
+                code, name = m.group(1), m.group(2).strip()
+                if not name and code not in ARXIV_MATH:
+                    errors.append(f"TAGS line {lineno}: unknown arXiv class '{code}' "
+                                  f"(for a subject of your own write '{code}: Name')")
+                    current = ""
+                    continue
+                if code not in subjects:
+                    subjects[code] = [name or ARXIV_MATH[code], []]
+                elif name:
+                    subjects[code][0] = name
+                current = code
+                continue
+            if current is None:
+                errors.append(f"TAGS line {lineno}: '{line}' comes before any subject")
+                current = ""  # report this once, not for every following line
+                continue
+            if current == "":
+                continue
+            note = re.sub(r"\.(tex|pdf)$", "", line)
+            if note not in notes:
+                unknown.append(f"{note} (TAGS line {lineno})")
+            elif note not in subjects[current][1]:
+                subjects[current][1].append(note)
+    if errors:
+        sys.exit("\n".join(errors))
+    if unknown:
+        print("Note: in TAGS but not in the README table, so left out of the index:",
+              ", ".join(unknown))
+    return [(code, name, ns) for code, (name, ns) in subjects.items()]
+
+
+def index_body(subjects, entries):
+    """LaTeX for the index by subject, for the notes in the book; empty if
+    no subject has any of them."""
+    number = {name: i for i, (name, _) in enumerate(entries, 1)}
+    title = dict(entries)
+    out = []
+    for code, name, notes in subjects:
+        notes = sorted((n for n in notes if n in number), key=number.get)
+        if not notes:
+            continue
+        out.append(f"\\blurbsubject{{{name}}}{{{code}}}")
+        for note in notes:
+            out.append(f"\\subjectentry{{{number[note]}}}{{{to_latex(title[note])}}}{{{note}}}")
+    if not out:
+        return []
+    return ["", "\\begin{subjectindex}"] + out + ["\\end{subjectindex}"]
+
+
+def split_names(values):
+    """Names given as -x/-s values, separated by spaces or commas."""
+    return [v for value in values for v in re.split(r"[\s,]+", value) if v]
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Collect all blurbs into a single PDF (book/blurbs.tex).")
     parser.add_argument("-t", "--title", default="Blurbs",
                         help="title of the collection (default: %(default)s)")
+    parser.add_argument("-i", "--index", action="store_true",
+                        help="add an index by subject at the end, from the file TAGS")
+    parser.add_argument("-x", "--exclude", action="append", default=[], metavar="NOTES",
+                        help="leave out these notes (separated by spaces or commas)")
+    parser.add_argument("-s", "--subject", action="append", default=[], metavar="CODES",
+                        help="only the notes of these subjects of TAGS "
+                             "(separated by spaces or commas; default: all notes)")
     args = parser.parse_args()
 
     entries = []
@@ -126,12 +308,9 @@ def main():
                 entries.append((m.group(1), m.group(2)))
     if not entries:
         sys.exit("No notes found in the README table.")
+    table = {n for n, _ in entries}
 
-    missing = [n for n, _ in entries if not os.path.exists(os.path.join(ROOT, n + ".pdf"))]
-    if missing:
-        sys.exit("Missing PDFs (run make first): " + ", ".join(missing))
-
-    listed = {n for n, _ in entries} | {"template"}
+    listed = table | {"template"}
     unlisted = []
     for f in sorted(os.listdir(ROOT)):
         if f.endswith(".tex") and f[:-4] not in listed:
@@ -141,15 +320,61 @@ def main():
     if unlisted:
         print("Note: not in the README table, so left out:", ", ".join(unlisted))
 
-    body = []
-    for i, (name, title) in enumerate(entries, 1):
-        tex = re.sub(r"\$([^$]*)\$", r"\\(\1\\)", title)
-        body.append(f"\\blurb{{{i}}}{{{tex}}}{{{name}}}")
+    subjects = read_tags(TAGS_FILE, table) if args.index or args.subject else []
+
+    # Only the notes of the chosen subjects (a note in any of them).
+    chosen = []
+    if args.subject:
+        codes = [code for code, _, _ in subjects]
+        bad = []
+        for code in split_names(args.subject):
+            if code not in codes and "math." + code in codes:
+                code = "math." + code
+            if code not in codes:
+                bad.append(code)
+            elif code not in chosen:
+                chosen.append(code)
+        if bad:
+            sys.exit("Not a subject of TAGS: " + ", ".join(bad))
+        keep = {n for code, _, notes in subjects if code in chosen for n in notes}
+        entries = [e for e in entries if e[0] in keep]
+
+    # Leave out the excluded notes, whatever the subjects.
+    exclude = [re.sub(r"\.(tex|pdf)$", "", n) for n in split_names(args.exclude)]
+    typos = [n for n in exclude if n not in table]
+    if typos:
+        print("Note: not in the README table, so nothing to exclude:", ", ".join(typos))
+    entries = [e for e in entries if e[0] not in exclude]
+    if not entries:
+        sys.exit("No notes left for the book.")
+
+    missing = [n for n, _ in entries if not os.path.exists(os.path.join(ROOT, n + ".pdf"))]
+    if missing:
+        sys.exit("Missing PDFs (run make first): " + ", ".join(missing))
+
+    body = [f"\\blurb{{{i}}}{{{to_latex(title)}}}{{{name}}}"
+            for i, (name, title) in enumerate(entries, 1)]
+
+    index = []
+    if args.index:
+        index = index_body(subjects, entries)
+        if not index:
+            print("Note: no subject in TAGS has notes in the book, so no index by subject.")
+    body += index
 
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "blurbs.tex"), "w", encoding="utf-8") as f:
         f.write(PREAMBLE.replace("@TITLE@", args.title) + "\n".join(body) + "\n\\end{document}\n")
-    print(f"Wrote book/blurbs.tex with {len(entries)} notes.")
+    n_subjects = sum(1 for line in index if line.startswith("\\blurbsubject{"))
+    details = []
+    if chosen:
+        details.append("subjects " + ", ".join(chosen))
+    excluded = [n for n in exclude if n in table]
+    if excluded:
+        details.append("excluded " + ", ".join(excluded))
+    details = f" ({'; '.join(details)})" if details else ""
+    extra = f" and an index of {n_subjects} subjects" if n_subjects else ""
+    print(f"Wrote book/blurbs.tex with {len(entries)} notes{details}{extra}.")
 
 
 if __name__ == "__main__":

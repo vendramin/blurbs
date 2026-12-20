@@ -1,0 +1,73 @@
+# Subjects for the index by subject at the end of the book (make book INDEX=1).
+# A line "code:" starts a subject; below it go the names of its notes, one
+# per line, without extension. A note may appear under several subjects.
+# arXiv math classes (math.GR, math.RA, ...) get their arXiv names; for a
+# subject of your own, write its name after the colon, e.g.
+#     orderable: Orderable groups
+# Subjects appear in this order; subjects without notes are left out.
+
+math.AC:
+akizuki
+hilbert
+schur
+
+math.CO:
+fourier
+scorza
+
+math.FA:
+rickart
+
+math.GR:
+baumslag_wiegold
+berkovich
+biorderable
+burnside
+chermak_delgado
+conjugacy
+cyclic
+diffuse
+fitting
+gardam
+hall
+horosevskii
+isaacs
+ito
+kolchin
+landau
+left
+mckay
+schur_zassenhaus
+scorza
+transfer
+up
+wall
+zipper
+
+math.MG:
+
+math.NT:
+convex
+cyclic
+hurwitz
+lagrange
+mckay
+
+math.QA:
+
+math.RA:
+andrunakievic_rjabuhin
+dedekind
+frobenius
+gardam
+hurwitz
+jacobson
+modules
+nilpotent
+passman
+rickart
+skolem_noether
+wedderburn
+
+math.RT:
+fourier

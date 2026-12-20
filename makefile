@@ -2,6 +2,10 @@
 # make hilbert         Build hilbert.pdf (make hilbert.pdf works too)
 # make clean           Remove temporary files, keeping the PDFs
 # make book            Build book/blurbs.pdf: all notes in one PDF with contents
+# make book TITLE="..." Same, with another title (default: Blurbs)
+# make book INDEX=1    Same, with an index by subject at the end (from TAGS)
+# make book EXCLUDE="convex mckay"     Same, without these notes
+# make book SUBJECT="math.GR math.RA"  Same, only the notes of these subjects
 # make distclean       Also remove the PDFs of the notes
 
 # Skip shared inputs (e.g. mystuff.tex) and filenames containing spaces.
@@ -26,7 +30,8 @@ $(foreach src,$(SOURCES),$(eval $(src:.tex=.pdf): $(call xrdeps,$(src))))
 
 # All notes in one PDF (book/blurbs.pdf), in the order of the README table.
 book: $(PDFS)
-	python3 make_book.py
+	python3 make_book.py $(if $(TITLE),-t "$(TITLE)") $(if $(filter-out 0 no,$(INDEX)),-i) \
+	  $(if $(EXCLUDE),-x "$(EXCLUDE)") $(if $(SUBJECT),-s "$(SUBJECT)")
 	latexmk -pdf -outdir=book -interaction=nonstopmode -halt-on-error book/blurbs.tex
 
 clean:
