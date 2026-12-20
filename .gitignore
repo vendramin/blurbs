@@ -1,0 +1,30 @@
+# Latex temporary files
+*.aux
+*.log
+*.out
+*.toc
+*.lec
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.xdv
+*.idx
+*.ilg
+*.ind
+
+# The book
+/book/
+
+# Python
+__pycache__/
+
+# Others
+template.pdf
+.DS_Store
+*~
+*.swp

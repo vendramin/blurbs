@@ -1,5 +1,6 @@
 # make                 Build all notes
 # make hilbert         Build hilbert.pdf (make hilbert.pdf works too)
+# make template        Build template.pdf (make and make book skip it)
 # make clean           Remove temporary files, keeping the PDFs
 # make book            Build book/blurbs.pdf: all notes in one PDF with contents
 # make book TITLE="..." Same, with another title (default: Blurbs)
@@ -13,9 +14,13 @@ SOURCES := $(shell grep -ls '^[[:space:]]*\\documentclass' *.tex | grep -v '[[:s
 NOTES   := $(SOURCES:.tex=)
 PDFS    := $(SOURCES:.tex=.pdf)
 
+# Files that make and make book skip; make <name> still builds them.
+SKIP    := template
+BUILD   := $(filter-out $(SKIP:=.pdf),$(PDFS))
+
 # Let latexmk track changes to the notes, style files and bibliography.
 .PHONY: all book clean distclean $(NOTES) $(PDFS)
-all: $(PDFS)
+all: $(BUILD)
 
 ifneq ($(SOURCES),)
 $(NOTES): %: %.pdf
@@ -29,7 +34,7 @@ xrdeps = $(shell sed -nE 's/^[[:space:]]*\\externaldocument[^{}%]*\{([^}]+)\}.*/
 $(foreach src,$(SOURCES),$(eval $(src:.tex=.pdf): $(call xrdeps,$(src))))
 
 # All notes in one PDF (book/blurbs.pdf), in the order of the README table.
-book: $(PDFS)
+book: $(BUILD)
 	python3 make_book.py $(if $(TITLE),-t "$(TITLE)") $(if $(filter-out 0 no,$(INDEX)),-i) \
 	  $(if $(EXCLUDE),-x "$(EXCLUDE)") $(if $(SUBJECT),-s "$(SUBJECT)")
 	latexmk -pdf -outdir=book -interaction=nonstopmode -halt-on-error book/blurbs.tex
