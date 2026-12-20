@@ -1,6 +1,8 @@
 # make                 Build all notes
 # make hilbert         Build hilbert.pdf (make hilbert.pdf works too)
 # make template        Build template.pdf (make and make book skip it)
+# make SOLUTIONS=1     Also build NAME-solutions.pdf for each note with solutions
+# make wall SOLUTIONS=1  Same, for one note (make wall-solutions.pdf works too)
 # make clean           Remove temporary files, keeping the PDFs
 # make book            Build book/blurbs.pdf: all notes in one PDF with contents
 # make book TITLE="..." Same, with another title (default: Blurbs)
@@ -18,15 +20,32 @@ PDFS    := $(SOURCES:.tex=.pdf)
 SKIP    := template
 BUILD   := $(filter-out $(SKIP:=.pdf),$(PDFS))
 
+# Notes with solutions: \begin{sol} at the start of a line (commented-out
+# solutions do not count). NAME-solutions.pdf is the whole note with its
+# solutions; the usual NAME.pdf leaves them out.
+SOLSUFFIX := -solutions
+SOLNOTES  := $(shell grep -ls '^[[:space:]]*\\begin{sol}' $(SOURCES))
+SOLPDFS   := $(SOLNOTES:.tex=$(SOLSUFFIX).pdf)
+WANTSOLS  := $(filter-out 0 no,$(SOLUTIONS))
+
 # Let latexmk track changes to the notes, style files and bibliography.
-.PHONY: all book clean distclean $(NOTES) $(PDFS)
-all: $(BUILD)
+.PHONY: all book clean distclean $(NOTES) $(PDFS) $(SOLPDFS)
+all: $(BUILD) $(if $(WANTSOLS),$(SOLPDFS))
 
 ifneq ($(SOURCES),)
 $(NOTES): %: %.pdf
 
 $(PDFS): %.pdf: %.tex
 	latexmk -pdf -synctex=1 -interaction=nonstopmode -halt-on-error -file-line-error "$<"
+
+# The edition with solutions: same source, its own job name (so its .aux
+# does not replace the one other notes read), with the [solutions] option.
+$(SOLPDFS): %$(SOLSUFFIX).pdf: %.pdf
+	latexmk -pdf -synctex=1 -interaction=nonstopmode -halt-on-error -file-line-error \
+	  -jobname="$*$(SOLSUFFIX)" -usepretex='\PassOptionsToPackage{solutions}{mynotes}' "$*.tex"
+ifneq ($(WANTSOLS),)
+$(foreach n,$(SOLNOTES:.tex=),$(eval $(n): $(n)$(SOLSUFFIX).pdf))
+endif
 
 # For \externaldocument[prefix:]{name}[url], build name.pdf first.
 # This lets latexmk create name.aux before the referring note is compiled.
@@ -41,9 +60,10 @@ book: $(BUILD)
 
 clean:
 	latexmk -c -bibtex-cond1 $(foreach src,$(SOURCES),"$(src)")
+	$(foreach n,$(SOLNOTES:.tex=),latexmk -c -bibtex-cond1 -jobname="$(n)$(SOLSUFFIX)" "$(n).tex";)
 	-[ -f book/blurbs.tex ] && latexmk -c -outdir=book book/blurbs.tex
 
 distclean: clean
-	$(RM) $(foreach pdf,$(PDFS),"./$(pdf)")
+	$(RM) $(foreach pdf,$(PDFS) $(SOLPDFS),"./$(pdf)")
 	$(RM) -r book
 endif
