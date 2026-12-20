@@ -18,6 +18,15 @@
 
 \maketitle
 
+\section{Introduction}
+
+Let $A$ and $B$ be finite non-empty subsets of $\Z$.
+Clearly, $\min A+\min B$ can be written in exactly one
+way as $a+b$ with $a\in A$ and $b\in B$. The same
+holds for $\max A+\max B$.
+What happens if we replace $\Z$ by an arbitrary
+torsion-free group?
+
 \section{Unique product groups}
 \label{section:UP}
 
@@ -57,6 +66,8 @@ such that $g=ab$.
 
 The converse does not hold. 
 Promislow's group is a celebrated counterexample.
+
+\section{Promislow's example}
 
 \begin{theorem}[Promislow]
 \index{Promislow's theorem}
@@ -111,62 +122,62 @@ b\mapsto\begin{pmatrix}
     \]
     admits at least two different decompositions of the 
     form $s=xy=uv$ for $x,y,u,v\in S$. 
-%    We first create the matrix representations of $a$ and $b$.
-%\begin{lstlisting}
-%gap> a := [[1,0,0,1/2],[0,-1,0,1/2],[0,0,-1,0],[0,0,0,1]];;
-%gap> b := [[-1,0,0,0],[0,1,0,1/2],[0,0,-1,1/2],[0,0,0,1]];;
-%\end{lstlisting}
-%    Now we create
-%    a function that produces the set $S$.
-%\begin{lstlisting}
-%gap> Promislow := function(x, y)
-%> return Set([
-%> x^2*y,
-%> y^2*x,
-%> x*y*Inverse(x),
-%> (y^2*x)^(-1),
-%> (x*y)^(-2),
-%> y,
-%> (x*y)^2*x,
-%> (x*y)^2,
-%> (x*y*x)^(-1),
-%> y*x*y,
-%> y^(-1),
-%> x,
-%> x*y*x,
-%> x^(-1)
-%]);
-%end;;
-%\end{lstlisting}
-%So the set $S$ of \eqref{eq:Promislow} 
-%will be \lstinline{Promislow(a,b)}. We now
-%create a function that checks whether
-%every element of a Promislow subset 
-%admits more than one representation.
-%\begin{lstlisting}
-%gap> is_UPP := function(S)
-%> local l,x,y;
-%> l := [];
-%> for x in S do
-%> for y in S do
-%> Add(l,x*y);
-%> od;
-%> od;
-%> if ForAll(Collected(l), x->x[2] <> 1) then
-%> return false;
-%> else
-%> return fail;
-%> fi;
-%> end;;
-%\end{lstlisting}
-%Finally, we check whether every element of 
-%$S^2$ admits more than one representation.
-%\begin{lstlisting}
-%gap> S := Promislow(a,b);;
-%gap> is_UPP(S);
-%false
-%\end{lstlisting}
-%This completes the proof. 
+    We first create the matrix representations of $a$ and $b$.
+\begin{lstlisting}
+gap> a := [[1,0,0,1/2],[0,-1,0,1/2],[0,0,-1,0],[0,0,0,1]];;
+gap> b := [[-1,0,0,0],[0,1,0,1/2],[0,0,-1,1/2],[0,0,0,1]];;
+\end{lstlisting}
+    Now we create
+    a function that produces the set $S$.
+\begin{lstlisting}
+gap> Promislow := function(x, y)
+> return Set([
+> x^2*y,
+> y^2*x,
+> x*y*Inverse(x),
+> (y^2*x)^(-1),
+> (x*y)^(-2),
+> y,
+> (x*y)^2*x,
+> (x*y)^2,
+> (x*y*x)^(-1),
+> y*x*y,
+> y^(-1),
+> x,
+> x*y*x,
+> x^(-1)
+]);
+end;;
+\end{lstlisting}
+So the set $S$ of \eqref{eq:Promislow} 
+will be \lstinline{Promislow(a,b)}. We now
+create a function that checks whether
+every element of a Promislow subset 
+admits more than one representation.
+\begin{lstlisting}
+gap> is_UPP := function(S)
+> local l,x,y;
+> l := [];
+> for x in S do
+> for y in S do
+> Add(l,x*y);
+> od;
+> od;
+> if ForAll(Collected(l), x->x[2] <> 1) then
+> return false;
+> else
+> return fail;
+> fi;
+> end;;
+\end{lstlisting}
+Finally, we check whether every element of 
+$S^2$ admits more than one representation.
+\begin{lstlisting}
+gap> S := Promislow(a,b);;
+gap> is_UPP(S);
+false
+\end{lstlisting}
+This completes the proof. 
 \end{proof}
 
 \begin{exercise}
@@ -272,6 +283,13 @@ no unique product, then $|B|\geq19$.
 % $\pi(g)$ has order two.  
 % Then $\pi(g^2)=\pi(g)^2=y^2=1$ and hence 
 % $g^2\in N$. Since $N$ is torsion free, it follows that $g=1$. 
+
+\section{Strojnowski's theorem}
+
+Let $G$ be a group with the unique product property.
+If $A$ and $B$ are finite non-empty subsets of $G$
+such that $|A|+|B|>2$, how many unique products
+can we guarantee in $AB$?
 
 \begin{definition}
 \index{Group!double unique product}
