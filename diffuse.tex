@@ -1,0 +1,126 @@
+\documentclass[12pt]{amsproc}
+\usepackage{mynotes}
+
+\renewcommand{\course}{Diffuse groups}
+
+\title{\course}
+\author{Leandro Vendramin}
+\address{Vrije Universiteit Brussel}
+\email{Leandro.Vendramin@vub.be}
+\license{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+
+\begin{document}
+
+\begin{abstract}
+We prove that left-orderable groups are diffuse and that
+diffuse groups have the double unique product property.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In my note on
+\href{https://github.com/vendramin/blurbs/blob/main/up.pdf}{unique product groups}
+we proved that left-orderable groups have the unique
+product property. Here we give another proof of this result.
+
+In general, it is extremely hard to check whether a given group
+has the unique product property. As a geometrical way to 
+attack this problem, Bowditch~\cite{zbMATH01818637} introduced \textbf{diffuse groups}. 
+
+\section{Diffuse groups}
+
+If
+$G$ is a group and 
+$A\subseteq G$ is a subset, we say that $A$ is \textbf{antisymmetric}  
+if $A\cap A^{-1}\subseteq\{1\}$, where $A^{-1}=\{a^{-1}:a\in
+A\}$. The set of \textbf{extremal elements} of $A$ is defined as 
+$\Delta(A)=\{a\in A:Aa^{-1}\text{ is antisymmetric}\}$. 
+Thus, for $a\in A$,
+\[
+	a\in A\setminus\Delta(A)
+	\Longleftrightarrow
+	\text{there exists $g\in G\setminus\{1\}$ such that $ga\in A$ and $g^{-1}a\in A$}.
+\]
+
+\begin{definition}
+	\index{Group!diffuse}
+	A group $G$ is \textbf{diffuse} if for every finite subset $A\subseteq
+	G$ such that $|A|\geq2$ one has $|\Delta(A)|\geq2$.
+\end{definition}
+
+\begin{exercise}
+\label{xca:extremal}
+    Prove that a group $G$ is diffuse if and only if
+    every finite non-empty subset of $G$ has an
+    extremal element.
+\end{exercise}
+
+For Exercise~\ref{xca:extremal}, 
+suppose that $|A|\geq2$ and $\Delta(A)=\{a\}$.
+Let $B=Aa^{-1}$ and consider $B\cup B^{-1}$.
+
+\begin{exercise}
+    Let $N$ be a normal subgroup of $G$. Prove that
+    if $N$ and $G/N$ are diffuse, then $G$ is diffuse.
+\end{exercise}
+
+\begin{proposition}
+	Left-orderable groups are diffuse.	
+\end{proposition}
+
+\begin{proof}
+    Let $G$ be a left-ordered group and $A=\{a_1,\dots,a_n\}$ be such that
+    \[
+    a_1<a_2<\cdots<a_n.
+    \]
+    We claim that 
+	$\{a_1,a_n\}\subseteq\Delta(A)$. If $a_1\in
+	A\setminus\Delta(A)$, there exists $g\in G\setminus\{1\}$ such that $ga_1\in A$ and
+	$g^{-1}a_1\in A$. Thus  $a_1\leq ga_1$ and $a_1\leq g^{-1}a_1$. It follows that
+	$1\leq a_1^{-1}ga_1$ and $1\leq a_1^{-1}g^{-1}a_1=(a_1^{-1}ga_1)^{-1}$, 
+	a contradiction. Similarly, $a_n\in \Delta(A)$.
+\end{proof}
+
+Dunfield proved that there are diffuse groups that are
+not left-orderable. See \cite[Theorem~B.1]{MR3548136}.
+
+Recall that a group $G$ has the \emph{double unique product
+property} if for all finite non-empty subsets $A,B\subseteq G$
+with $|A|+|B|>2$, at least two elements of $AB$ can be
+written in exactly one way as $ab$ with $a\in A$ and $b\in B$.
+Such elements are called \emph{unique products}.
+
+\begin{proposition}
+	\label{pro:difuso=>2up}
+    Diffuse groups have the double unique product property.
+\end{proposition}
+
+\begin{proof}
+    Let $G$ be a diffuse group that does not 
+	have the double unique product property. 
+    There exist finite non-empty subsets $A,B\subseteq G$ with $|A|+|B|>2$ such that 
+	$C=AB$ admits at most one unique product. Then $|C|\geq2$. Since $G$ is diffuse, 
+	$|\Delta(C)|\geq2$. Thus we may choose $c\in\Delta(C)$
+	which is not a unique product. Write
+	$c=a_0b_0=a_1b_1$ with $a_0\ne a_1$.
+	Let $g=a_0a_1^{-1}$. Then $g\ne1$ and
+	\[
+	gc=a_0a_1^{-1}a_1b_1=a_0b_1\in C.
+	\]
+	Moreover, 
+	$g^{-1}c=a_1a_0^{-1}a_0b_0=a_1b_0\in C$. Hence $c\not\in\Delta(C)$, a contradiction.
+
+\end{proof}
+
+The following question appears in \cite[Question~1]{MR3548136}.
+
+\begin{open}
+    Is every group with the unique product property diffuse?
+\end{open}
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}

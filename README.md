@@ -18,6 +18,7 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 | [convex.pdf](https://github.com/vendramin/blurbs/blob/main/convex.pdf) | Convex sets and sum of squares |
 | [cyclic.pdf](https://github.com/vendramin/blurbs/blob/main/cyclic.pdf) | Burnside's theorem on cyclic numbers |
 | [dedekind.pdf](https://github.com/vendramin/blurbs/blob/main/dedekind.pdf) | Dedekind-finite rings |
+| [diffuse.pdf](https://github.com/vendramin/blurbs/blob/main/diffuse.pdf) | Diffuse groups |
 | [fitting.pdf](https://github.com/vendramin/blurbs/blob/main/fitting.pdf) | The Fitting subgroup and Baer's theorem |
 | [fourier.pdf](https://github.com/vendramin/blurbs/blob/main/fourier.pdf) | Fourier analysis on finite groups |
 | [frobenius.pdf](https://github.com/vendramin/blurbs/blob/main/frobenius.pdf) | Frobenius' theorem on real division algebras |
