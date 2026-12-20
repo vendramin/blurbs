@@ -36,6 +36,10 @@
 % [stamptop] is now the default layout; accepted and ignored so that
 % files which still ask for it compile.
 \DeclareOption{stamptop}{}
+% Option [solutions]: print the solutions (see "Solutions" below).
+% make NAME-solutions.pdf, or make with SOLUTIONS=1, builds that edition.
+\newif\ifmynotes@solutions
+\DeclareOption{solutions}{\mynotes@solutionstrue}
 \ProcessOptions\relax
 
 % This is to put the bubble with the lectures on the left of the page
@@ -78,6 +82,7 @@
 \definecolor{mnMuted}{HTML}{425567}
 \definecolor{mnRule}{HTML}{AAC7C7}
 \definecolor{mnTint}{HTML}{EAF4F2}
+\definecolor{mnSolution}{HTML}{EEF5FC} % very light blue, behind solutions
 \AtBeginDocument{\color{mnInk}}
 
 \makeatletter
@@ -151,7 +156,8 @@
 % ------------------------------------------------------------
 % Emphasis
 % ------------------------------------------------------------
-\renewcommand\emph[1]{\textcolor{blue!50!red}{\bfseries #1}}
+% Defined terms: bold, in the teal of the section titles.
+\renewcommand\emph[1]{\textcolor{mnTeal}{\bfseries #1}}
 
 % ------------------------------------------------------------
 % Section numbering
@@ -464,9 +470,32 @@
 \theoremstyle{remark}
 \newtheorem*{claim}{Claim}
 
-\newenvironment{sol}[1]
-{\renewcommand{\qedsymbol}{}\begin{proof}[\ref{#1}]}
-  {\end{proof}}
+% ------------------------------------------------------------
+% Solutions: \begin{sol}{xca:key} ... \end{sol}, with \begin{sol} and
+% \end{sol} each on a line of its own. Left out of the PDF entirely
+% unless the package is loaded with [solutions]. A larger block, such
+% as a section of solutions at the end of a note, goes inside
+% \begin{solutions} ... \end{solutions}, which is hidden the same way.
+% ------------------------------------------------------------
+\RequirePackage{comment}
+\makeatletter
+\ifmynotes@solutions
+  % Very light blue background, so solutions are easy to spot and do
+  % not look like the grey optional boxes.
+  \newenvironment{sol}[1]
+    {\begin{tcolorbox}[enhanced,breakable,sharp corners,boxrule=0pt,
+        frame hidden,colback=mnSolution,
+        left=8pt,right=6pt,top=0pt,bottom=4pt,
+        beforeafter skip balanced=.4\baselineskip plus 2pt,
+        before upper={\parindent\normalparindent}]%
+     \renewcommand{\qedsymbol}{}\begin{proof}[Solution to~\ref{#1}]}
+    {\end{proof}\end{tcolorbox}}
+  \newenvironment{solutions}{}{}
+\else
+  \excludecomment{sol}
+  \excludecomment{solutions}
+\fi
+\makeatother
 
 \newenvironment{problem}
 {\begin{tcolorbox}[boxrule=0pt,frame hidden,colback=blue!5!white,
@@ -644,8 +673,23 @@ colframe=yellow!45!black]\begin{bxca}}{\end{bxca}\end{tcolorbox}}
       fontupper=\normalfont\Small,before upper={\parindent\normalparindent}]%
       \noindent\textbf{\abstractname.}\enspace\ignorespaces
 }{%
+    \mynotes@printprerequisites
     \end{tcolorbox}\egroup
     \ifx\@setabstract\relax\@setabstracta\fi}
+
+%% Prerequisites: \prerequisites{...} before the abstract (the preamble is
+%% a good place). Printed at the foot of the abstract box, under a thin
+%% rule, in the muted colour. \notelink{name}{text} links to another note.
+\let\mynotes@prerequisites\@empty
+\newcommand{\prerequisites}[1]{\gdef\mynotes@prerequisites{#1}}
+\newcommand*\mynotes@printprerequisites{%
+  \ifx\mynotes@prerequisites\@empty\else
+    \par\vskip6pt{\color{mnRule}\hrule height.5pt}\vskip5pt
+    {\noindent\color{mnMuted}\textbf{Prerequisites.}\enspace
+     \mynotes@prerequisites\par}%
+  \fi}
+\newcommand{\notelink}[2]{%
+  \href{https://github.com/vendramin/blurbs/blob/main/#1.pdf}{#2}}
 
 %% More space between the title block and the abstract box.
 \def\@setabstracta{%
