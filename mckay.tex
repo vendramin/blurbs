@@ -1,0 +1,330 @@
+\documentclass[12pt]{amsproc}
+\usepackage{mynotes}
+
+\renewcommand{\course}{From Cauchy's theorem to quadratic reciprocity}
+
+\title{\course}
+\author{Leandro Vendramin}
+\address{Vrije Universiteit Brussel}
+\email{Leandro.Vendramin@vub.be}
+\license{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+
+\begin{document}
+
+\begin{abstract}
+We present a variation of McKay's argument
+and use it to prove several classical results,
+including the law of quadratic reciprocity.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+In 1959, James McKay~\cite{zbMATH03134329}
+gave a beautiful proof of Cauchy's theorem.
+What else can we prove using the same idea?
+In this note, we present a generalization of McKay's
+argument and discuss some applications. Probably, the most
+interesting one is the law of quadratic
+reciprocity.
+
+\section{McKay's argument}
+
+\begin{theorem}
+\label{thm:weights}
+	Let $G$ be a finite group, $z\in Z(G)$ and $p$ a prime number. 
+	Let $f\colon G\to\Z$ be a map. Then
+	\[
+	\sum_{x_1\cdots x_p=z}f(x_1)\cdots f(x_p)\equiv\sum_{x^p=z}f(x)\bmod p.
+	\]
+\end{theorem}
+
+\begin{proof}
+Let $C=\Z/p$ and 
+\[
+X=\{(x_1,\dots,x_p)\in G\times\cdots\times G:x_1\cdots x_p=z\}.
+\]
+Then $C$ acts on $X$ by $m\cdot (x_1,\dots,x_p)=(x_{m+1},\dots,x_{m+p})$, where the indices are taken modulo $p$. 
+To see that
+this is an action, note that 
+\[
+x_{i_1}\cdots x_{i_p}=z
+\implies x_{i_1}^{-1}(x_{i_1}x_{i_2}\cdots x_{i_p})x_{i_1}=x_{i_1}^{-1}zx_{i_1}=z
+\implies x_{i_2}\cdots x_{i_p}x_{i_1}=z
+\]
+since $z\in Z(G)$. 
+By the fundamental counting principle, each $C$-orbit has size one or $p$. 
+
+Let 
+\[
+\omega\colon X\to\Z,\quad (x_1,\dots,x_p)\mapsto f(x_1)\cdots f(x_p).
+\]
+Note that $\omega$ is constant on each orbit of $X$, since 
+\[
+\omega(m\cdot(x_1,\dots,x_p))=f(x_{m+1})\cdots f(x_{m+p})
+=f(x_1)\cdots f(x_p)=\omega(x_1,\dots,x_p).
+\]
+Write 
+\[
+X=\underbrace{\mathcal{O}_1\cup\cdots\cup \mathcal{O}_k}_{\text{one-element orbits}}\cup\underbrace{\mathcal{O}_{k+1}\cup\cdots\cup\mathcal{O}_l}_{\text{orbits of size $p$}}\qquad\text{(disjoint union)},
+\]
+where $\omega(\mathcal{O}_j)=\omega(x_1,\dots,x_p)$ 
+for some (all) $(x_1,\dots,x_p)\in\mathcal{O}_j$. 
+
+Note that, if  
+$(x_1,\dots,x_p)\in\mathcal{O}_j$ for some $j\in\{1,\dots,k\}$,  
+then $x_1=\cdots=x_p$ and $x_1^p=z$, since $1\cdot(x_1,\dots,x_p)=(x_1,\dots,x_p)$. Conversely, 
+if $x^p=z$, then $(x,\dots,x)\in\mathcal{O}_j$ for some $j\in\{1,\dots,k\}$. 
+
+Therefore 
+\[
+\sum_{(x_1,\dots,x_p)\in X}\omega(x_1,\dots,x_p)
+=\sum_{j=1}^l|\mathcal{O}_j|\omega(\mathcal{O}_j)
+\equiv \sum_{j=1}^k\omega(\mathcal{O}_j)
+\equiv \sum_{x^p=z}f(x)^p\bmod p.
+\]
+If $f(x)=1$ for all $x\in G$, the theorem is proved. If not, 
+Fermat's theorem implies that 
+\[
+\sum_{(x_1,\dots,x_p)\in X}\omega(x_1,\dots,x_p)
+\equiv \sum_{x^p=z}f(x)^p
+\equiv \sum_{x^p=z}f(x)\bmod p.\qedhere 
+\]
+\end{proof}
+
+The following consequence of 
+Theorem~\ref{thm:weights} does not use
+Fermat's theorem. 
+
+\begin{corollary}[McKay]
+\label{cor:McKay}
+Let $G$ be a finite group, $z\in Z(G)$ and
+$p$ a prime number. Let
+$k=|\{x\in G:x^p=z\}|$.  
+Then 
+$|G|^{p-1}\equiv k\bmod p$. 
+\end{corollary}
+
+\begin{proof}
+	This is Theorem~\ref{thm:weights} with $f(x)=1$ for all $x$. 
+	Note that $x_1\cdots x_p=z$ has
+	$|G|^{p-1}$ solutions, since $x_1,\dots,x_{p-1}$
+	can be chosen arbitrarily and then $x_p$ is 
+	uniquely determined.
+\end{proof}
+
+The best-known application of McKay's theorem is Cauchy's theorem.
+
+\begin{corollary}[Cauchy]
+\index{Cauchy's theorem}
+\label{cor:Cauchy}
+Let $G$ be a finite group, and $p$ be a prime number
+that divides $|G|$. 
+Then there exists $g\in G$ of order $p$.
+\end{corollary}
+
+\begin{proof}
+	Apply Corollary~\ref{cor:McKay} with $z=1$. 
+	There are $k-1$ elements of order $p$. 
+	Since $1^p=1$, $k\geq1$.  
+	Since $p$ divides $k$, $p\leq k$. Hence $k-1\geq1$.
+\end{proof}
+
+Here are some other consequences of Corollary~\ref{cor:McKay}. Note
+that there is no circular argument, as our proof of 
+Corollary~\ref{cor:McKay} does not 
+use Fermat's theorem. 
+
+\begin{corollary}[Fermat]
+	\index{Fermat's little theorem}
+	\label{cor:Fermat}
+	Let $p$ be a prime and $n$ a positive integer.
+	If $\gcd(p,n)=1$, then $n^{p-1}\equiv1\bmod p$.
+\end{corollary}
+
+\begin{proof}
+	Apply Corollary~\ref{cor:McKay} with $G=\Z/n$ and $z=1$. Since
+	$\gcd(p,n)=1$, multiplication by $p$ is an automorphism of $\Z/n$.
+	Hence $px=1$ has exactly one solution in $\Z/n$, that is, $k=1$.
+	Therefore $n^{p-1}\equiv1\bmod p$.
+\end{proof}
+
+\begin{corollary}[Frobenius]
+	\index{Frobenius' theorem}
+	\label{cor:Frobenius}
+	Let $G$ be a finite group and $p$ a prime number. 
+	If $p$ divides $|G|$, then $p$ divides
+      $|\{x\in G:x^p=1\}|$.
+\end{corollary}
+
+\begin{proof}
+	Apply Corollary~\ref{cor:McKay} with $z=1$. 
+\end{proof}
+
+\begin{corollary}[Wilson]
+	\label{cor:Wilson}
+	\index{Wilson's theorem}
+	If $p$ is prime, then $(p-1)!\equiv-1\bmod p$.
+\end{corollary}
+
+\begin{proof}
+	Apply Corollary~\ref{cor:McKay} with $G=\Sym_p$ and $z=1$. The elements of 
+	order $p$ in $\Sym_p$ are exactly the $p$-cycles, and there are
+	$(p-1)!$ of them. Thus $(p-1)!=k-1$ and hence $(p-1)!\equiv -1\bmod p$. 
+\end{proof}
+
+\section{Quadratic reciprocity}
+
+Let $p>2$ be a prime number and 
+$\F_p^\times=\{x\in\F_p:x\ne0\}$. The map 
+\[
+f\colon\F_p^\times\to\F_p^\times,\quad x\mapsto x^2,
+\]
+is a group homomorphism with $\ker f=\{-1,1\}$. By the isomorphism 
+theorem, its image 
+\[
+K=\{y\in\F_p^\times: y=x^2\text{ for some $x\in\F_p^\times$}\},
+\]
+the set of non-zero squares of $\F_p^\times$, 
+is a normal subgroup of index two. After identifying $\F_p^\times/K$ with $\{1,-1\}$,
+the canonical map
+$\F_p^{\times}\to\F_p^{\times}/K$ is 
+called the \emph{Legendre symbol}. It follows that 
+\[
+\legendre{a}{p}=\begin{cases}
+	1 & \text{if $a$ is a non-zero square},\\
+	-1 & \text{if $a$ is a non-square}.
+\end{cases}
+\]
+By convention, we set $\legendre{0}{p}=0$. In particular, 
+\[
+	\legendre{ab}{p}=
+	\legendre{a}{p}\legendre{b}{p}
+\]
+for all $a,b\in\F_p$.  
+
+Let $q$ be an odd prime. Note that
+\begin{equation}
+\label{eq:sum=0}
+	\sum_{x\in\F_q}\legendre{x}{q}=0,
+\end{equation}
+since exactly half of the elements of $\F_q^{\times}$ are
+squares.  
+
+\begin{proposition}[Euler]
+\label{pro:Euler}
+Let $a\in\F_p$. Then 
+$\legendre{a}{p}=a^{(p-1)/2}$ in $\F_p$. 
+\end{proposition}
+
+\begin{proof}
+	Let $K$ be the subgroup of non-zero squares of 
+	$\F_p^{\times}$. Then $|K|=(p-1)/2$. 
+	The case $a=0$ is clear. Assume that $a\ne0$.
+Let $g\colon\F_p^\times\to\F_p^\times$,
+$x\mapsto x^{(p-1)/2}$. By Fermat's theorem,
+$g(x)^2=x^{p-1}=1$. Thus $g(x)\in\{-1,1\}$. In particular, 
+	$g(x^2)=1$ and $K\subseteq\ker g$. On the other hand, 
+	since a polynomial of degree $(p-1)/2$ can have at most 
+	$(p-1)/2$ roots in $\F_p$, 
+	$|\ker g|\leq (p-1)/2=|K|$. Hence $K=\ker g$. In particular, 
+	$g(a)=a^{(p-1)/2}=\legendre{a}{p}$.
+\end{proof}
+
+Recall
+that the \emph{convolution} product of $\alpha,\beta\colon\F_q\to\Z$
+is defined as 
+\[
+(\alpha*\beta)(t)=\sum_{x+y=t}\alpha(x)\beta(y).
+\]
+
+\begin{lemma}
+	\label{lem:convolution}
+	For $a\in\F_q$, let $\chi(a)=\legendre{a}{q}$. Then 
+	$\chi*\chi=\chi(-1)(q\delta_0-1)$, where $\delta_0$ is the characteristic
+	function of $\{0\}$. Moreover, for all $m\geq0$, 
+	\begin{equation}
+	\label{eq:2m+1}
+	\underbrace{\chi*\cdots*\chi}_{2m+1\text{ times}}=\chi(-1)^mq^m\chi.
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	For $x\ne0$,
+	write $x(a-x)=x^2(ax^{-1}-1)$. Then 
+	\[
+	(\chi*\chi)(a)=\sum_{x\in\F_q}\chi(x)\chi(a-x)
+	=\sum_{x\ne0}\chi(ax^{-1}-1),
+	\]
+	as $\chi(0)=0$, $\chi(x^2)=1$ and $\chi$ is multiplicative. 
+	If $a=0$, then the sum
+	is $(q-1)\chi(-1)$. If $a\ne0$, then 
+	the map 
+	$\F_q^\times\to\F_q\setminus\{-1\}$, $x\mapsto ax^{-1}-1$, is bijective 
+	so Equation~\eqref{eq:sum=0} implies that 
+	\[
+	(\chi*\chi)(a)=\sum_{y\ne-1}\chi(y)=-\chi(-1).
+	\]
+	Since $q\delta_0(a)-1\in\{q-1,-1\}$, the first claim follows. 
+
+	To prove~\eqref{eq:2m+1} we proceed by induction on $m$. The case 
+	$m=0$ is trivial.
+	The general case follows since 
+	$\chi*\delta_0=\chi$ and $\chi*1=0$ by~Equation~\eqref{eq:sum=0}.
+\end{proof}
+
+As an application of Theorem~\ref{thm:weights} we
+present a group-theoretic proof of \emph{quadratic reciprocity}. 
+
+\begin{theorem}
+	\label{thm:reciprocity}
+	For distinct odd primes $p$ and $q$,
+	\[
+	\legendre{p}{q}\legendre{q}{p}=(-1)^{\frac{p-1}{2}\frac{q-1}{2}}.
+	\]
+\end{theorem}
+
+\begin{proof}
+	For $a\in\F_q$, let $\chi(a)=\legendre{a}{q}$. 
+	Let \[
+		S_n=\sum_{x_1+\cdots+x_n=1}\chi(x_1\cdots x_n).
+	\]
+	By Theorem~\ref{thm:weights} with 
+	$G=\F_q$, $z=1$ and $f(a)=\chi(a)$, we obtain that 
+	\[
+	S_p\equiv 
+	\sum_{px=1}\chi(x)
+	=\chi(p^{-1})
+	=\chi(p)
+	\bmod p.
+	\]
+	By Lemma~\ref{lem:convolution},
+	\begin{align*}
+		S_p=(\underbrace{\chi*\cdots*\chi}_{p\text{ times}})(1)
+		=\chi(-1)^{\frac{p-1}{2}}q^{\frac{p-1}{2}}.
+	\end{align*}
+	By Proposition~\ref{pro:Euler}, applied to $-1$
+	in $\F_q$ and to $q$ in $\F_p$,
+	\[
+		\legendre{p}{q}=\chi(p)\equiv S_p\equiv \chi(-1)^{\frac{p-1}{2}}q^{\frac{p-1}{2}}
+		\equiv (-1)^{\frac{q-1}{2}\frac{p-1}{2}}\legendre{q}{p}\bmod p
+	\]
+	and the claim follows, since $p$ is odd and both
+	sides of the congruence belong to $\{1,-1\}$.
+\end{proof}
+
+The quadratic reciprocity law is famous for the immense number of proofs 
+known: Lemmermeyer's \href{https://schule-mathematik.blogspot.com}{blog} lists more than 340. Some use only group theory, like~\cite{zbMATH06970434,zbMATH00032077,zbMATH02718869}. 
+The proof presented here is essentially that of
+Veklych~\cite{MR4033227}. As Veklych points out,
+his proof is similar to one of the proofs given
+by Eisenstein. In fact, the sums $S_n$ already
+appear in a paper of Victor Am\'ed\'ee Lebesgue
+published in 1847.
+
+
+\bibliographystyle{abbrv}
+\bibliography{refs}
+
+\end{document}

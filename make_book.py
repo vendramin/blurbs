@@ -7,6 +7,13 @@ for the front page and the contents, and glues the compiled notes
 together with pdfpages. Contents entries, page numbers and PDF bookmarks
 are links to the notes.
 
+Page numbers work as in a volume of collected papers: every note keeps its
+own page numbers untouched, and the collection adds a running page number
+of its own, in the top right corner of the paper, above and to the right
+of the notes' headers. The running numbers start at 1 on the first page of
+the first note; the title page and the contents are numbered i, ii, ...
+The same numbers are used in the contents and as PDF page labels.
+
 Usage (from the repository root, after the notes are built):
     make book
     make book TITLE="Short notes on algebra"
@@ -31,9 +38,9 @@ PREAMBLE = r"""\documentclass[12pt]{amsproc}
 \usepackage{mynotes}
 \usepackage{pdfpages}
 
+\pdfstringdefDisableCommands{\def\({}\def\){}\def\blurbnumber#1{#1. }}
 \hypersetup{linktoc=all,bookmarksnumbered,
   pdftitle={@TITLE@},pdfauthor={Leandro Vendramin}}
-\pdfstringdefDisableCommands{\def\({}\def\){}\def\blurbnumber#1{#1. }}
 
 % One contents line per note: number, title, dotted leader, page.
 \makeatletter
@@ -48,22 +55,33 @@ PREAMBLE = r"""\documentclass[12pt]{amsproc}
    \leaders\hbox{$\m@th\mkern\@dotsep mu\hbox{.}\mkern\@dotsep mu$}\hfill
    \nobreak\hb@xt@\@pnumwidth{\hfil\footnotesize#2}\par}}
 \newcommand*\blurbnumber[1]{\hb@xt@2em{#1.\hfil}}
-% Pages of the notes: print the page number of the collection exactly where
-% each note prints its own (same class, style and geometry), on a white
-% patch that hides the note's own number.
+% Pages of the notes, as in collected papers: each note keeps its own page
+% numbers, and the running page number of the collection goes in the top
+% right corner of the paper, above and to the right of the notes'
+% headers, where the notes print nothing. The note's page is placed
+% unchanged; nothing of it is covered. With mynotes the header's text
+% starts about .76in below the top edge and ends 1in from the right edge.
+% Move the number with \globalpagenumbertop (top edge of the paper to the
+% baseline of the number) and \globalpagenumberright (right edge of the
+% paper to the right end of the number).
+\newlength\globalpagenumbertop
+\setlength\globalpagenumbertop{0.45in}
+\newlength\globalpagenumberright
+\setlength\globalpagenumberright{0.4in}
 \newcommand*\globalpagenumber{%
-  {\setlength{\fboxsep}{2pt}\colorbox{white}{\thepage}}\kern-2pt}
-\fancypagestyle{blurbpage}{%
-  \fancyhf{}%
-  \fancyfoot[R]{\globalpagenumber}%
-  \renewcommand{\headrulewidth}{0pt}}
+  \put(0,0){\hbox to\paperwidth{\hfil
+    \raisebox{\dimexpr\paperheight-\globalpagenumbertop\relax}%
+      {\mynotes@small\color{mnMuted}\thepage}%
+    \hskip\globalpagenumberright}}}
 % \blurb{number}{title}{file}: contents entry + bookmark on the first page.
 \newcommand\blurb[3]{%
-  \includepdf[pages=1,pagecommand={\thispagestyle{blurbpage}\phantomsection
-    \addcontentsline{toc}{blurb}{\protect\blurbnumber{#1}#2}\label{note:#3}}]{#3.pdf}%
+  \includepdf[pages=1,picturecommand={\globalpagenumber},
+    pagecommand={\thispagestyle{empty}\phantomsection
+      \addcontentsline{toc}{blurb}{\protect\blurbnumber{#1}#2}\label{note:#3}}]{#3.pdf}%
   \pdfximage{#3.pdf}%
   \ifnum\pdflastximagepages>1
-    \includepdf[pages=2-,pagecommand={\thispagestyle{blurbpage}}]{#3.pdf}%
+    \includepdf[pages=2-,picturecommand={\globalpagenumber},
+      pagecommand={\thispagestyle{empty}}]{#3.pdf}%
   \fi}
 % Contents heading in the same green as the section titles of the notes.
 \renewcommand\contentsnamefont{\color{green!30!black}\normalfont\bfseries}
@@ -77,10 +95,19 @@ PREAMBLE = r"""\documentclass[12pt]{amsproc}
 \author{Leandro Vendramin -- Vrije Universiteit Brussel}
 \begin{document}
 
+% Front matter (title page and contents) is numbered i, ii, ...; no
+% "/ total" in its footer, since the total counts the whole collection.
+\renewcommand\PreviousTotalPages{0}
+\pagenumbering{roman}
 \maketitle
 
 \vspace*{-1.5\linespacing}
 \tableofcontents
+
+% The running page numbers start at 1 on the first page of the first note,
+% on a right-hand page if the document is two-sided.
+\cleardoublepage
+\pagenumbering{arabic}
 """
 
 
