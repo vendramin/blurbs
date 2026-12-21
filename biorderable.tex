@@ -353,8 +353,44 @@ Prove that torsion-free nilpotent groups are bi-orderable.
 
 \section{The Magnus embedding}
 
-Our goal is to prove that every finitely generated free
-group is bi-orderable. The idea is to embed the free
+\subsection{Free groups}
+
+Consider the set of finite words on the letters
+$x_1^{\pm1},\dots,x_n^{\pm1}$, including the empty
+word, which we denote by $1$. A word is said to be
+\emph{reduced} if it contains no consecutive letters
+of the form $x_ix_i^{-1}$ or $x_i^{-1}x_i$.
+Let $F_n$ be the set of reduced words. On $F_n$ there
+is an associative product given by concatenation
+followed by cancellation of consecutive inverse
+letters. For example, if $n\geq2$, then
+\[
+(x_1^2x_2^{-2})(x_2x_1^3)=x_1^2x_2^{-1}x_1^3.
+\]
+The empty word is the identity and the inverse of 
+a word is obtained by
+the usual formula 
+\[
+(x_{i_1}^{\epsilon_1}\cdots x_{i_k}^{\epsilon_k})^{-1}
+=x_{i_k}^{-\epsilon_k}\cdots x_{i_1}^{-\epsilon_1},
+\]
+where $\epsilon_1,\dots,\epsilon_k\in\{1,-1\}$. 
+The group $F_n$ is called the \emph{free group}
+on $x_1,\dots,x_n$.
+
+An important fact is the 
+\emph{universal property of free groups}: 
+If $G$ is a group and $g_1,\dots,g_n\in G$, then there
+exists a unique group homomorphism
+$$
+F_n\to G,\quad x_i\mapsto g_i.
+$$
+For details, see
+\cite[Theorems~I.9.1 and~I.9.2]{MR600654}.
+
+\subsection{Free groups are bi-orderable}
+
+The idea is to embed the free
 group into a group of formal power series, where a
 bi-order can be defined by comparing coefficients.
 
