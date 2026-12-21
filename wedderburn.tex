@@ -1,6 +1,6 @@
 \documentclass[12pt]{amsproc}
 \usepackage{mynotes}
-\renewcommand{\course}{A short proof of Wedderburn's theorem}
+\renewcommand{\course}{Wedderburn's theorem on simple algebras}
 
 \title{\course}
 \author{Leandro Vendramin}
@@ -62,13 +62,9 @@ with the usual convention that the empty sum is equal to zero.
     \end{enumerate}
 \end{exercise}
 
-
-
 \begin{definition}
 A non-zero left ideal $I$ of $A$ is \emph{minimal} if 
 every non-zero left ideal $J$ with $J\subseteq I$ satisfies 
-%$J\subseteq I$ for some non-zero 
-%left ideal $J$ of $A$ implies 
 $J=I$. 
 \end{definition}
 
@@ -98,6 +94,7 @@ For the proof of Wedderburn's theorem we shall need the following lemma.
 
 \begin{lemma}[Brauer]
 \label{lem:Brauer}
+\index{Brauer's lemma}
 Let $A$ be an algebra and $K$ be a 
 minimal left ideal of $A$ such that $K^2\ne\{0\}$. 
 Then $K=Ae$ for some idempotent $e\in K$ and
@@ -157,6 +154,7 @@ We now present Henderson's proof~\cite{MR184969}
 of Wedderburn's theorem. 
 
 \begin{theorem}[Wedderburn]
+  \index{Wedderburn's theorem on simple algebras}
     Let $A$ be a finite-dimensional simple algebra. 
     Then 
     \[
@@ -205,7 +203,6 @@ of Wedderburn's theorem.
     Since $A$ is simple and $AeA$ is a non-zero ideal of $A$, 
     we get $AeA=A$. Then 
     \[
-%    0=aAe=(aAe)(Ae)=(aA)(eAe)=aA
     aA=a(AeA)=(aAe)A=\{0\}
     \]
     and therefore $a=0$. 
@@ -231,7 +228,6 @@ of Wedderburn's theorem.
         &=\left(\alpha(a_1e)eb_1+\cdots+\alpha(a_ne)eb_n\right)xe\\
         &=\varphi_a(xe).
     \end{align*}
-%    Thus $A\simeq\End_D(K)$. 
     Since $K=Ae$, every element of $K$ is of the form $xe$ with $x\in A$, and
     hence $\alpha=\varphi_a$. Thus $\varphi$ is surjective and
     $A\simeq\End_D(K)$.
@@ -239,13 +235,6 @@ of Wedderburn's theorem.
 Since 
 $A$ is finite-dimensional, so is 
 $K$, and hence $K\simeq D^r$ as a right $D$-module for some $r\geq1$.
-%Thus $A\simeq\End_D(K)\simeq M_n(D)$. 
-%    We now note that the set 
-%    \[
-%	\{\alpha\in\End_D(K):\dim\alpha(K)<\infty\}
-%	\]
-%    is a non-zero proper ideal of $\End_D(K)\simeq A$, a contradiction
-%    because $A$ is simple. 
 We conclude that 
 $A\simeq\End_D(K)\simeq M_r(D)$ for some $r\geq1$. 
 \end{proof}
@@ -260,6 +249,7 @@ $A\simeq\End_D(K)\simeq M_r(D)$ for some $r\geq1$.
 \section{The Artin--Wedderburn theorem}
 
 \begin{definition}
+\index{Algebra!semiprime}
 An algebra $A$ is said to be \emph{semiprime} if $I^2\ne\{0\}$ for every
 non-zero ideal $I$ of~$A$.	
 \end{definition}
@@ -327,6 +317,7 @@ Artin--Wedderburn theorem. We shall need a lemma.
 \end{proof}
 
 \begin{theorem}[Artin--Wedderburn]
+  \index{Artin--Wedderburn theorem}
     Let $A$ be a non-zero semiprime finite-dimensional algebra. Then 
     \[
     A\simeq\prod_{i=1}^kM_{n_i}(D_i)
