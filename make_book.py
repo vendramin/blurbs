@@ -20,8 +20,16 @@ notes' PDFs into book/links.tex, and this file puts them back on each page:
 links inside a note, links between notes (as jumps inside the book) and web
 links all work in the book. make book runs it before LaTeX.
 
-Index by subject (optional, with -i): at the end of the book, the notes
-grouped by subject, as listed in the file TAGS. Each subject starts with a
+Index (on by default; --no-index leaves it out): the \\index entries of all
+notes, with the page numbers of the book, at the very end. Each note writes
+its entries to NAME.idx (mynotes.sty has \\makeindex); book_index.lua
+collects them into book/notes.idx with the page numbers shifted, makeindex
+sorts them into book/notes.ind, and this file prints that. make book runs
+both steps before LaTeX. Notes without entries simply do not appear.
+
+Notes by subject (on by default; --no-by-subject leaves it out): after the
+notes, the notes grouped by subject, as listed in the file TAGS. Without a
+TAGS file the book simply has no list by subject. Each subject starts with a
 line "code:", followed by the names of its notes, one per line, without
 extension. A note may appear under several subjects. Blank lines and lines
 starting with # are ignored. Example:
@@ -44,23 +52,28 @@ Choosing the notes: by default the book has every note of the README table.
 With -s, only the notes of the given subjects of TAGS (a note in any of
 them is included); with -x, the given notes are left out, whatever the
 subjects. The notes left are numbered 1, 2, 3, ... in the order of the
-table, and the index by subject only lists them (under all their subjects
+table, and the list of notes by subject only lists them (under all their subjects
 in TAGS, so cross-listed notes still show up under their other subjects).
 
 Usage (from the repository root, after the notes are built):
     make book
     make book TITLE="Short notes on algebra"
-    make book INDEX=1
+    make book INDEX=0
+    make book BYSUBJECT=0
     make book EXCLUDE="convex mckay"
     make book SUBJECT="math.GR math.RA"
 or
-    python3 make_book.py [-t TITLE] [-i] [-x NOTES] [-s SUBJECTS]
+    python3 make_book.py [-t TITLE] [--no-by-subject] [--no-index] [-x NOTES] [-s SUBJECTS]
+    texlua book_links.lua
+    texlua book_index.lua && makeindex -q book/notes.idx
     latexmk -pdf -outdir=book book/blurbs.tex
 
 Options:
     -t, --title TITLE     Title of the collection (default: Blurbs).
                           It may contain LaTeX, e.g. -t 'Notes on \\(p\\)-groups'.
-    -i, --index           Add the index by subject, from the file TAGS.
+    --no-by-subject       Leave out the list of notes by subject (by default
+                          the book has one, if there is a TAGS file).
+    --no-index            Leave out the index (by default the book has one).
     -x, --exclude NOTES   Leave out these notes (names separated by spaces
                           or commas, without extension).
     -s, --subject CODES   Only the notes of these subjects of TAGS (codes
@@ -178,9 +191,9 @@ PREAMBLE = r"""\documentclass[12pt]{amsproc}
 \renewcommand\tableofcontents{%
   \pdfbookmark[1]{\contentsname}{contents}%
   \@starttoc{toc}\contentsname}
-% Index by subject: a heading like the contents heading, one block per
+% Notes by subject: a heading like the contents heading, one block per
 % subject, and contents-like lines that link to the notes.
-\newcommand\subjectindexname{Index by subject}
+\newcommand\subjectindexname{Notes by subject}
 \newenvironment{subjectindex}{%
   \clearpage\phantomsection
   \addtocontents{toc}{\protect\addvspace{.5\linespacing}}%
@@ -195,10 +208,19 @@ PREAMBLE = r"""\documentclass[12pt]{amsproc}
   {\noindent\normalfont\bfseries\color{mnTeal}#1%
    \enspace{\mdseries\small\color{mnMuted}(#2)}\par}%
   \nobreak\vskip.3\linespacing}
-% \subjectentry{number}{title}{file}: a line of the index.
+% \subjectentry{number}{title}{file}: a line of the list.
 \newcommand\subjectentry[3]{%
   \l@blurb{\hyperref[note:#3]{\blurbnumber{#1}#2}}{\pageref{note:#3}}%
   \penalty100 }
+% The index of the book: book/notes.ind, made from the \index entries of the
+% notes by book_index.lua and makeindex. Two columns, with a line in the
+% contents and a bookmark; nothing if there is no book/notes.ind.
+\renewcommand\@indextitlestyle{\twocolumn[\phantomsection
+  \addtocontents{toc}{\protect\addvspace{.5\linespacing}}%
+  \addcontentsline{toc}{blurb}{\protect\blurbnonumber\indexname}%
+  \@startsection{}\@M\z@{\linespacing\@plus\linespacing}%
+    {.5\linespacing}{\centering\contentsnamefont}{\indexname}]}
+\newcommand\bookindex{\IfFileExists{book/notes.ind}{\input{book/notes.ind}}{}}
 \makeatother
 
 \renewcommand{\course}{@TITLE@}
@@ -227,14 +249,14 @@ def to_latex(title):
     return re.sub(r"\$([^$]*)\$", r"\\(\1\\)", title)
 
 
-def read_tags(path, notes):
+def read_tags(path, notes, quiet=False):
     """Read TAGS: a list of (code, name, [notes]) in the order of the file.
 
     Stops with an error for a malformed line or an unknown code without a
     name; warns about notes that are not in the README table.
     """
     if not os.path.exists(path):
-        sys.exit("No TAGS file: the index by subject and the choice of subjects need one (see make_book.py).")
+        sys.exit("No TAGS file: the list by subject and the choice of subjects need one (see make_book.py).")
     subjects = {}  # code -> [name, [notes]], in the order of the file
     current = None  # code of the subject being read; "" after a bad code
     errors, unknown = [], []
@@ -270,14 +292,14 @@ def read_tags(path, notes):
                 subjects[current][1].append(note)
     if errors:
         sys.exit("\n".join(errors))
-    if unknown:
-        print("Note: in TAGS but not in the README table, so left out of the index:",
+    if unknown and not quiet:
+        print("Note: in TAGS but not in the README table, so left out of the list by subject:",
               ", ".join(unknown))
     return [(code, name, ns) for code, (name, ns) in subjects.items()]
 
 
 def index_body(subjects, entries):
-    """LaTeX for the index by subject, for the notes in the book; empty if
+    """LaTeX for the list of notes by subject, for the notes in the book; empty if
     no subject has any of them."""
     number = {name: i for i, (name, _) in enumerate(entries, 1)}
     title = dict(entries)
@@ -304,14 +326,22 @@ def main():
         description="Collect all blurbs into a single PDF (book/blurbs.tex).")
     parser.add_argument("-t", "--title", default="Blurbs",
                         help="title of the collection (default: %(default)s)")
-    parser.add_argument("-i", "--index", action="store_true",
-                        help="add an index by subject at the end, from the file TAGS")
+    parser.add_argument("--no-by-subject", action="store_true",
+                        help="leave out the list of notes by subject (by default "
+                             "the book has one, if there is a TAGS file)")
+    parser.add_argument("--no-index", action="store_true",
+                        help="leave out the index (by default the book has one)")
     parser.add_argument("-x", "--exclude", action="append", default=[], metavar="NOTES",
                         help="leave out these notes (separated by spaces or commas)")
     parser.add_argument("-s", "--subject", action="append", default=[], metavar="CODES",
                         help="only the notes of these subjects of TAGS "
                              "(separated by spaces or commas; default: all notes)")
+    parser.add_argument("--list", action="store_true",
+                        help="only print the PDFs the book needs (make book builds "
+                             "just these) and write nothing")
     args = parser.parse_args()
+    # With --list, the notes below are printed by the real run, not twice.
+    note = (lambda *a: None) if args.list else print
 
     entries = []
     with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as f:
@@ -331,9 +361,14 @@ def main():
                 if re.search(r"^\s*\\documentclass", fh.read(), re.M):
                     unlisted.append(f[:-4])
     if unlisted:
-        print("Note: not in the README table, so left out:", ", ".join(unlisted))
+        note("Note: not in the README table, so left out:", ", ".join(unlisted))
 
-    subjects = read_tags(TAGS_FILE, table) if args.index or args.subject else []
+    # The list by subject is on by default, but needs TAGS; without it the
+    # book simply has none. Choosing subjects (-s) does need TAGS.
+    by_subject = not args.no_by_subject and bool(args.subject or os.path.exists(TAGS_FILE))
+    if not args.no_by_subject and not by_subject:
+        note("Note: no TAGS file, so no list of notes by subject.")
+    subjects = read_tags(TAGS_FILE, table, args.list) if by_subject or args.subject else []
 
     # Only the notes of the chosen subjects (a note in any of them).
     chosen = []
@@ -356,10 +391,13 @@ def main():
     exclude = [re.sub(r"\.(tex|pdf)$", "", n) for n in split_names(args.exclude)]
     typos = [n for n in exclude if n not in table]
     if typos:
-        print("Note: not in the README table, so nothing to exclude:", ", ".join(typos))
+        note("Note: not in the README table, so nothing to exclude:", ", ".join(typos))
     entries = [e for e in entries if e[0] not in exclude]
     if not entries:
         sys.exit("No notes left for the book.")
+    if args.list:
+        print(" ".join(n + ".pdf" for n, _ in entries))
+        return
 
     missing = [n for n, _ in entries if not os.path.exists(os.path.join(ROOT, n + ".pdf"))]
     if missing:
@@ -369,11 +407,13 @@ def main():
             for i, (name, title) in enumerate(entries, 1)]
 
     index = []
-    if args.index:
+    if by_subject:
         index = index_body(subjects, entries)
         if not index:
-            print("Note: no subject in TAGS has notes in the book, so no index by subject.")
+            print("Note: no subject in TAGS has notes in the book, so no list by subject.")
     body += index
+    if not args.no_index:
+        body += ["", "\\bookindex"]
 
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "blurbs.tex"), "w", encoding="utf-8") as f:
@@ -386,7 +426,8 @@ def main():
     if excluded:
         details.append("excluded " + ", ".join(excluded))
     details = f" ({'; '.join(details)})" if details else ""
-    extra = f" and an index of {n_subjects} subjects" if n_subjects else ""
+    extra = f", notes by subject ({n_subjects} subjects)" if n_subjects else ""
+    extra += "" if args.no_index else ", index"
     print(f"Wrote book/blurbs.tex with {len(entries)} notes{details}{extra}.")
 
 

@@ -51,27 +51,37 @@ Browse them [here](https://leandrovendramin.org/blurbs.html).
 
 ## The collection
 
-`make book` collects the notes into `book/blurbs.pdf`. 
+`make book` collects the notes into `book/blurbs.pdf`, with a table of
+contents and, at the end, the notes by subject and an index. 
 
 #### Options:
 
 ```
 make book TITLE="Short notes on algebra"   # another title (default: Blurbs)
-make book INDEX=1                          # add an index by subject at the end
+make book INDEX=0                          # leave out the index
+make book BYSUBJECT=0                      # leave out the notes by subject
 make book EXCLUDE="convex mckay"           # leave out these notes
 make book SUBJECT="math.GR math.RA"        # only the notes of these subjects
 ```
-Options can be combined, e.g. `make book SUBJECT=math.GR EXCLUDE=convex INDEX=1
+Options can be combined, e.g. `make book SUBJECT=math.GR EXCLUDE=convex INDEX=0
 TITLE="Blurbs on groups"`. `SUBJECT` takes subjects of `TAGS` (see below; `GR` is
 short for `math.GR`), and a note in any of them goes into the book; by default
 the book has all notes. `EXCLUDE` always wins: an excluded note is left out
 whatever its subjects. Names in both can be separated by spaces or commas. The
-notes left are numbered 1,2,3,... in the order of the table.
+notes left are numbered 1,2,3,... in the order of the table. `make book` only
+compiles the notes that go into the book, plus the notes they cite with
+`\externaldocument` (it needs their labels).
 
-#### Index by subject
+#### Index
 
-With `INDEX=1`, the book ends with the notes grouped by subject, taken from the
-file `TAGS`. 
+The index of the book collects the `\index{...}` entries of all the notes, with
+the page numbers of the book. A note prints no index of its own. The book needs
+`texlua` and `makeindex`, which come with TeX Live.
+
+#### Notes by subject
+
+The book ends with the notes grouped by subject, taken from the file `TAGS`
+(without a `TAGS` file, this part is left out). 
 ```
 math.GR:
 burnside
@@ -87,7 +97,7 @@ For a subject of your own, give its name after the colon, e.g. `orderable:
 Orderable groups`.
 Subjects appear in the order of TAGS; subjects without notes
 are left out. 
-The index only lists the notes in the book, under all their subjects, so in a
+The list only has the notes in the book, under all their subjects, so in a
 book made with `SUBJECT=math.GR` a note cross-listed in math.RA also appears
 under Rings and Algebras. 
 
