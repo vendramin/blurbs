@@ -56,6 +56,7 @@ $(foreach src,$(SOURCES),$(eval $(src:.tex=.pdf): $(call xrdeps,$(src))))
 book: $(BUILD)
 	python3 make_book.py $(if $(TITLE),-t "$(TITLE)") $(if $(filter-out 0 no,$(INDEX)),-i) \
 	  $(if $(EXCLUDE),-x "$(EXCLUDE)") $(if $(SUBJECT),-s "$(SUBJECT)")
+	texlua book_links.lua
 	latexmk -pdf -outdir=book -interaction=nonstopmode -halt-on-error book/blurbs.tex
 
 clean:

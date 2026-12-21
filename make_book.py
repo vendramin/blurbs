@@ -14,6 +14,12 @@ of the notes' headers. The running numbers start at 1 on the first page of
 the first note; the title page and the contents are numbered i, ii, ...
 The same numbers are used in the contents and as PDF page labels.
 
+Links: pdfpages copies the pages of the notes but not their links.
+book_links.lua (run with texlua, which comes with TeX) reads them from the
+notes' PDFs into book/links.tex, and this file puts them back on each page:
+links inside a note, links between notes (as jumps inside the book) and web
+links all work in the book. make book runs it before LaTeX.
+
 Index by subject (optional, with -i): at the end of the book, the notes
 grouped by subject, as listed in the file TAGS. Each subject starts with a
 line "code:", followed by the names of its notes, one per line, without
@@ -150,14 +156,21 @@ PREAMBLE = r"""\documentclass[12pt]{amsproc}
     \raisebox{\dimexpr\paperheight-\globalpagenumbertop\relax}%
       {\mynotes@small\color{mnMuted}\thepage}%
     \hskip\globalpagenumberright}}}
+% Links of the notes: book_links.lua reads them from the notes' PDFs and
+% writes book/links.tex, one macro per page; \booklinks calls the one for
+% the current page. Without book/links.tex the book is built without them.
+\newcommand*\booklinks{%
+  \setlength{\unitlength}{1bp}%
+  \csname booklinks@\number\value{page}\endcsname}
+\InputIfFileExists{book/links.tex}{}{}
 % \blurb{number}{title}{file}: contents entry + bookmark on the first page.
 \newcommand\blurb[3]{%
-  \includepdf[pages=1,picturecommand={\globalpagenumber},
+  \includepdf[pages=1,picturecommand={\globalpagenumber\booklinks},
     pagecommand={\thispagestyle{empty}\phantomsection
       \addcontentsline{toc}{blurb}{\protect\blurbnumber{#1}#2}\label{note:#3}}]{#3.pdf}%
   \pdfximage{#3.pdf}%
   \ifnum\pdflastximagepages>1
-    \includepdf[pages=2-,picturecommand={\globalpagenumber},
+    \includepdf[pages=2-,picturecommand={\globalpagenumber\booklinks},
       pagecommand={\thispagestyle{empty}}]{#3.pdf}%
   \fi}
 % Contents heading in the same teal as the section titles of the notes.
