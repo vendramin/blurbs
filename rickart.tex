@@ -8,7 +8,7 @@
 \address{Vrije Universiteit Brussel}
 \email{Leandro.Vendramin@vub.be}
 \license{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
-\prerequisites{The Jacobson radical; entire functions.}
+\prerequisites{The Jacobson radical and Nakayama's lemma; entire functions.}
 
 \begin{document}
 
@@ -251,14 +251,10 @@ and study its Taylor coefficients.
 	Therefore $J(\C[G])=\{0\}$.
   \end{proof}
 
- \begin{exercise}[Nakayama]
- 	\label{xca:Nakayama}
- 	Let $R$ be a unitary ring and $M$ be a finitely generated $R$-module. If 
- 	$J(R)\cdot M=M$, then $M=\{0\}$.
- \end{exercise}
-
-  For a corollary, we need a consequence of 
-  Nakayama's lemma (see Exercise~\ref{xca:Nakayama}).
+  For a corollary, we need a consequence of Nakayama's lemma.
+  Recall that for any (not necessarily commutative) unitary ring $R$
+  and any finitely generated left $R$-module $M$, Nakayama's lemma
+  states that if $J(R)\cdot M=M$, then $M=\{0\}$.
 
   \begin{lemma}
     \label{lem:Rickart}
@@ -273,21 +269,22 @@ and study its Taylor coefficients.
   \end{lemma}
 
   \begin{proof}
-    We claim that $J=\iota(J(R))$ acts trivially on each simple $S$-module $M$.
-    Let $M$ be a simple $S$-module. Write 
+    We claim that $J=\iota(J(R))$ acts trivially on each simple left $S$-module $M$.
+    Let $M$ be a simple left $S$-module. Write 
     $M=Sm$ for some $m\ne0$. Then $M$ is 
-    an $R$-module with $r\cdot m=\iota(r)m$. Since 
+    a left $R$-module with $r\cdot v=\iota(r)v$ for $r\in R$ and $v\in M$. Since 
     \[
       M=Sm=(\iota(R)x_1+\cdots+\iota(R)x_n)m=\iota(R)(x_1m)+\cdots+\iota(R)(x_nm),
     \]
-    $M$ is finitely generated as an $\iota(R)$-module. Moreover, $J(R)\cdot
-    M=JM$ is an $S$-submodule of $M$, as 
+    $M$ is finitely generated as a left $R$-module. Moreover, $J(R)\cdot
+    M=JM$ is a left $S$-submodule of $M$, as 
     \[
-      x_j(JM)=(x_jJ)M=(Jx_j)M=J(x_jM)\subseteq JM.
+      x_j(JM)=(x_jJ)M=(Jx_j)M=J(x_jM)\subseteq JM
     \]
+    and $\iota(r)(JM)=(\iota(r)J)M=\iota(rJ(R))M\subseteq JM$ for all $r\in R$ and $j\in\{1,\dots,n\}$.
     Since $M\ne\{0\}$, Nakayama's lemma implies that $J(R)\cdot M\subsetneq M$. Since 
-    $M$ is a simple $S$-module, we conclude that 
-    $J(R)M=\{0\}$.
+    $M$ is a simple left $S$-module, we conclude that 
+    $JM=J(R)\cdot M=\{0\}$.
   \end{proof}
 
   \begin{corollary}
